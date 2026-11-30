@@ -1,4 +1,4 @@
-/* S11. BRAIN GAME — 두뇌게임 6종 + 최고기록·연속 출석(스트릭)
+/* S11. BRAIN GAME — 두뇌게임 7종 + 최고기록·연속 출석(스트릭)
    ---------------------------------------------------------------------
    · 저장·표시하는 값은 본인이 실제로 플레이한 기록뿐입니다.
      (최고기록 · 최근기록 · 오늘 완료 · 연속 플레이 일수 / 타인 비교·뇌나이 없음)
@@ -8,12 +8,12 @@
    · 게임 개수는 config.js 의 BRAIN_GAMES 길이를 그대로 따릅니다.
    · '오늘 챌린지' 완주 목표는 Math.min(4, 게임 수) — 게임이 늘어도 하루 부담은 4종.
    ===================================================================== */
-import { BRAIN_GAMES, brainGameMeta, brainGameScoreText } from '../config.js?v=2.0.37';
+import { BRAIN_GAMES, brainGameMeta, brainGameScoreText } from '../config.js?v=2.0.38';
 import {
   state, listBrainGameLogs, saveBrainGameLog, computeBrainGameStats, friendlyError
-} from '../store.js?v=2.0.37';
-import { icon, esc, toast, go, noticeBox } from '../ui.js?v=2.0.37';
-import { sfx, unlockSfx, sfxToggleHtml, bindSfxToggles } from '../game-sfx.js?v=2.0.37';
+} from '../store.js?v=2.0.38';
+import { icon, esc, toast, go, noticeBox } from '../ui.js?v=2.0.38';
+import { sfx, unlockSfx, sfxToggleHtml, bindSfxToggles } from '../game-sfx.js?v=2.0.38';
 
 var WEEK_SHORT = ['일', '월', '화', '수', '목', '금', '토'];
 
@@ -235,6 +235,39 @@ var GAME_PREVIEWS = {
       '<rect x="34" y="52" width="9" height="9" rx="2.4" fill="#F5B82E"/><rect x="45" y="52" width="9" height="9" rx="2.4" fill="#F5B82E"/>' +
       '<rect x="63" y="52" width="9" height="9" rx="2.4" fill="#4A7BC4"/><rect x="63" y="63" width="9" height="9" rx="2.4" fill="#4A7BC4"/>' +
       '<rect x="74" y="63" width="9" height="9" rx="2.4" fill="#4A7BC4"/>';
+    return out;
+  },
+  /* 7) 미니 스도쿠 — 6×6 숫자판 + 선택 칸(후보 메모) + 박스 구분 */
+  mini_sudoku: function () {
+    var board = [
+      [5, 0, 0, 4, 0, 0],
+      [0, 0, 3, 0, 0, 2],
+      [1, 0, 0, 0, 5, 0],
+      [0, 6, 0, 0, 0, 3],
+      [0, 0, 4, 1, 0, 0],
+      [2, 0, 0, 0, 6, 0]
+    ];
+    var selR = 2;
+    var selC = 3;
+    var out = '';
+    for (var r = 0; r < 6; r++) {
+      for (var c = 0; c < 6; c++) {
+        var x = 12 + c * 10 + (c >= 3 ? 2 : 0);
+        var y = 3 + r * 10 + (r >= 2 ? 2 : 0);
+        var isSel = r === selR && c === selC;
+        out += '<rect x="' + x + '" y="' + y + '" width="9" height="9" rx="2" ' +
+          'fill="' + (isSel ? '#FBE4AB' : (r === 0 || r === 3 ? '#FFFFFF' : '#F4F7FC')) + '" ' +
+          'stroke="rgba(7,13,30,.15)" stroke-width=".7"/>';
+        if (board[r][c]) {
+          out += '<text x="' + (x + 4.5) + '" y="' + (y + 6.7) + '" text-anchor="middle" font-size="6.6" ' +
+            'font-weight="800" fill="#2A3550">' + board[r][c] + '</text>';
+        } else if (isSel) {
+          out += '<text x="' + (x + 2.4) + '" y="' + (y + 4) + '" font-size="2.7" font-weight="700" fill="#8A6D2F">2</text>' +
+            '<text x="' + (x + 5.4) + '" y="' + (y + 4) + '" font-size="2.7" font-weight="700" fill="#8A6D2F">5</text>' +
+            '<text x="' + (x + 2.4) + '" y="' + (y + 7.6) + '" font-size="2.7" font-weight="700" fill="#8A6D2F">6</text>';
+        }
+      }
+    }
     return out;
   }
 };
@@ -2163,6 +2196,399 @@ function runBlockBlast(playEl, done) {
   }, 500);
 }
 
+/* --------------------------------------------- 7) 미니 스도쿠 (mini_sudoku) */
+var SD_SIZE = 6;
+var SD_BLANKS = 18;
+var SD_HINTS = 2;
+
+/* 6×6 판의 2×3 박스 번호 (0~5) */
+function sdBoxIndex(r, c) {
+  return Math.floor(r / 2) * 2 + Math.floor(c / 3);
+}
+
+function sdCanPut(grid, r, c, v) {
+  var i;
+  for (i = 0; i < SD_SIZE; i++) {
+    if (grid[r * SD_SIZE + i] === v) return false;
+    if (grid[i * SD_SIZE + c] === v) return false;
+  }
+  var br = Math.floor(r / 2) * 2;
+  var bc = Math.floor(c / 3) * 3;
+  for (var rr = br; rr < br + 2; rr++) {
+    for (var cc = bc; cc < bc + 3; cc++) {
+      if (grid[rr * SD_SIZE + cc] === v) return false;
+    }
+  }
+  return true;
+}
+
+function sdShuffledDigits() {
+  var arr = [];
+  for (var i = 1; i <= SD_SIZE; i++) arr.push(i);
+  for (var j = arr.length - 1; j > 0; j--) {
+    var k = Math.floor(Math.random() * (j + 1));
+    var tmp = arr[j];
+    arr[j] = arr[k];
+    arr[k] = tmp;
+  }
+  return arr;
+}
+
+/* 빈 칸을 무작위 순서로 채워 완성판을 만듭니다. */
+function sdFill(grid) {
+  var idx = -1;
+  for (var i = 0; i < grid.length; i++) {
+    if (!grid[i]) { idx = i; break; }
+  }
+  if (idx < 0) return true;
+  var r = Math.floor(idx / SD_SIZE);
+  var c = idx % SD_SIZE;
+  var order = sdShuffledDigits();
+  for (var k = 0; k < order.length; k++) {
+    if (sdCanPut(grid, r, c, order[k])) {
+      grid[idx] = order[k];
+      if (sdFill(grid)) return true;
+      grid[idx] = 0;
+    }
+  }
+  return false;
+}
+
+/* 해답 개수(최대 limit개) — 빈칸을 뚫어도 답이 하나뿐인지 확인합니다. */
+function sdCountSolutions(grid, limit) {
+  var idx = -1;
+  for (var i = 0; i < grid.length; i++) {
+    if (!grid[i]) { idx = i; break; }
+  }
+  if (idx < 0) return 1;
+  var r = Math.floor(idx / SD_SIZE);
+  var c = idx % SD_SIZE;
+  var count = 0;
+  for (var v = 1; v <= SD_SIZE; v++) {
+    if (sdCanPut(grid, r, c, v)) {
+      grid[idx] = v;
+      count += sdCountSolutions(grid, limit - count);
+      grid[idx] = 0;
+      if (count >= limit) return count;
+    }
+  }
+  return count;
+}
+
+/* 매 판 새 퍼즐 — 완성판을 만든 뒤 답이 하나로 유지되는 만큼만 빈칸을 뚫습니다. */
+function sdMakePuzzle() {
+  var solution = [];
+  for (var i = 0; i < SD_SIZE * SD_SIZE; i++) solution.push(0);
+  sdFill(solution);
+  var puzzle = solution.slice();
+  var order = [];
+  for (var j = 0; j < puzzle.length; j++) order.push(j);
+  for (var k = order.length - 1; k > 0; k--) {
+    var t = Math.floor(Math.random() * (k + 1));
+    var tmp = order[k];
+    order[k] = order[t];
+    order[t] = tmp;
+  }
+  var blanks = 0;
+  for (var n = 0; n < order.length && blanks < SD_BLANKS; n++) {
+    var cell = order[n];
+    var keep = puzzle[cell];
+    puzzle[cell] = 0;
+    if (sdCountSolutions(puzzle.slice(), 2) !== 1) puzzle[cell] = keep;
+    else blanks += 1;
+  }
+  return { solution: solution, puzzle: puzzle, blanks: blanks };
+}
+
+function runMiniSudoku(playEl, done) {
+  var made = sdMakePuzzle();
+  var solution = made.solution;
+  var value = made.puzzle.slice();
+  var given = [];
+  var notes = [];
+  var hintCells = [];
+  var i;
+  for (i = 0; i < value.length; i++) {
+    given.push(Boolean(value[i]));
+    notes.push(0);
+    hintCells.push(false);
+  }
+  var blanksTotal = made.blanks;
+  var selected = -1;
+  var memoMode = false;
+  var mistakes = 0;
+  var hintsLeft = SD_HINTS;
+  var started = false;
+  var startAt = 0;
+  var finished = false;
+
+  var cellsHtml = '';
+  for (i = 0; i < value.length; i++) {
+    var r = Math.floor(i / SD_SIZE);
+    var c = i % SD_SIZE;
+    var cls = 'bg-sdk-cell';
+    if (c % 3 === 0 && c > 0) cls += ' is-box-left';
+    if (r % 2 === 0 && r > 0) cls += ' is-box-top';
+    cellsHtml += '<button type="button" class="' + cls + '" data-cell="' + i + '" ' +
+      'aria-label="' + (r + 1) + '행 ' + (c + 1) + '열">' +
+      '<span class="bg-sdk-num"></span><span class="bg-sdk-notes"></span></button>';
+  }
+
+  var keyHtml = '';
+  for (i = 1; i <= SD_SIZE; i++) {
+    keyHtml += '<button type="button" class="bg-sdk-key" data-num="' + i + '" aria-label="숫자 ' + i + '">' + i + '</button>';
+  }
+
+  playEl.innerHTML =
+    '<div class="bg-hud">' +
+      '<span class="bg-hud-item">시간<strong id="bg-sdk-time">0.0</strong>초</span>' +
+      '<span class="bg-hud-item">남은 칸<strong id="bg-sdk-left">' + blanksTotal + '</strong></span>' +
+      '<span class="bg-hud-item">실수<strong id="bg-sdk-miss">0</strong></span>' +
+      '<span class="bg-hud-item">힌트<strong id="bg-sdk-hints">' + SD_HINTS + '</strong></span>' +
+    '</div>' +
+    '<div class="bg-sudoku-board" id="bg-sdk-board">' + cellsHtml + '</div>' +
+    '<div class="bg-sudoku-pad" id="bg-sdk-pad">' + keyHtml + '</div>' +
+    '<div class="bg-sudoku-tools">' +
+      '<button type="button" class="bg-sdk-tool" id="bg-sdk-memo" aria-pressed="false">메모</button>' +
+      '<button type="button" class="bg-sdk-tool" id="bg-sdk-erase">지우기</button>' +
+      '<button type="button" class="bg-sdk-tool" id="bg-sdk-hint">힌트 <strong>' + SD_HINTS + '</strong></button>' +
+    '</div>' +
+    '<p class="bg-status" id="bg-status">빈칸을 눌러 고른 뒤 1~6 중 맞는 숫자를 누르세요.</p>';
+
+  var boardEl = playEl.querySelector('#bg-sdk-board');
+  var padEl = playEl.querySelector('#bg-sdk-pad');
+  var statusEl = playEl.querySelector('#bg-status');
+  var timeEl = playEl.querySelector('#bg-sdk-time');
+  var leftEl = playEl.querySelector('#bg-sdk-left');
+  var missEl = playEl.querySelector('#bg-sdk-miss');
+  var hintsEl = playEl.querySelector('#bg-sdk-hints');
+  var memoBtn = playEl.querySelector('#bg-sdk-memo');
+  var eraseBtn = playEl.querySelector('#bg-sdk-erase');
+  var hintBtn = playEl.querySelector('#bg-sdk-hint');
+  var cellEls = boardEl.querySelectorAll('.bg-sdk-cell');
+  var keyEls = padEl.querySelectorAll('.bg-sdk-key');
+
+  function cellsFilled() {
+    var n = 0;
+    for (var k = 0; k < value.length; k++) {
+      if (!given[k] && value[k]) n += 1;
+    }
+    return n;
+  }
+
+  function notesHtml(mask) {
+    var out = '';
+    for (var v = 1; v <= SD_SIZE; v++) {
+      out += '<i>' + ((mask & (1 << (v - 1))) ? v : '') + '</i>';
+    }
+    return out;
+  }
+
+  function paint() {
+    var selR = selected >= 0 ? Math.floor(selected / SD_SIZE) : -1;
+    var selC = selected >= 0 ? selected % SD_SIZE : -1;
+    var selVal = selected >= 0 ? value[selected] : 0;
+    for (var k = 0; k < cellEls.length; k++) {
+      var r = Math.floor(k / SD_SIZE);
+      var c = k % SD_SIZE;
+      var cls = 'bg-sdk-cell';
+      if (c % 3 === 0 && c > 0) cls += ' is-box-left';
+      if (r % 2 === 0 && r > 0) cls += ' is-box-top';
+      if (given[k]) cls += ' is-given';
+      else if (value[k]) cls += hintCells[k] ? ' is-hint' : ' is-user';
+      if (selected >= 0) {
+        if (k === selected) cls += ' is-sel';
+        else {
+          if (r === selR || c === selC || sdBoxIndex(r, c) === sdBoxIndex(selR, selC)) cls += ' is-peer';
+          if (selVal && value[k] === selVal) cls += ' is-same';
+        }
+      }
+      cellEls[k].className = cls;
+      cellEls[k].children[0].textContent = value[k] ? String(value[k]) : '';
+      cellEls[k].children[1].innerHTML = value[k] ? '' : notesHtml(notes[k]);
+    }
+  }
+
+  function paintHud() {
+    leftEl.textContent = String(blanksTotal - cellsFilled());
+    missEl.textContent = String(mistakes);
+    hintsEl.textContent = String(hintsLeft);
+    hintBtn.innerHTML = '힌트 <strong>' + hintsLeft + '</strong>';
+    hintBtn.disabled = hintsLeft <= 0;
+  }
+
+  function startTimer() {
+    if (started) return;
+    started = true;
+    startAt = Date.now();
+    every(function () {
+      if (finished) return;
+      timeEl.textContent = ((Date.now() - startAt) / 1000).toFixed(1);
+    }, 100);
+  }
+
+  function finish() {
+    if (finished) return;
+    finished = true;
+    clearAllTimers();
+    var elapsed = started ? Math.max(1, Date.now() - startAt) : 1;
+    var ownInputs = Math.max(0, blanksTotal - (SD_HINTS - hintsLeft));
+    var attempts = ownInputs + mistakes;
+    var accuracy = attempts > 0 ? Math.round((ownInputs / attempts) * 100) : 100;
+    timeEl.textContent = (elapsed / 1000).toFixed(1);
+    leftEl.textContent = '0';
+    statusEl.textContent = '완성! ' + (elapsed / 1000).toFixed(1) + '초 · 실수 ' + mistakes + '회 · 힌트 ' +
+      (SD_HINTS - hintsLeft) + '회';
+    sfx.chime();
+    done({ game_key: 'mini_sudoku', score: elapsed, metric_ms: elapsed, accuracy: accuracy });
+  }
+
+  function onCell() {
+    if (finished) return;
+    var idx = Number(this.getAttribute('data-cell'));
+    selected = idx;
+    startTimer();
+    sfx.select();
+    paint();
+    if (given[idx]) statusEl.textContent = '처음부터 주어진 숫자예요. 다른 빈칸을 골라 보세요.';
+    else if (value[idx]) statusEl.textContent = '쓴 숫자는 [지우기]로 지우거나 메모를 바꿀 수 있어요.';
+    else statusEl.textContent = '숫자를 누르거나, [메모]를 켜고 후보 숫자를 적어 보세요.';
+  }
+
+  function onKey() {
+    if (finished) return;
+    var v = Number(this.getAttribute('data-num'));
+    if (selected < 0) {
+      sfx.nope();
+      statusEl.textContent = '먼저 채울 빈칸을 눌러 주세요.';
+      return;
+    }
+    if (given[selected]) {
+      sfx.nope();
+      statusEl.textContent = '주어진 숫자는 바꿀 수 없어요.';
+      return;
+    }
+    if (value[selected]) {
+      sfx.nope();
+      statusEl.textContent = '이미 채운 칸이에요. 바꾸려면 [지우기]로 지우세요.';
+      return;
+    }
+    startTimer();
+    if (memoMode) {
+      if (value[selected]) {
+        sfx.nope();
+        statusEl.textContent = '숫자가 있는 칸에는 메모를 넣을 수 없어요.';
+        return;
+      }
+      notes[selected] ^= (1 << (v - 1));
+      sfx.memo();
+      paint();
+      return;
+    }
+    if (v === solution[selected]) {
+      value[selected] = v;
+      notes[selected] = 0;
+      hintCells[selected] = false;
+      sfx.pop(v);
+      paint();
+      paintHud();
+      var left = blanksTotal - cellsFilled();
+      if (left <= 0) { finish(); return; }
+      statusEl.textContent = '좋아요! 남은 칸 ' + left + '개';
+      return;
+    }
+    mistakes += 1;
+    sfx.wrong();
+    var el = cellEls[selected];
+    el.classList.add('is-wrong');
+    later(function () {
+      el.classList.remove('is-wrong');
+      if (!finished) paint();
+    }, 400);
+    paintHud();
+    statusEl.textContent = '앗, 이 칸에 ' + v + '는 들어가지 않아요. 다시 생각해 보세요.';
+  }
+
+  function onMemo() {
+    if (finished) return;
+    memoMode = !memoMode;
+    if (memoMode) memoBtn.classList.add('is-on');
+    else memoBtn.classList.remove('is-on');
+    memoBtn.setAttribute('aria-pressed', memoMode ? 'true' : 'false');
+    sfx.tap();
+    statusEl.textContent = memoMode
+      ? '메모 모드 — 숫자를 누르면 후보 숫자가 적히거나 지워집니다.'
+      : '메모 모드를 껐어요. 이제 숫자를 누르면 칸에 들어갑니다.';
+  }
+
+  function onErase() {
+    if (finished) return;
+    if (selected < 0) {
+      sfx.nope();
+      statusEl.textContent = '지울 칸을 먼저 눌러 주세요.';
+      return;
+    }
+    if (given[selected]) {
+      sfx.nope();
+      statusEl.textContent = '주어진 숫자는 지울 수 없어요.';
+      return;
+    }
+    if (!value[selected] && !notes[selected]) {
+      sfx.nope();
+      return;
+    }
+    value[selected] = 0;
+    notes[selected] = 0;
+    hintCells[selected] = false;
+    sfx.tap();
+    paint();
+    paintHud();
+    statusEl.textContent = '칸을 비웠어요.';
+  }
+
+  function onHint() {
+    if (finished) return;
+    if (hintsLeft <= 0) {
+      sfx.nope();
+      statusEl.textContent = '힌트를 모두 썼어요. 남은 칸은 직접 채워 보세요.';
+      return;
+    }
+    var target = -1;
+    if (selected >= 0 && !given[selected] && !value[selected]) target = selected;
+    if (target < 0) {
+      for (var k = 0; k < value.length; k++) {
+        if (!given[k] && !value[k]) { target = k; break; }
+      }
+    }
+    if (target < 0) return;
+    startTimer();
+    value[target] = solution[target];
+    notes[target] = 0;
+    hintCells[target] = true;
+    hintsLeft -= 1;
+    selected = target;
+    sfx.hint();
+    paint();
+    paintHud();
+    var left = blanksTotal - cellsFilled();
+    if (left <= 0) { finish(); return; }
+    statusEl.textContent = '힌트로 한 칸을 채웠어요 · 남은 힌트 ' + hintsLeft + '회';
+  }
+
+  for (i = 0; i < cellEls.length; i++) cellEls[i].addEventListener('click', onCell);
+  for (i = 0; i < keyEls.length; i++) keyEls[i].addEventListener('click', onKey);
+  memoBtn.addEventListener('click', onMemo);
+  eraseBtn.addEventListener('click', onErase);
+  hintBtn.addEventListener('click', onHint);
+
+  paint();
+  paintHud();
+  later(function () {
+    if (finished) return;
+    sfx.start();
+  }, 400);
+}
+
 /* ------------------------------------------------------------- 결과 저장 */
 function finishGame(playEl, key, meta, result, logs, refreshBoard, showHub, restart) {
   cancelActiveDrag();
@@ -2212,7 +2638,7 @@ export async function render(ctx) {
     '<header class="page-head">' +
       '<span class="page-eyebrow">' + icon('gamepad', 16) + ' BRAIN GAME</span>' +
       '<h1 class="page-title">오늘의 두뇌 워밍업</h1>' +
-      '<p class="page-desc">기억 · 집중 · 주의전환 · 조준 · 멀티태스킹 · 공간지각 ' + BRAIN_GAMES.length + '종을 1~2분씩 가볍게. 매일 한 판이면 기록이 이어집니다.</p>' +
+      '<p class="page-desc">기억 · 집중 · 주의전환 · 조준 · 멀티태스킹 · 공간지각 · 논리 ' + BRAIN_GAMES.length + '종을 1~2분씩 가볍게. 매일 한 판이면 기록이 이어집니다.</p>' +
     '</header>' +
 
     '<div id="bg-board" class="bg-board"></div>' +
@@ -2305,6 +2731,7 @@ function mountGames(el, logs) {
     else if (key === 'archery_target') runArchery(playEl, done);
     else if (key === 'order_cooking') runCooking(playEl, done);
     else if (key === 'block_blast') runBlockBlast(playEl, done);
+    else if (key === 'mini_sudoku') runMiniSudoku(playEl, done);
   }
 
   el.addEventListener('pointerdown', function () { unlockSfx(); }, { once: true });

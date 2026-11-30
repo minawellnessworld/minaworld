@@ -43,7 +43,7 @@ export var CONFIG = {
   SUPABASE_SCHEMA: 'public',
   STORAGE_BUCKET: 'brain-results',
   GA_MEASUREMENT_ID: 'G-TTMVKBHNZM',
-  APP_VERSION: '2.0.37',
+  APP_VERSION: '2.0.38',
   SCHEMA_VERSION: 'v2',
   SITE_URL: 'https://www.minaworld.co.kr',
   CONTACT_EMAIL: 'minawellnessworld@gmail.com',
@@ -111,7 +111,7 @@ export var POINT_REASONS = {
 export var POINT_USE_CATEGORIES = ['brain_check', 'neuro_training'];
 
 /* =====================================================================
-   두뇌게임 4종 (BRAIN GAME)
+   두뇌게임 7종 (BRAIN GAME)
    - 매일 한 판씩 즐기는 웰니스 두뇌게임입니다. 포인트 적립과는 연결하지 않습니다.
    - 저장·표시하는 값은 본인이 실제로 플레이한 기록뿐입니다.
      (최고기록 · 최근기록 · 오늘 완료 · 연속 플레이 일수 / 타인 비교·뇌나이 없음)
@@ -189,6 +189,18 @@ export var BRAIN_GAMES = [
     unit: '점',
     ico: 'grid',
     tone: 'navy'
+  },
+  {
+    key: 'mini_sudoku',
+    title: '미니 스도쿠',
+    en: 'MINI SUDOKU',
+    area: '전두엽 · 논리/추론',
+    desc: '숫자 1~6을 겹치지 않게 채우는 6×6 논리 퍼즐',
+    howto: '가로 6칸·세로 6칸과 2×3 박스 안에 1~6을 한 번씩만 채우세요. 빈칸을 눌러 고른 뒤 아래 숫자를 누르면 들어갑니다. 확신이 없으면 [메모]를 켜고 후보 숫자를 적어 두세요. [지우기]로 지우고, 힌트는 2회까지 쓸 수 있습니다. 틀린 숫자는 실수로 기록되지만 끝까지 완주할 수 있어요.',
+    direction: 'lower',
+    unit: 'ms',
+    ico: 'grid',
+    tone: 'ivory'
   }
 ];
 
@@ -209,6 +221,7 @@ export function brainGameScoreText(key, score) {
   var meta = brainGameMeta(key);
   var unit = (meta && meta.unit) || '점';
   if (key === 'number_grid') return (n / 1000).toFixed(2) + '초';
+  if (key === 'mini_sudoku') return (n / 1000).toFixed(1) + '초';
   if (unit === 'ms') return Math.round(n) + 'ms';
   return n + unit;
 }

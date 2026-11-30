@@ -11,7 +11,7 @@
    · 새 주간 게임에서도 sfx.start() · sfx.correct() · sfx.wrong() ·
      sfx.finish() · sfx.record() 를 그대로 호출하면 됩니다.
    ===================================================================== */
-import { icon, toast } from './ui.js?v=2.0.37';
+import { icon, toast } from './ui.js?v=2.0.38';
 
 var LS_KEY = 'mina_game_sfx_v1';
 var ctx = null;
@@ -268,6 +268,16 @@ export var sfx = {
   refill: function () {
     tone(520, 0, 0.08, { type: 'triangle', gain: 0.09, to: 700 });
     bell(880, 0.04, 0.24, 0.08);
+  },
+  /* 미니 스도쿠 */
+  memo: function () {
+    noise(0.05, { freq: 2400, to: 1500, gain: 0.028, q: 1.6 });
+    tone(1180, 0, 0.05, { type: 'triangle', gain: 0.045, to: 900 });
+  },
+  hint: function () {
+    bell(1046.5, 0, 0.2, 0.09);
+    bell(1567.98, 0.06, 0.34, 0.08);
+    bell(2093, 0.13, 0.5, 0.055);
   }
 };
 
