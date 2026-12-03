@@ -185,6 +185,12 @@ export var FALLBACK_COUPONS = [
 
 export var FALLBACK_POSTS = [
   {
+    id: '86e3781e-0eba-494f-b758-04261f5a067c', category: 'event',
+    title: '[이벤트] 경찰관 · 소방관 무료 뇌파측정',
+    body: '늘 가장 먼저 현장에 달려가 주시고 우리의 안전을 지켜주시는 경찰관·소방관분들께 감사한 마음을 담아 무료 뇌파측정(두뇌 컨디션 체크)을 진행합니다.\n\n✔ 현재 스트레스·긴장도 상태 확인\n✔ 집중력·수면·회복 밸런스 체크\n✔ 두뇌 컨디션 리포트 안내\n\n개인 및 팀 단위(지구대·파출소·119안전센터) 신청 가능\n문의: 010-5424-0807 또는 앱 내 예약/문의',
+    author_name: 'MINA WORLD', is_pinned: true, is_hidden: false, created_at: '2026-12-04T01:00:00+09:00'
+  },
+  {
     id: 'seed-notice-1', category: 'notice',
     title: 'MINA WORLD 모바일 웰니스 플랫폼 오픈 안내',
     body: '안녕하세요, MINA Wellness World 대표 이미나입니다.\n\n뇌파측정 예약부터 뉴로피드백 이력, MY BRAIN 대시보드, 마인드케어·브레인 웰니스 프로그램, 뇌교육상담사 아카데미까지 한곳에서 이용하실 수 있도록 통합 플랫폼을 준비했습니다.\n\n※ 본 서비스의 모든 측정·훈련 데이터는 의학적 진단이나 치료를 대체하지 않는 비의료 웰니스 관리 참고 자료입니다.',

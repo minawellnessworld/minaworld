@@ -43,7 +43,7 @@ export var CONFIG = {
   SUPABASE_SCHEMA: 'public',
   STORAGE_BUCKET: 'brain-results',
   GA_MEASUREMENT_ID: 'G-TTMVKBHNZM',
-  APP_VERSION: '2.0.41',
+  APP_VERSION: '2.0.42',
   SCHEMA_VERSION: 'v2',
   SITE_URL: 'https://www.minaworld.co.kr',
   CONTACT_EMAIL: 'minawellnessworld@gmail.com',
@@ -82,6 +82,22 @@ export var BRAND = {
     '본 서비스의 모든 측정·훈련 결과는 의료기관의 진단·치료를 대체하지 않는 참고용 웰니스 관리 데이터입니다.',
   academyNotice:
     '뇌교육상담사 과정 수료 후 응시하는 자격은 「민간자격 등록 및 관리에 관한 법률」에 따른 등록 민간자격입니다. 국가자격이 아닙니다.'
+};
+
+/* =====================================================================
+   2026-12-04 진행 이벤트 — 경찰관 · 소방관 무료 뇌파측정
+   - 공지 본문은 Supabase community_posts(카테고리 event)에 게시되어 있고,
+     이 상수는 홈·커뮤니티의 상단 이벤트 배너와 상세 포스터 연결에 씁니다.
+   - 공지를 지우거나 새 이벤트로 바꿀 때는 postId·문구·이미지를 함께 바꿔 주세요.
+   ===================================================================== */
+export var HEROES_EVENT = {
+  postId: '86e3781e-0eba-494f-b758-04261f5a067c',
+  image: '../assets/event-heroes-braincheck.jpg',
+  tag: 'SPECIAL THANKS EVENT',
+  title: '경찰관 · 소방관 무료 뇌파측정',
+  desc: '늘 우리의 안전을 지켜주시는 경찰관·소방관분들께 감사한 마음을 담아 무료로 진행합니다.',
+  points: ['스트레스·긴장도 확인', '집중력·수면 체크', '두뇌 컨디션 리포트'],
+  contact: '010-5424-0807'
 };
 
 export var MINA_MEANING = [

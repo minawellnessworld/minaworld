@@ -1,17 +1,17 @@
 /* S07. MINA COMMUNITY — 7개 카테고리 · 게시글 · 댓글 + 하루 한 스푼, 뇌과학 연재 */
-import { COMMUNITY_CATEGORIES, categoryLabel, BRAND } from '../config.js?v=2.0.41';
+import { COMMUNITY_CATEGORIES, categoryLabel, BRAND, HEROES_EVENT } from '../config.js?v=2.0.42';
 import {
   state, listPosts, getPost, createPost, updatePost, deletePost,
   listComments, addComment, deleteComment, isStaff, isAdmin, friendlyError
-} from '../store.js?v=2.0.41';
+} from '../store.js?v=2.0.42';
 import {
   listSpoonArticles, getSpoonArticle, spoonDateLabel, spoonWeekday
-} from '../spoon.js?v=2.0.41';
+} from '../spoon.js?v=2.0.42';
 import {
   icon, esc, timeAgo, fmtDateTime, toast, emptyState, noticeBox, sectionHead,
   badge, openSheet, closeSheet, setBusy, confirmDialog, go, track
-} from '../ui.js?v=2.0.41';
-import { shareBar, shareChipButton, shareIconButton } from '../share.js?v=2.0.41';
+} from '../ui.js?v=2.0.42';
+import { shareBar, shareChipButton, shareIconButton } from '../share.js?v=2.0.42';
 
 var SPOON_TAG = '하루 한 스푼';
 
@@ -291,6 +291,13 @@ async function renderDetail(ctx, postId) {
       '</div>'
     : '';
 
+  var poster = String(post.id) === HEROES_EVENT.postId
+    ? '<figure class="event-poster">' +
+        '<img src="' + esc(HEROES_EVENT.image) + '" alt="경찰관 · 소방관 무료 뇌파측정 이벤트 포스터">' +
+        '<figcaption class="muted small">개인 및 팀 단위(지구대·파출소·119안전센터) 신청 · 문의 ' + esc(HEROES_EVENT.contact) + '</figcaption>' +
+      '</figure>'
+    : '';
+
   var postShareBtn = (post.category === 'neuroscience' && !post.is_hidden)
     ? shareIconButton({
         id: 'post-' + post.id,
@@ -318,6 +325,7 @@ async function renderDetail(ctx, postId) {
       '<h1 class="post-detail-title">' + esc(post.title) + '</h1>' +
       '<div class="post-meta"><span>' + esc(post.author_name || 'MINA WORLD') + '</span><span>' + fmtDateTime(post.created_at) + '</span></div>' +
       adminBar +
+      poster +
       '<div class="post-body">' + esc(post.body).replace(/\n/g, '<br>') + '</div>' +
     '</article>' +
 
@@ -433,6 +441,31 @@ export async function render(ctx) {
     }
   }
 
+  /* 경찰관·소방관 무료 뇌파측정 이벤트 — 커뮤니티 상단 배너 */
+  var heroesPost = null;
+  try {
+    heroesPost = await getPost(HEROES_EVENT.postId);
+    if (heroesPost && heroesPost.is_hidden) heroesPost = null;
+  } catch (err) {
+    heroesPost = null;
+  }
+  var eventHero = heroesPost
+    ? '<section class="section">' +
+        '<a class="event-hero" href="#/community/post/' + esc(heroesPost.id) + '">' +
+          '<span class="event-hero-thumb"><img src="' + esc(HEROES_EVENT.image) + '" alt="경찰관 · 소방관 무료 뇌파측정 이벤트 포스터"></span>' +
+          '<span class="event-hero-body">' +
+            '<span class="event-hero-tag">NOTICE · ' + esc(HEROES_EVENT.tag) + '</span>' +
+            '<strong>' + esc(HEROES_EVENT.title) + '</strong>' +
+            '<span class="event-hero-desc">' + esc(HEROES_EVENT.desc) + '</span>' +
+            '<span class="event-hero-points">' + HEROES_EVENT.points.map(function (pt) {
+              return '<span class="event-hero-point">' + esc(pt) + '</span>';
+            }).join('') + '</span>' +
+            '<span class="event-hero-cta">자세히 보기' + icon('chevronRight', 13) + '</span>' +
+          '</span>' +
+        '</a>' +
+      '</section>'
+    : '';
+
   var tabs = '<a class="chip' + (showAll ? ' is-on' : '') + '" href="#/community?c=all">전체</a>' +
     COMMUNITY_CATEGORIES.map(function (cat) {
       return '<a class="chip' + (!showAll && cat.id === category ? ' is-on' : '') + '" href="#/community?c=' + cat.id + '">' + esc(cat.label) + '</a>';
@@ -472,6 +505,8 @@ export async function render(ctx) {
         '<h1 class="page-title">함께 관리하는<br>뇌 웰니스</h1>' +
         '<p class="page-desc">공지 · 뇌과학 정보 · 웰니스 콘텐츠 · 이벤트 · 후기 · Q&A · 전문가 칼럼</p>' +
       '</header>' +
+
+      eventHero +
 
       '<section class="section">' +
         '<div class="chip-scroll">' + tabs + '</div>' +

@@ -1,20 +1,20 @@
 /* S01. 홈 — 개인 회원 메인 대시보드(PART 2-2) + 오늘의 뇌 컨디션 체크인 */
-import { BRAND, MINA_MEANING, GOAL_OPTIONS, BRAIN_GAMES } from '../config.js?v=2.0.41';
+import { BRAND, MINA_MEANING, GOAL_OPTIONS, BRAIN_GAMES, HEROES_EVENT } from '../config.js?v=2.0.42';
 import {
   state, listWellness, addWellness, listBookings, listPosts, listResults, listPackages,
   listSessions, getPrograms, getPointSettings, isStaff, isOrgWorker,
   friendlyError, dateKey, todayStr, listBrainGameLogs, computeBrainGameStats
-} from '../store.js?v=2.0.41';
+} from '../store.js?v=2.0.42';
 import {
   listOrganizationsFiltered, listBranchesForOrg, listMyMemberships, setShareBrainResults
-} from '../store-org.js?v=2.0.41';
-import { recordConsents, logAudit } from '../store-security.js?v=2.0.41';
+} from '../store-org.js?v=2.0.42';
+import { recordConsents, logAudit } from '../store-security.js?v=2.0.42';
 import {
   icon, esc, fmtKRW, fmtDate, todayLabel, toast, emptyState, setBusy, sectionHead, go, track, noticeBox
-} from '../ui.js?v=2.0.41';
-import { requireLoginSheet } from '../booking.js?v=2.0.41';
-import { latestSpoonArticle, spoonDateLabel } from '../spoon.js?v=2.0.41';
-import { shareChipButton } from '../share.js?v=2.0.41';
+} from '../ui.js?v=2.0.42';
+import { requireLoginSheet } from '../booking.js?v=2.0.42';
+import { latestSpoonArticle, spoonDateLabel } from '../spoon.js?v=2.0.42';
+import { shareChipButton } from '../share.js?v=2.0.42';
 
 var MENU = [
   { key: 'brain_check', title: 'BRAIN CHECK', sub: '뇌파측정 · 뇌기능검사 예약', ico: 'pulse', href: '#/brain-check', tone: 'navy' },
@@ -218,6 +218,26 @@ export async function render(ctx) {
 
   var topNotice = events[0] || notices[0] || null;
 
+  /* 경찰관·소방관 무료 뇌파측정 이벤트 — 상단 배너 + 공지 상세 연결 */
+  var heroesPost = null;
+  var allNotices = events.concat(notices);
+  for (var ni = 0; ni < allNotices.length; ni++) {
+    if (allNotices[ni] && String(allNotices[ni].id) === HEROES_EVENT.postId) { heroesPost = allNotices[ni]; break; }
+  }
+  var heroesBanner = heroesPost
+    ? '<section class="section">' +
+        '<a class="event-banner" href="#/community/post/' + esc(heroesPost.id) + '">' +
+          '<span class="event-banner-thumb"><img src="' + esc(HEROES_EVENT.image) + '" alt="경찰관 · 소방관 무료 뇌파측정 이벤트 포스터"></span>' +
+          '<span class="event-banner-body">' +
+            '<span class="event-banner-tag">' + esc(HEROES_EVENT.tag) + '</span>' +
+            '<strong>' + esc(HEROES_EVENT.title) + '</strong>' +
+            '<span class="event-banner-desc">현장을 지켜주시는 분들께 감사한 마음을 담아 무료로 진행합니다.</span>' +
+            '<span class="event-banner-cta">자세히 보기' + icon('chevronRight', 13) + '</span>' +
+          '</span>' +
+        '</a>' +
+      '</section>'
+    : '';
+
   var spoonLatest = null;
   try {
     spoonLatest = await latestSpoonArticle();
@@ -312,6 +332,8 @@ export async function render(ctx) {
       checkinCard +
     '</section>' +
 
+    heroesBanner +
+
     '<section class="section">' +
       '<a class="bg-home-banner" href="#/games" data-menu="brain_game">' +
         '<span class="bg-home-top">' +
@@ -363,9 +385,9 @@ export async function render(ctx) {
         '</section>'
       : '') +
 
-    (topNotice
+    (topNotice && (!heroesPost || String(topNotice.id) !== String(heroesPost.id))
       ? '<section class="section">' +
-          '<a class="notice-card" href="#/community">' +
+          '<a class="notice-card" href="#/community/post/' + esc(topNotice.id) + '">' +
             '<span class="notice-tag">' + (events[0] ? '이벤트' : '공지') + '</span>' +
             '<span class="notice-body">' + esc(topNotice.title) + '</span>' +
             icon('chevronRight', 18) +
