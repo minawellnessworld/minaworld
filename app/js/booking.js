@@ -5,19 +5,19 @@
     → get_booked_slots RPC 로 이미 예약된 시간대 비활성(중복 차단)
     → DB 유니크 인덱스(idx_bookings_no_overlap) 위반 시 한국어 안내
    ===================================================================== */
-import { CONFIG, BOOKING_STATUS, BOOKING_PAYMENT_STATUS, POINT_USE_CATEGORIES } from './config.js?v=2.0.39';
+import { CONFIG, BOOKING_STATUS, BOOKING_PAYMENT_STATUS, POINT_USE_CATEGORIES } from './config.js?v=2.0.40';
 import {
-  state, createBooking, updateBooking, cancelBooking, listBookings, validateCoupon,
+  state, createBooking, updateBooking, cancelBooking, listBookings, listPackages, validateCoupon,
   getBookedSlots, listAllPrograms, listProfiles, getPointSettings, friendlyError
-} from './store.js?v=2.0.39';
+} from './store.js?v=2.0.40';
 import {
   listOrganizationsFiltered, listBranchesForOrg, listOrgSchedules, buildSlotsFromSchedules
-} from './store-org.js?v=2.0.39';
-import { logAudit } from './store-security.js?v=2.0.39';
+} from './store-org.js?v=2.0.40';
+import { logAudit } from './store-security.js?v=2.0.40';
 import {
   esc, fmtKRW, fmtDate, icon, toast, openSheet, closeSheet, noticeBox, setBusy, go, track,
   confirmDialog, bookingStatusTone, paymentStatusTone, emptyState, loadingBlock
-} from './ui.js?v=2.0.39';
+} from './ui.js?v=2.0.40';
 
 function dateToInput(d) {
   var m = ('0' + (d.getMonth() + 1)).slice(-2);
@@ -733,11 +733,15 @@ export async function openAdminBookingModal(options) {
   var context = await loadBookingContext();
   var profiles = [];
   var programs = [];
+  var packages = [];
   try {
     profiles = await listProfiles();
   } catch (err) { console.warn(err); }
   try {
     programs = await listAllPrograms();
+  } catch (err) { console.warn(err); }
+  try {
+    packages = await listPackages();
   } catch (err) { console.warn(err); }
 
   var memberOptions = '<option value="">회원 선택</option>' + (profiles || []).filter(function (p) {
@@ -770,15 +774,18 @@ export async function openAdminBookingModal(options) {
       '<label class="field"><span class="field-label">날짜</span><input type="date" id="ab-date" value="' + defaultDate() + '" min="' + minDate() + '" max="' + maxDate() + '"></label>' +
       '<label class="field"><span class="field-label">시간</span><input type="time" id="ab-time" value="10:00" step="600"></label>' +
     '</div>' +
+    '<div id="ab-pkg-info"></div>' +
+    '<label class="check-row"><input type="checkbox" id="ab-schedule-only" checked>' +
+      '<span>기존 보유 패키지 이용 · 스케줄만 등록 <span class="muted small">(이용권 중복 등록 방지 · 결제 기록 생성 안 함)</span></span></label>' +
     '<div class="form-grid">' +
-      '<label class="field"><span class="field-label">결제 금액 (원)</span><input type="number" id="ab-amount" min="0" placeholder="0"></label>' +
-      '<label class="field"><span class="field-label">결제 상태</span><select id="ab-pay">' +
+      '<label class="field"><span class="field-label">결제 금액 (원)</span><input type="number" id="ab-amount" min="0" value="0" placeholder="0" disabled></label>' +
+      '<label class="field"><span class="field-label">결제 상태</span><select id="ab-pay" disabled>' +
         '<option value="pending_pg">결제 모듈 연동 대기</option><option value="bank_transfer">무통장 입금 대기</option>' +
         '<option value="paid">결제 완료</option><option value="refunded">환불 완료</option>' +
       '</select></label>' +
     '</div>' +
     '<label class="field"><span class="field-label">메모</span><input type="text" id="ab-note" placeholder="전화 예약 · 요청 사항"></label>' +
-    noticeBox('관리자 직접 등록도 동일한 중복 방지 규칙(지점·담당자·날짜·시간)이 적용됩니다.', 'neutral');
+    noticeBox('기본으로 스케줄만 등록되어 기존 이용권이 중복 생성되지 않습니다. 신규 결제로 이용권을 함께 발급할 때만 위 체크를 해제하세요. (지점·담당자·날짜·시간 중복 방지는 동일 적용)', 'neutral');
 
   openSheet({
     title: '관리자 예약 등록',
@@ -788,12 +795,51 @@ export async function openAdminBookingModal(options) {
     footer: '<button type="button" class="btn btn-ghost" data-close>닫기</button>' +
       '<button type="button" class="btn btn-primary btn-grow" id="ab-submit">예약 등록</button>',
     onMount: function (el) {
+      var userEl = el.querySelector('#ab-user');
       var programEl = el.querySelector('#ab-program');
       var amountEl = el.querySelector('#ab-amount');
+      var payEl = el.querySelector('#ab-pay');
+      var scheduleOnlyEl = el.querySelector('#ab-schedule-only');
+      var pkgInfoEl = el.querySelector('#ab-pkg-info');
+
+      function syncPayFields() {
+        var only = scheduleOnlyEl.checked;
+        amountEl.disabled = only;
+        payEl.disabled = only;
+        if (only) {
+          amountEl.value = '0';
+        } else {
+          var opt = programEl.options[programEl.selectedIndex];
+          var price = opt ? opt.getAttribute('data-price') : '';
+          amountEl.value = price || '';
+        }
+      }
+
+      function renderUserPackages() {
+        var uid = userEl.value;
+        if (!uid) { pkgInfoEl.innerHTML = ''; return; }
+        var activePkgs = (packages || []).filter(function (pk) {
+          return String(pk.user_id) === String(uid) && pk.status === 'active';
+        });
+        if (!activePkgs.length) {
+          pkgInfoEl.innerHTML = '';
+          return;
+        }
+        var summary = activePkgs.map(function (pk) {
+          var remain = Math.max(0, Number(pk.total_sessions || 0) - Number(pk.used_sessions || 0));
+          return esc(pk.package_name) + ' (잔여 ' + remain + '/' + pk.total_sessions + '회)';
+        }).join(', ');
+        pkgInfoEl.innerHTML = noticeBox('<strong>보유 패키지</strong> · ' + summary + ' — 스케줄만 등록 시 이용권이 중복 생성되지 않습니다.', 'neutral');
+      }
+
+      userEl.addEventListener('change', renderUserPackages);
+      scheduleOnlyEl.addEventListener('change', syncPayFields);
       programEl.addEventListener('change', function () {
-        var opt = this.options[this.selectedIndex];
-        var price = opt ? opt.getAttribute('data-price') : '';
-        amountEl.value = price || '';
+        if (!scheduleOnlyEl.checked) {
+          var opt = this.options[this.selectedIndex];
+          var price = opt ? opt.getAttribute('data-price') : '';
+          amountEl.value = price || '';
+        }
       });
 
       var close = el.querySelector('[data-close]');
@@ -817,10 +863,12 @@ export async function openAdminBookingModal(options) {
 
         setBusy(submit, true, '등록 중');
         try {
-          var payStatus = el.querySelector('#ab-pay').value;
+          var scheduleOnly = scheduleOnlyEl.checked;
+          var payStatus = payEl.value;
+          var amt = scheduleOnly ? 0 : (Number(amountEl.value) || 0);
           var booking = await createBooking({
             user_id: userId,
-            payment_method: payStatus === 'bank_transfer' ? 'bank_transfer' : 'onsite',
+            payment_method: scheduleOnly ? 'onsite' : (payStatus === 'bank_transfer' ? 'bank_transfer' : 'onsite'),
             status: el.querySelector('#ab-status').value,
             program_id: programId,
             program_title: program ? program.title : '',
@@ -829,9 +877,10 @@ export async function openAdminBookingModal(options) {
             booker_name: memberProfile ? memberProfile.full_name : '',
             booker_phone: memberProfile ? memberProfile.phone : '',
             note: el.querySelector('#ab-note').value.trim(),
-            original_amount: Number(amountEl.value) || 0,
+            original_amount: amt,
             discount_amount: 0,
-            final_amount: Number(amountEl.value) || 0,
+            final_amount: amt,
+            skip_payment: scheduleOnly,
             org_id: branch ? branch.org_id : null,
             branch_id: branch ? branch.id : null,
             branch_name: branch ? branch.name : ''

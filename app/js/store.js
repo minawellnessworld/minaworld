@@ -6,9 +6,9 @@
      · 프로그램·기수·쿠폰·기본 게시글만 시드로 보관
      · 개인 측정 데이터는 절대 임의 생성하지 않음 (빈 상태 표시)
    ===================================================================== */
-import { CONFIG, POINT_DEFAULTS, BRAIN_GAMES, brainGameMeta } from './config.js?v=2.0.39';
-import { ensureClient, clientSync, signedResultUrl } from './supabase.js?v=2.0.39';
-import { FALLBACK_PROGRAMS, FALLBACK_COHORTS, FALLBACK_COUPONS, FALLBACK_POSTS } from './catalog.js?v=2.0.39';
+import { CONFIG, POINT_DEFAULTS, BRAIN_GAMES, brainGameMeta } from './config.js?v=2.0.40';
+import { ensureClient, clientSync, signedResultUrl } from './supabase.js?v=2.0.40';
+import { FALLBACK_PROGRAMS, FALLBACK_COHORTS, FALLBACK_COUPONS, FALLBACK_POSTS } from './catalog.js?v=2.0.40';
 
 export var state = {
   mode: 'local',
@@ -702,26 +702,28 @@ export async function createBooking(payload) {
     }
   }
 
-  var paymentRow = {
-    booking_id: booking.id,
-    user_id: id,
-    org_id: booking.org_id || null,
-    title: booking.program_title + ' · ' + booking.preferred_date + ' ' + booking.preferred_time,
-    amount: booking.final_amount,
-    method: method,
-    status: isBank ? 'pending_deposit' : 'integration_required',
-    receipt_note: isBank
-      ? '무통장 입금 대기 · 입금 확인 후 예약 확정'
-      : (isOnsite
-        ? '현장 결제 예정 · 방문 시 결제 확인'
-        : '온라인 PG 결제 키 연동 전 · 예약 접수 및 계좌/현장 확인 대기')
-  };
+  if (!payload.skip_payment) {
+    var paymentRow = {
+      booking_id: booking.id,
+      user_id: id,
+      org_id: booking.org_id || null,
+      title: booking.program_title + ' · ' + booking.preferred_date + ' ' + booking.preferred_time,
+      amount: booking.final_amount,
+      method: method,
+      status: isBank ? 'pending_deposit' : 'integration_required',
+      receipt_note: isBank
+        ? '무통장 입금 대기 · 입금 확인 후 예약 확정'
+        : (isOnsite
+          ? '현장 결제 예정 · 방문 시 결제 확인'
+          : '온라인 PG 결제 키 연동 전 · 예약 접수 및 계좌/현장 확인 대기')
+    };
 
-  if (state.mode === 'live') {
-    var payRes = await clientSync().from('payments').insert(paymentRow).select().maybeSingle();
-    if (payRes.error) console.warn('[MINA] 결제 기록 생성 실패', payRes.error);
-  } else {
-    localInsert('payments', paymentRow);
+    if (state.mode === 'live') {
+      var payRes = await clientSync().from('payments').insert(paymentRow).select().maybeSingle();
+      if (payRes.error) console.warn('[MINA] 결제 기록 생성 실패', payRes.error);
+    } else {
+      localInsert('payments', paymentRow);
+    }
   }
 
   try {
