@@ -4,30 +4,30 @@
 import {
   CHECK_TYPES, BOOKING_STATUS, BOOKING_PAYMENT_STATUS, PAYMENT_STATUS, ROLES, GRADES,
   COMMUNITY_CATEGORIES, ENROLLMENT_STATUS, categoryLabel, POINT_REASONS
-} from '../config.js?v=2.0.38';
+} from '../config.js?v=2.0.39';
 import {
-  state, isAdmin, isStaff, listProfiles, listPackages, adminSavePackage, adminUpdatePackage,
+  state, isAdmin, isStaff, listProfiles, listPackages, adminSavePackage, adminUpdatePackage, adminDeletePackage,
   listSessions, adminSaveSession, listAllPrograms, adminUpdateProgram,
   listCohorts, adminCreateCohort, adminUpdateCohort, listEnrollments, adminUpdateEnrollment,
   listMaterials, adminCreateMaterial, listCoupons, adminCreateCoupon, adminUpdateCoupon,
   listNotes, adminCreateNote, listPayments, adminSetPaymentStatus, friendlyError, todayStr,
   getPointSettings, adminUpdatePointSettings, adminAdjustPoints, listAllPointTransactions
-} from '../store.js?v=2.0.38';
+} from '../store.js?v=2.0.39';
 import {
   icon, esc, fmtKRW, fmtDate, fmtDateTime, toast, emptyState, noticeBox, badge,
-  openSheet, closeSheet, setBusy, go
-} from '../ui.js?v=2.0.38';
-import { logAudit } from '../store-security.js?v=2.0.38';
-import * as OverviewTab from './admin/overview.js?v=2.0.38';
-import * as BookingsTab from './admin/bookings.js?v=2.0.38';
-import * as MembersTab from './admin/members.js?v=2.0.38';
-import * as ResultsTab from './admin/results.js?v=2.0.38';
-import * as ContentTab from './admin/content.js?v=2.0.38';
-import * as OrgsTab from './admin/orgs.js?v=2.0.38';
-import * as SettlementsTab from './admin/settlements.js?v=2.0.38';
-import * as AuditTab from './admin/audit.js?v=2.0.38';
-import * as SecurityTab from './admin/security.js?v=2.0.38';
-import { captureSectionHtml, bindNeuroCapture } from './admin/neuro-capture.js?v=2.0.38';
+  openSheet, closeSheet, confirmDialog, setBusy, go
+} from '../ui.js?v=2.0.39';
+import { logAudit } from '../store-security.js?v=2.0.39';
+import * as OverviewTab from './admin/overview.js?v=2.0.39';
+import * as BookingsTab from './admin/bookings.js?v=2.0.39';
+import * as MembersTab from './admin/members.js?v=2.0.39';
+import * as ResultsTab from './admin/results.js?v=2.0.39';
+import * as ContentTab from './admin/content.js?v=2.0.39';
+import * as OrgsTab from './admin/orgs.js?v=2.0.39';
+import * as SettlementsTab from './admin/settlements.js?v=2.0.39';
+import * as AuditTab from './admin/audit.js?v=2.0.39';
+import * as SecurityTab from './admin/security.js?v=2.0.39';
+import { captureSectionHtml, bindNeuroCapture } from './admin/neuro-capture.js?v=2.0.39';
 
 var TABS = [
   { id: 'overview', label: '운영 요약', ico: 'chart' },
@@ -90,6 +90,71 @@ function adminReadOnlyNotice() {
 }
 
 /* --------------------------------------------------------------- neuro */
+function openPackageEditSheet(pkg, profiles, onSaved) {
+  var expVal = pkg.expires_at ? String(pkg.expires_at).slice(0, 10) : '';
+  openSheet({
+    title: '보유 패키지 수정',
+    subtitle: memberName(profiles, pkg.user_id),
+    wide: true,
+    content:
+      '<label class="field"><span class="field-label">패키지명</span><input type="text" id="ep-name" value="' + esc(pkg.package_name || '') + '"></label>' +
+      '<div class="form-grid form-grid-3">' +
+        '<label class="field"><span class="field-label">총 횟수</span><input type="number" id="ep-total" min="1" value="' + Number(pkg.total_sessions || 1) + '"></label>' +
+        '<label class="field"><span class="field-label">사용 횟수</span><input type="number" id="ep-used" min="0" value="' + Number(pkg.used_sessions || 0) + '"></label>' +
+        '<label class="field"><span class="field-label">상태</span><select id="ep-status">' +
+          opt('active', '진행 중', pkg.status || 'active') +
+          opt('completed', '완료', pkg.status || 'active') +
+          opt('expired', '만료', pkg.status || 'active') +
+        '</select></label>' +
+      '</div>' +
+      '<div class="form-grid">' +
+        '<label class="field"><span class="field-label">유효기간 (선택)</span><input type="date" id="ep-expires" value="' + esc(expVal) + '"></label>' +
+        '<label class="field"><span class="field-label">비고 / 환불 기준 (선택)</span><input type="text" id="ep-refund" value="' + esc(pkg.refund_rule || '') + '" placeholder="예: 10회 패키지"></label>' +
+      '</div>',
+    footer: '<button type="button" class="btn btn-ghost" data-close>닫기</button>' +
+      '<button type="button" class="btn btn-primary" id="ep-save">저장</button>',
+    onMount: function (el) {
+      var close = el.querySelector('[data-close]');
+      if (close) close.addEventListener('click', function () { closeSheet(); });
+      var save = el.querySelector('#ep-save');
+      save.addEventListener('click', async function () {
+        var name = el.querySelector('#ep-name').value.trim();
+        var total = Number(el.querySelector('#ep-total').value);
+        var used = Number(el.querySelector('#ep-used').value);
+        var status = el.querySelector('#ep-status').value;
+        var expiresAt = el.querySelector('#ep-expires').value || null;
+        var refundRule = el.querySelector('#ep-refund').value.trim() || null;
+        if (!name) { toast('패키지명을 입력해 주세요.'); return; }
+        if (!total || total < 1) { toast('총 횟수는 1회 이상이어야 합니다.'); return; }
+        if (used < 0 || !isFinite(used)) { toast('사용 횟수를 확인해 주세요.'); return; }
+        setBusy(save, true, '저장 중');
+        try {
+          await adminUpdatePackage(pkg.id, {
+            package_name: name,
+            total_sessions: total,
+            used_sessions: used,
+            status: status,
+            expires_at: expiresAt,
+            refund_rule: refundRule
+          });
+          await logAudit({
+            action: 'package_updated',
+            target_table: 'neuro_packages',
+            target_id: pkg.id,
+            detail: { package_name: name, total_sessions: total, used_sessions: used, status: status }
+          });
+          closeSheet();
+          toast('패키지가 수정되었습니다.', 'success');
+          if (onSaved) onSaved();
+        } catch (err) {
+          toast(friendlyError(err), 'error');
+          setBusy(save, false);
+        }
+      });
+    }
+  });
+}
+
 async function buildNeuro(ctx) {
   var profiles = await listProfiles();
   var packages = await listPackages();
@@ -104,8 +169,12 @@ async function buildNeuro(ctx) {
       '<td><strong>' + esc(p.package_name) + '</strong>' + (p.refund_rule ? '<br><span class="muted small">' + esc(p.refund_rule) + '</span>' : '') + '</td>' +
       '<td>' + p.used_sessions + ' / ' + p.total_sessions + '<br><span class="muted small">잔여 ' + remain + '회</span></td>' +
       '<td>' + badge(p.status === 'completed' ? '완료' : p.status === 'expired' ? '만료' : '진행 중', p.status === 'active' ? 'green' : 'neutral') + '</td>' +
-      '<td><button type="button" class="btn btn-ghost btn-xs" data-pkg-use="' + esc(p.id) + '" data-delta="1">+1</button>' +
-        '<button type="button" class="btn btn-ghost btn-xs" data-pkg-use="' + esc(p.id) + '" data-delta="-1">-1</button></td>' +
+      '<td>' +
+        '<button type="button" class="btn btn-ghost btn-xs" data-pkg-use="' + esc(p.id) + '" data-delta="1">+1</button> ' +
+        '<button type="button" class="btn btn-ghost btn-xs" data-pkg-use="' + esc(p.id) + '" data-delta="-1">-1</button> ' +
+        '<button type="button" class="btn btn-ghost btn-xs" data-pkg-edit="' + esc(p.id) + '">수정</button> ' +
+        '<button type="button" class="btn btn-danger btn-xs" data-pkg-del="' + esc(p.id) + '">삭제</button>' +
+      '</td>' +
     '</tr>';
   }).join('');
 
@@ -229,6 +298,42 @@ async function buildNeuro(ctx) {
               status: next >= Number(target.total_sessions) ? 'completed' : 'active'
             });
             toast('회차가 조정되었습니다.', 'success');
+            ctx.rerender();
+          } catch (err) {
+            toast(friendlyError(err), 'error');
+          }
+        });
+      }
+
+      var pkgEditButtons = el.querySelectorAll('[data-pkg-edit]');
+      for (var pe = 0; pe < pkgEditButtons.length; pe++) {
+        pkgEditButtons[pe].addEventListener('click', function () {
+          var id = this.getAttribute('data-pkg-edit');
+          var target = null;
+          for (var k = 0; k < packages.length; k++) if (String(packages[k].id) === String(id)) target = packages[k];
+          if (!target) return;
+          openPackageEditSheet(target, profiles, function () { ctx.rerender(); });
+        });
+      }
+
+      var pkgDelButtons = el.querySelectorAll('[data-pkg-del]');
+      for (var pd = 0; pd < pkgDelButtons.length; pd++) {
+        pkgDelButtons[pd].addEventListener('click', async function () {
+          var id = this.getAttribute('data-pkg-del');
+          var target = null;
+          for (var k = 0; k < packages.length; k++) if (String(packages[k].id) === String(id)) target = packages[k];
+          if (!target) return;
+          var remain = Math.max(0, Number(target.total_sessions || 0) - Number(target.used_sessions || 0));
+          var ok = await confirmDialog({
+            title: '보유 패키지 삭제',
+            message: memberName(profiles, target.user_id) + '님의 "' + target.package_name + '" (잔여 ' + remain + '/' + target.total_sessions + '회) 패키지를 삭제할까요? 삭제 후에는 복구할 수 없습니다.',
+            confirmLabel: '삭제'
+          });
+          if (!ok) return;
+          try {
+            await adminDeletePackage(id);
+            await logAudit({ action: 'package_deleted', target_table: 'neuro_packages', target_id: id, detail: { package_name: target.package_name, user_id: target.user_id } });
+            toast('패키지가 삭제되었습니다.', 'success');
             ctx.rerender();
           } catch (err) {
             toast(friendlyError(err), 'error');

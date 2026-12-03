@@ -6,9 +6,9 @@
      · 프로그램·기수·쿠폰·기본 게시글만 시드로 보관
      · 개인 측정 데이터는 절대 임의 생성하지 않음 (빈 상태 표시)
    ===================================================================== */
-import { CONFIG, POINT_DEFAULTS, BRAIN_GAMES, brainGameMeta } from './config.js?v=2.0.38';
-import { ensureClient, clientSync, signedResultUrl } from './supabase.js?v=2.0.38';
-import { FALLBACK_PROGRAMS, FALLBACK_COHORTS, FALLBACK_COUPONS, FALLBACK_POSTS } from './catalog.js?v=2.0.38';
+import { CONFIG, POINT_DEFAULTS, BRAIN_GAMES, brainGameMeta } from './config.js?v=2.0.39';
+import { ensureClient, clientSync, signedResultUrl } from './supabase.js?v=2.0.39';
+import { FALLBACK_PROGRAMS, FALLBACK_COHORTS, FALLBACK_COUPONS, FALLBACK_POSTS } from './catalog.js?v=2.0.39';
 
 export var state = {
   mode: 'local',
@@ -959,6 +959,22 @@ export async function adminUpdatePackage(id, patch) {
     return res.data;
   }
   return localUpdate('neuro_packages', id, patch);
+}
+
+export async function adminDeletePackage(id) {
+  if (state.mode === 'live') {
+    var clearRes = await clientSync().from('neuro_training_sessions').update({ package_id: null }).eq('package_id', id);
+    if (clearRes.error) throw new Error(friendlyError(clearRes.error));
+    var res = await clientSync().from('neuro_packages').delete().eq('id', id);
+    if (res.error) throw new Error(friendlyError(res.error));
+    return true;
+  }
+  var sessions = local().neuro_sessions || [];
+  for (var i = 0; i < sessions.length; i++) {
+    if (String(sessions[i].package_id) === String(id)) sessions[i].package_id = null;
+  }
+  localDelete('neuro_packages', id);
+  return true;
 }
 
 export async function adminSaveSession(payload, options) {
