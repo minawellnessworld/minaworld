@@ -4,7 +4,7 @@
 import {
   CHECK_TYPES, BOOKING_STATUS, BOOKING_PAYMENT_STATUS, PAYMENT_STATUS, ROLES, GRADES,
   COMMUNITY_CATEGORIES, ENROLLMENT_STATUS, categoryLabel, POINT_REASONS
-} from '../config.js?v=2.0.40';
+} from '../config.js?v=2.0.41';
 import {
   state, isAdmin, isStaff, listProfiles, listPackages, adminSavePackage, adminUpdatePackage, adminDeletePackage,
   listSessions, adminSaveSession, listAllPrograms, adminUpdateProgram,
@@ -12,22 +12,22 @@ import {
   listMaterials, adminCreateMaterial, listCoupons, adminCreateCoupon, adminUpdateCoupon,
   listNotes, adminCreateNote, listPayments, adminSetPaymentStatus, friendlyError, todayStr,
   getPointSettings, adminUpdatePointSettings, adminAdjustPoints, listAllPointTransactions
-} from '../store.js?v=2.0.40';
+} from '../store.js?v=2.0.41';
 import {
   icon, esc, fmtKRW, fmtDate, fmtDateTime, toast, emptyState, noticeBox, badge,
   openSheet, closeSheet, confirmDialog, setBusy, go
-} from '../ui.js?v=2.0.40';
-import { logAudit } from '../store-security.js?v=2.0.40';
-import * as OverviewTab from './admin/overview.js?v=2.0.40';
-import * as BookingsTab from './admin/bookings.js?v=2.0.40';
-import * as MembersTab from './admin/members.js?v=2.0.40';
-import * as ResultsTab from './admin/results.js?v=2.0.40';
-import * as ContentTab from './admin/content.js?v=2.0.40';
-import * as OrgsTab from './admin/orgs.js?v=2.0.40';
-import * as SettlementsTab from './admin/settlements.js?v=2.0.40';
-import * as AuditTab from './admin/audit.js?v=2.0.40';
-import * as SecurityTab from './admin/security.js?v=2.0.40';
-import { captureSectionHtml, bindNeuroCapture } from './admin/neuro-capture.js?v=2.0.40';
+} from '../ui.js?v=2.0.41';
+import { logAudit } from '../store-security.js?v=2.0.41';
+import * as OverviewTab from './admin/overview.js?v=2.0.41';
+import * as BookingsTab from './admin/bookings.js?v=2.0.41';
+import * as MembersTab from './admin/members.js?v=2.0.41';
+import * as ResultsTab from './admin/results.js?v=2.0.41';
+import * as ContentTab from './admin/content.js?v=2.0.41';
+import * as OrgsTab from './admin/orgs.js?v=2.0.41';
+import * as SettlementsTab from './admin/settlements.js?v=2.0.41';
+import * as AuditTab from './admin/audit.js?v=2.0.41';
+import * as SecurityTab from './admin/security.js?v=2.0.41';
+import { captureSectionHtml, bindNeuroCapture } from './admin/neuro-capture.js?v=2.0.41';
 
 var TABS = [
   { id: 'overview', label: '운영 요약', ico: 'chart' },

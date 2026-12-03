@@ -6,9 +6,9 @@
      · 프로그램·기수·쿠폰·기본 게시글만 시드로 보관
      · 개인 측정 데이터는 절대 임의 생성하지 않음 (빈 상태 표시)
    ===================================================================== */
-import { CONFIG, POINT_DEFAULTS, BRAIN_GAMES, brainGameMeta } from './config.js?v=2.0.40';
-import { ensureClient, clientSync, signedResultUrl } from './supabase.js?v=2.0.40';
-import { FALLBACK_PROGRAMS, FALLBACK_COHORTS, FALLBACK_COUPONS, FALLBACK_POSTS } from './catalog.js?v=2.0.40';
+import { CONFIG, POINT_DEFAULTS, BRAIN_GAMES, brainGameMeta } from './config.js?v=2.0.41';
+import { ensureClient, clientSync, signedResultUrl } from './supabase.js?v=2.0.41';
+import { FALLBACK_PROGRAMS, FALLBACK_COHORTS, FALLBACK_COUPONS, FALLBACK_POSTS } from './catalog.js?v=2.0.41';
 
 export var state = {
   mode: 'local',
@@ -92,6 +92,29 @@ export function passwordIssue(password) {
   return '';
 }
 
+export function normalizePhone(raw) {
+  return String(raw || '').replace(/[^0-9]/g, '');
+}
+
+export function isValidMobilePhone(raw) {
+  return /^01[016789][0-9]{7,8}$/.test(normalizePhone(raw));
+}
+
+export function formatPhone(raw) {
+  var d = normalizePhone(raw);
+  if (d.length === 11) return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+  if (d.length === 10) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+  return String(raw || '').trim();
+}
+
+export function phoneToAuthEmail(raw) {
+  return normalizePhone(raw) + '@phone.minaworld.co.kr';
+}
+
+export function isSyntheticPhoneEmail(email) {
+  return /@phone\.minaworld\.co\.kr$/i.test(String(email || '').trim());
+}
+
 /* ---------------------------------------------------------------- utils */
 function uid() {
   if (typeof crypto !== 'undefined' && crypto.randomUUID) return crypto.randomUUID();
@@ -138,9 +161,9 @@ export function friendlyError(err) {
   var code = err && err.code ? String(err.code) : '';
   if (/idx_bookings_no_overlap/i.test(msg)) return '이미 예약된 시간대입니다. 다른 시간을 선택해 주세요.';
   if (code === '23505' && /preferred_date|preferred_time/i.test(msg)) return '이미 예약된 시간대입니다. 다른 시간을 선택해 주세요.';
-  if (/Invalid login credentials/i.test(msg)) return '이메일 또는 비밀번호가 올바르지 않습니다.';
+  if (/Invalid login credentials/i.test(msg)) return '휴대폰 번호(또는 이메일) 또는 비밀번호가 올바르지 않습니다.';
   if (/Email not confirmed/i.test(msg)) return '이메일 인증이 필요합니다. 받은 편지함의 인증 메일을 확인해 주세요.';
-  if (/User already registered|already been registered/i.test(msg)) return '이미 가입된 이메일입니다. 로그인해 주세요.';
+  if (/User already registered|already been registered/i.test(msg)) return '이미 가입된 계정입니다. 로그인해 주세요.';
   if (/Password should be at least|password.*at least .* characters/i.test(msg)) return '비밀번호는 8자 이상이어야 합니다.';
   if (/Password should contain|password.*characters of each/i.test(msg)) return '비밀번호에 영문과 숫자를 모두 포함해 주세요.';
   if (/row-level security|new row violates|permission denied/i.test(msg)) return '이 작업을 수행할 권한이 없습니다. (관리자 권한 또는 정책 확인 필요)';
@@ -367,9 +390,18 @@ export async function refreshProfile() {
 }
 
 /* ---------------------------------------------------------------- auth */
-export async function signIn(email, password) {
-  var mail = String(email || '').trim().toLowerCase();
-  if (!mail || !password) throw new Error('이메일과 비밀번호를 입력해 주세요.');
+export async function signIn(identifier, password) {
+  var raw = String(identifier || '').trim();
+  if (!raw || !password) throw new Error('휴대폰 번호(또는 이메일)와 비밀번호를 입력해 주세요.');
+  var mail = '';
+  if (raw.indexOf('@') >= 0) {
+    mail = raw.toLowerCase();
+  } else {
+    if (!isValidMobilePhone(raw)) {
+      throw new Error('올바른 휴대폰 번호(010-0000-0000) 또는 이메일을 입력해 주세요.');
+    }
+    mail = phoneToAuthEmail(raw);
+  }
 
   if (state.mode === 'live') {
     var res = await clientSync().auth.signInWithPassword({ email: mail, password: password });
@@ -406,20 +438,33 @@ export async function signIn(email, password) {
 }
 
 export async function signUp(payload) {
-  var mail = String(payload.email || '').trim().toLowerCase();
+  var rawEmail = String(payload.email || '').trim().toLowerCase();
+  var rawPhone = String(payload.phone || '').trim();
   var password = String(payload.password || '');
+  var mail = rawEmail;
+  var phoneFormatted = rawPhone ? formatPhone(rawPhone) : '';
   var fullName = String(payload.fullName || '').trim();
-  var phone = String(payload.phone || '').trim();
-  if (!mail || !password) throw new Error('이메일과 비밀번호를 입력해 주세요.');
+
+  if (!mail) {
+    if (!isValidMobilePhone(rawPhone)) {
+      throw new Error('올바른 휴대폰 번호(예: 010-0000-0000)를 입력해 주세요.');
+    }
+    var digits = normalizePhone(rawPhone);
+    mail = phoneToAuthEmail(digits);
+    phoneFormatted = formatPhone(digits);
+    if (!fullName) fullName = '회원 ' + digits.slice(-4);
+  } else {
+    if (!fullName) fullName = mail.split('@')[0] || '회원';
+  }
+  if (!password) throw new Error('비밀번호를 입력해 주세요.');
   var pwIssue = passwordIssue(password);
   if (pwIssue) throw new Error(pwIssue);
-  if (!fullName) throw new Error('이름을 입력해 주세요.');
 
   if (state.mode === 'live') {
     var res = await clientSync().auth.signUp({
       email: mail,
       password: password,
-      options: { data: { full_name: fullName, phone: phone } }
+      options: { data: { full_name: fullName, phone: phoneFormatted } }
     });
     if (res.error) throw new Error(friendlyError(res.error));
     if (!res.data.session) {
@@ -432,7 +477,7 @@ export async function signUp(payload) {
 
   var db = local();
   for (var i = 0; i < db.accounts.length; i++) {
-    if (db.accounts[i].email === mail) throw new Error('이미 가입된 이메일입니다. 로그인해 주세요.');
+    if (db.accounts[i].email === mail) throw new Error('이미 가입된 계정입니다. 로그인해 주세요.');
   }
   var id = uid();
   var isOwner = mail === 'minawellnessworld@gmail.com';
@@ -441,7 +486,7 @@ export async function signUp(payload) {
     id: id,
     email: mail,
     full_name: fullName,
-    phone: phone,
+    phone: phoneFormatted,
     role: isOwner ? 'admin' : 'member',
     member_grade: isOwner ? 'Alignment' : 'Welcome',
     goals: [],

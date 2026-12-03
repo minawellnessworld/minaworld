@@ -1,8 +1,8 @@
 /* S05. NEURO TRAINING · MIND CARE · BRAIN WELLNESS — 뉴로피드백 4종 + 10종 프로그램 */
-import { BRAND } from '../config.js?v=2.0.40';
-import { getPrograms, friendlyError } from '../store.js?v=2.0.40';
-import { icon, esc, fmtKRW, emptyState, noticeBox, openSheet, closeSheet } from '../ui.js?v=2.0.40';
-import { openBookingFlow } from '../booking.js?v=2.0.40';
+import { BRAND } from '../config.js?v=2.0.41';
+import { getPrograms, friendlyError } from '../store.js?v=2.0.41';
+import { icon, esc, fmtKRW, emptyState, noticeBox, openSheet, closeSheet } from '../ui.js?v=2.0.41';
+import { openBookingFlow } from '../booking.js?v=2.0.41';
 
 var FILTERS = [
   { id: 'all', label: '전체' },
