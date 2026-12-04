@@ -76,8 +76,27 @@ export function fmtKRW(amount) {
   return n.toLocaleString('ko-KR') + '원';
 }
 
+/* 시간대가 명시된 값(ISO 8601 + offset / Z)만 UTC+9(한국)로 계산합니다.
+   날짜만 있는 값(예: 예약일 '2026-12-10')은 시간대 변환 없이 그대로 씁니다. */
+function pad2(n) { return ('0' + n).slice(-2); }
+
+function kstParts(value) {
+  var text = String(value);
+  var hasZone = /\d{2}:\d{2}/.test(text) && /(?:Z|[+-]\d{2}:?\d{2})$/.test(text);
+  if (!hasZone) return null;
+  var d = new Date(text);
+  if (isNaN(d.getTime())) return null;
+  var kst = new Date(d.getTime() + 9 * 3600 * 1000);
+  return {
+    y: kst.getUTCFullYear(), m: kst.getUTCMonth() + 1, d: kst.getUTCDate(),
+    hh: kst.getUTCHours(), mm: kst.getUTCMinutes()
+  };
+}
+
 export function fmtDate(value) {
   if (!value) return '';
+  var p = kstParts(value);
+  if (p) return p.y + '.' + pad2(p.m) + '.' + pad2(p.d);
   var text = String(value);
   var match = text.match(/^(\d{4})-(\d{2})-(\d{2})/);
   if (match) return match[1] + '.' + match[2] + '.' + match[3];
@@ -86,6 +105,8 @@ export function fmtDate(value) {
 
 export function fmtDateTime(value) {
   if (!value) return '';
+  var p = kstParts(value);
+  if (p) return p.y + '.' + pad2(p.m) + '.' + pad2(p.d) + ' ' + pad2(p.hh) + ':' + pad2(p.mm);
   var d = new Date(value);
   if (isNaN(d.getTime())) return fmtDate(value);
   var hh = ('0' + d.getHours()).slice(-2);

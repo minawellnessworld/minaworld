@@ -43,7 +43,7 @@ export var CONFIG = {
   SUPABASE_SCHEMA: 'public',
   STORAGE_BUCKET: 'brain-results',
   GA_MEASUREMENT_ID: 'G-TTMVKBHNZM',
-  APP_VERSION: '2.0.42',
+  APP_VERSION: '2.0.43',
   SCHEMA_VERSION: 'v2',
   SITE_URL: 'https://www.minaworld.co.kr',
   CONTACT_EMAIL: 'minawellnessworld@gmail.com',
@@ -92,12 +92,36 @@ export var BRAND = {
    ===================================================================== */
 export var HEROES_EVENT = {
   postId: '86e3781e-0eba-494f-b758-04261f5a067c',
-  image: '../assets/event-heroes-braincheck.jpg',
+  image: '../assets/event-heroes-standing.jpg',
   tag: 'SPECIAL THANKS EVENT',
   title: '경찰관 · 소방관 무료 뇌파측정',
   desc: '늘 우리의 안전을 지켜주시는 경찰관·소방관분들께 감사한 마음을 담아 무료로 진행합니다.',
   points: ['스트레스·긴장도 확인', '집중력·수면 체크', '두뇌 컨디션 리포트'],
-  contact: '010-5424-0807'
+  contact: '010-5424-0807',
+  /* 상세 갤러리(대표 사진 제외 3장) — 웹 assets 경로를 그대로 씁니다. */
+  gallery: [
+    { src: '../assets/event-heroes-braincheck.jpg', alt: '경찰관·소방관 무료 뇌파측정 이벤트 합동 포스터',
+      caption: '경찰관·소방관 함께 진행하는 무료 뇌파측정 이벤트' },
+    { src: '../assets/event-police-square.jpg', alt: '경찰관 무료 뇌파측정 이벤트 포스터',
+      caption: 'POLICE WELLNESS EVENT — 경찰관·지구대·파출소 팀 모집' },
+    { src: '../assets/event-firefighter-square.jpg', alt: '소방관 무료 뇌파측정 이벤트 포스터',
+      caption: 'FIREFIGHTER WELLNESS EVENT — 소방서·119안전센터 팀 모집' }
+  ],
+  /* 상세 안내 6개 항목 */
+  details: [
+    { no: '01', title: '대상',
+      body: '현직 경찰관(지구대·파출소·경찰서)과 소방관(소방서·119안전센터) 모두 참여하실 수 있습니다. 개인 신청은 물론 팀·부서 단위 신청도 가능합니다.' },
+    { no: '02', title: '점검 내용',
+      body: '무선 헤드밴드를 착용하고 편안히 앉아 있는 동안 두뇌 컨디션을 확인합니다.\n• 스트레스·긴장도 현재 상태 확인\n• 집중력·수면 회복 밸런스 체크\n• 두뇌 컨디션 맞춤 리포트 안내\n의료적 검사가 아닌, 일상 속 컨디션 관리를 위한 웰니스 체크입니다.' },
+    { no: '03', title: '소요 시간 · 장소',
+      body: '조용한 공간이면 어디서나 진행할 수 있습니다. 측정은 한 분씩 차분히 진행하며, 팀 단위 신청은 인원과 근무 일정에 맞춰 소요 시간을 함께 조율해 드립니다.\n방문 상담 및 협의를 거쳐 경찰서·소방서·지구대 안으로 직접 찾아가 측정해 드리는 출장 진행도 가능합니다.' },
+    { no: '04', title: '촬영 안내 — 편하게 오세요',
+      body: '콘텐츠 제작 시 뒷모습 촬영을 원칙으로 하며, 앞모습이 노출되는 경우에는 모자이크·이모티콘으로 가립니다.\n촬영을 원치 않으시는 경우, 사진·영상 촬영 없이도 무료 뇌파측정과 결과 안내는 동일하게 편하게 도와드립니다.' },
+    { no: '05', title: '복장 · 준비물',
+      body: '근무복 또는 편한 복장 그대로 오셔도 됩니다. 특별히 준비하실 것은 없습니다.' },
+    { no: '06', title: '신청 및 문의',
+      body: '전화·문자 010-5424-0807 또는 앱 홈페이지 문의로 신청해 주세요.\n대표 이미나 · 국제종합뇌과학 소속 뇌교육상담사 / MINA Wellness World' }
+  ]
 };
 
 export var MINA_MEANING = [

@@ -1,17 +1,17 @@
 /* S07. MINA COMMUNITY — 7개 카테고리 · 게시글 · 댓글 + 하루 한 스푼, 뇌과학 연재 */
-import { COMMUNITY_CATEGORIES, categoryLabel, BRAND, HEROES_EVENT } from '../config.js?v=2.0.42';
+import { COMMUNITY_CATEGORIES, categoryLabel, BRAND, HEROES_EVENT } from '../config.js?v=2.0.43';
 import {
   state, listPosts, getPost, createPost, updatePost, deletePost,
   listComments, addComment, deleteComment, isStaff, isAdmin, friendlyError
-} from '../store.js?v=2.0.42';
+} from '../store.js?v=2.0.43';
 import {
   listSpoonArticles, getSpoonArticle, spoonDateLabel, spoonWeekday
-} from '../spoon.js?v=2.0.42';
+} from '../spoon.js?v=2.0.43';
 import {
   icon, esc, timeAgo, fmtDateTime, toast, emptyState, noticeBox, sectionHead,
   badge, openSheet, closeSheet, setBusy, confirmDialog, go, track
-} from '../ui.js?v=2.0.42';
-import { shareBar, shareChipButton, shareIconButton } from '../share.js?v=2.0.42';
+} from '../ui.js?v=2.0.43';
+import { shareBar, shareChipButton, shareIconButton } from '../share.js?v=2.0.43';
 
 var SPOON_TAG = '하루 한 스푼';
 
@@ -291,11 +291,34 @@ async function renderDetail(ctx, postId) {
       '</div>'
     : '';
 
+  /* 이벤트 공지는 본문을 6개 안내 카드(event-info)로 구조화해 보여 주므로
+     같은 내용이 두 번 나오지 않도록 평문 본문은 생략합니다. */
+  var bodyHtml = String(post.id) === HEROES_EVENT.postId
+    ? ''
+    : '<div class="post-body">' + esc(post.body).replace(/\n/g, '<br>') + '</div>';
+
   var poster = String(post.id) === HEROES_EVENT.postId
     ? '<figure class="event-poster">' +
-        '<img src="' + esc(HEROES_EVENT.image) + '" alt="경찰관 · 소방관 무료 뇌파측정 이벤트 포스터">' +
+        '<img src="' + esc(HEROES_EVENT.image) + '" alt="경찰관 · 소방관 무료 뇌파측정 이벤트 대표 사진">' +
         '<figcaption class="muted small">개인 및 팀 단위(지구대·파출소·119안전센터) 신청 · 문의 ' + esc(HEROES_EVENT.contact) + '</figcaption>' +
-      '</figure>'
+      '</figure>' +
+      (HEROES_EVENT.gallery && HEROES_EVENT.gallery.length
+        ? '<div class="event-gallery">' + HEROES_EVENT.gallery.map(function (g) {
+            return '<figure class="event-gallery-item">' +
+              '<img src="' + esc(g.src) + '" alt="' + esc(g.alt) + '" loading="lazy">' +
+              '<figcaption class="muted small">' + esc(g.caption || '') + '</figcaption>' +
+            '</figure>';
+          }).join('') + '</div>'
+        : '') +
+      (HEROES_EVENT.details && HEROES_EVENT.details.length
+        ? '<div class="event-info">' + HEROES_EVENT.details.map(function (d) {
+            return '<section class="event-info-card' + (d.no === '04' ? ' is-accent' : '') + '">' +
+              '<div class="event-info-head"><span class="event-info-no">' + esc(d.no) + '</span>' +
+              '<strong>' + esc(d.title) + '</strong></div>' +
+              '<p>' + esc(d.body).replace(/\n/g, '<br>') + '</p>' +
+            '</section>';
+          }).join('') + '</div>'
+        : '')
     : '';
 
   var postShareBtn = (post.category === 'neuroscience' && !post.is_hidden)
@@ -326,7 +349,7 @@ async function renderDetail(ctx, postId) {
       '<div class="post-meta"><span>' + esc(post.author_name || 'MINA WORLD') + '</span><span>' + fmtDateTime(post.created_at) + '</span></div>' +
       adminBar +
       poster +
-      '<div class="post-body">' + esc(post.body).replace(/\n/g, '<br>') + '</div>' +
+      bodyHtml +
     '</article>' +
 
     '<section class="section">' +

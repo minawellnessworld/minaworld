@@ -3484,3 +3484,21 @@ body.portal-mode .mode-banner { display: none; }
 .event-poster { margin: 0 0 16px; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--line); background: var(--box); }
 .event-poster img { display: block; width: 100%; height: auto; }
 .event-poster figcaption { padding: 9px 12px; font-size: 11px; }
+
+/* 이벤트 상세 갤러리(대표 사진 외 3장) */
+.event-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 0 0 16px; }
+.event-gallery-item { margin: 0; border-radius: var(--radius-sm, 10px); overflow: hidden; border: 1px solid var(--line); background: var(--box); }
+.event-gallery-item img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 8%; }
+.event-gallery-item figcaption { padding: 5px 7px; font-size: 9.5px; line-height: 1.35; word-break: keep-all; }
+
+/* 이벤트 상세 안내 6개 항목 */
+.event-info { display: flex; flex-direction: column; gap: 8px; margin: 0 0 18px; }
+.event-info-card {
+  padding: 12px 14px; border-radius: var(--radius-md); border: 1px solid var(--line);
+  background: var(--box); color: #202A40;
+}
+.event-info-card.is-accent { border-color: rgba(201, 169, 110, 0.55); background: rgba(201, 169, 110, 0.1); }
+.event-info-head { display: flex; align-items: center; gap: 7px; margin-bottom: 5px; }
+.event-info-no { font-size: 10px; font-weight: 800; letter-spacing: 0.12em; color: #A8894B; }
+.event-info-head strong { font-size: 13px; font-weight: 800; letter-spacing: -0.01em; }
+.event-info-card p { margin: 0; font-size: 12px; line-height: 1.7; word-break: keep-all; }
