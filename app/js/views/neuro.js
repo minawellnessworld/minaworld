@@ -1,7 +1,7 @@
 /* S03. NEURO TRAINING — 뉴로피드백 패키지 · 훈련 기록 */
-import { state, getPrograms, listPackages, listSessions, listBookings, friendlyError } from '../store.js?v=2.0.44';
-import { icon, esc, fmtKRW, fmtDate, toast, emptyState, noticeBox, sectionHead, chartBaseOptions } from '../ui.js?v=2.0.44';
-import { openBookingFlow, bookingItemHtml, bindBookingActions } from '../booking.js?v=2.0.44';
+import { state, getPrograms, listPackages, listSessions, listBookings, friendlyError } from '../store.js?v=2.0.45';
+import { icon, esc, fmtKRW, fmtDate, toast, emptyState, noticeBox, sectionHead, chartBaseOptions } from '../ui.js?v=2.0.45';
+import { openBookingFlow, bookingItemHtml, bindBookingActions } from '../booking.js?v=2.0.45';
 
 function packageCard(program) {
   var isSingle = program.id === 'neuro_1';
