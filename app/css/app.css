@@ -3482,13 +3482,13 @@ body.portal-mode .mode-banner { display: none; }
 .event-hero-cta { display: inline-flex; align-items: center; gap: 2px; margin-top: 4px; font-size: 11px; font-weight: 800; color: var(--yellow); }
 
 .event-poster { margin: 0 0 16px; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--line); background: var(--box); }
-.event-poster img { display: block; width: 100%; height: auto; }
+.event-poster img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 12%; }
 .event-poster figcaption { padding: 9px 12px; font-size: 11px; }
 
-/* 이벤트 상세 갤러리(대표 사진 외 3장) */
+/* 이벤트 상세 갤러리(대표 사진 외 3장) — 포스터 글자가 잘리지 않도록 contain */
 .event-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 0 0 16px; }
 .event-gallery-item { margin: 0; border-radius: var(--radius-sm, 10px); overflow: hidden; border: 1px solid var(--line); background: var(--box); }
-.event-gallery-item img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 8%; }
+.event-gallery-item img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: contain; background: #0A1226; }
 .event-gallery-item figcaption { padding: 5px 7px; font-size: 9.5px; line-height: 1.35; word-break: keep-all; }
 
 /* 이벤트 상세 안내 6개 항목 */
