@@ -128,8 +128,34 @@
 
   <main>
 
-    <!-- 📢 공지사항 · 진행 중인 이벤트 (경찰관·소방관 무료 뇌파측정) -->
-    <section id="event-heroes" class="pt-36 md:pt-40 pb-8 md:pb-10 relative">
+    <!-- 커뮤니티 상단 헤더 & 분리 탭 (인사이트 · 이벤트 · 공지사항) -->
+    <section id="community-tabs" class="pt-36 md:pt-40 pb-6 relative">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <div class="inline-block px-3 py-1 rounded-full bg-brand-accent/10 border border-brand-accent/30 text-brand-accent text-xs font-semibold mb-3">MINA COMMUNITY</div>
+            <h1 class="text-3xl md:text-4xl font-bold text-white">커뮤니티</h1>
+          </div>
+          <p class="text-slate-400 text-xs sm:text-sm">인사이트, 진행 중인 이벤트, 공지사항을 탭으로 나누어 편하게 확인하세요.</p>
+        </div>
+
+        <div class="inline-flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-brand-card/90 border border-white/10" role="tablist" aria-label="커뮤니티 목록 구분">
+          <button type="button" role="tab" onclick="switchCommunityTab('insights')" data-community-tab="insights" class="community-tab-btn px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-gradient-to-r from-brand-accent to-pink-500 text-white shadow-lg shadow-brand-accent/25 inline-flex items-center gap-1.5">
+            🧠 인사이트
+          </button>
+          <button type="button" role="tab" onclick="switchCommunityTab('events')" data-community-tab="events" class="community-tab-btn px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/5 inline-flex items-center gap-1.5">
+            <span>🎖️ 이벤트</span>
+            <span class="px-1.5 py-0.5 rounded-full bg-brand-gold/20 text-brand-gold text-[10px] font-bold">진행 중</span>
+          </button>
+          <button type="button" role="tab" onclick="switchCommunityTab('notices')" data-community-tab="notices" class="community-tab-btn px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/5 inline-flex items-center gap-1.5">
+            📢 공지사항
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 📢 진행 중인 이벤트 (경찰관·소방관 무료 뇌파측정) -->
+    <section id="event-heroes" data-community-panel="events" class="hidden pt-4 pb-20 md:pb-28 relative">
       <div class="max-w-7xl mx-auto px-6">
         <div class="relative overflow-hidden rounded-3xl border border-brand-gold/30 bg-gradient-to-br from-brand-card via-brand-navy to-brand-dark shadow-2xl shadow-black/40 card-glow">
           <div class="absolute -top-28 -right-24 w-80 h-80 bg-brand-accent/15 rounded-full blur-3xl pointer-events-none"></div>
@@ -309,7 +335,7 @@
     </section>
 
     <!-- 4. 하루 한 스푼, 뇌과학 (아티클) 섹션 -->
-  <section id="articles" class="pt-8 pb-24 md:pt-12 md:pb-32 relative">
+  <section id="articles" data-community-panel="insights" class="pt-4 pb-24 md:pb-32 relative">
     <div class="max-w-7xl mx-auto px-6">
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
         <div>
@@ -910,6 +936,62 @@
       </div>
     </div>
   </section>
+
+    <!-- 📢 공지사항 탭 목록 -->
+    <section id="notices" data-community-panel="notices" class="hidden pt-4 pb-24 md:pb-32 relative">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="mb-8">
+          <div class="inline-block px-3 py-1 rounded-full bg-brand-gold/10 text-brand-gold text-xs font-semibold mb-3">NOTICES</div>
+          <h2 class="text-3xl md:text-4xl font-bold text-white mb-2">공지사항</h2>
+          <p class="text-slate-400 text-sm">MINA Wellness World의 주요 소식과 안내를 확인하세요.</p>
+        </div>
+
+        <div class="space-y-4">
+          <article class="p-6 rounded-2xl bg-brand-card/90 border border-brand-gold/30 hover:border-brand-gold/60 transition-all">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-brand-gold/15 text-brand-gold text-xs font-semibold">중요 공지 · 이벤트</span>
+              <span class="text-xs text-slate-400">2026.12.04</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">[공지] 경찰관 · 소방관 무료 뇌파측정 이벤트 진행 안내</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-4" style="word-break: keep-all;">
+              현직 경찰관·소방관분들을 위한 무료 두뇌 컨디션 체크 이벤트를 진행합니다. 개인 및 지구대·파출소·119안전센터 팀 단위 신청이 가능하며, 자세한 점검 내용과 촬영·복장 안내는 이벤트 탭에서 확인하실 수 있습니다.
+            </p>
+            <button type="button" onclick="switchCommunityTab('events')" class="inline-flex items-center gap-1 text-xs font-semibold text-brand-gold hover:underline">
+              이벤트 상세 보기 →
+            </button>
+          </article>
+
+          <article class="p-6 rounded-2xl bg-brand-card/80 border border-white/10 hover:border-brand-accent/40 transition-all">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-brand-accent/15 text-brand-accent text-xs font-semibold">플랫폼 안내</span>
+              <span class="text-xs text-slate-400">2026.11.24</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">[안내] MINA WORLD 모바일 웰니스 앱(PWA) 오픈</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-4" style="word-break: keep-all;">
+              뇌과학 인사이트 읽기, 두뇌 트레이닝 미니게임, 나의 뇌건강 기록 확인까지 모바일 웹 앱에서 바로 이용하실 수 있습니다. 홈 화면에 추가해 앱처럼 편하게 사용해 보세요.
+            </p>
+            <a href="app/" class="inline-flex items-center gap-1 text-xs font-semibold text-brand-accent hover:underline">
+              MINA 앱 바로 열기 →
+            </a>
+          </article>
+
+          <article class="p-6 rounded-2xl bg-brand-card/80 border border-white/10 hover:border-brand-purple/40 transition-all">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-brand-purple/15 text-brand-purple text-xs font-semibold">연재 · 문의</span>
+              <span class="text-xs text-slate-400">2026.11.16</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">[안내] 매일 새 글 '하루 한 스푼, 뇌과학' 연재 및 기관·기업 문의 안내</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-4" style="word-break: keep-all;">
+              매일 오전 뇌과학·집중력·수면·뉴로피드백 주제의 인사이트가 업데이트됩니다. 기업 복지 강의, 학교·기관 프로그램, 개인 두뇌 컨디션 상담 문의는 문의 페이지에서 남겨 주세요.
+            </p>
+            <a href="contact.html" class="inline-flex items-center gap-1 text-xs font-semibold text-brand-purple hover:underline">
+              문의 남기기 →
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="py-14 border-t border-white/10 text-xs text-slate-400 bg-brand-dark/95">
@@ -987,6 +1069,47 @@
 
 
   <script>
+    // 커뮤니티 상단 탭 전환 (인사이트 · 이벤트 · 공지사항)
+    function switchCommunityTab(tabName) {
+      var valid = { insights: true, events: true, notices: true };
+      var target = valid[tabName] ? tabName : 'insights';
+
+      document.querySelectorAll('[data-community-panel]').forEach(function (panel) {
+        if (panel.getAttribute('data-community-panel') === target) {
+          panel.classList.remove('hidden');
+        } else {
+          panel.classList.add('hidden');
+        }
+      });
+
+      document.querySelectorAll('[data-community-tab]').forEach(function (btn) {
+        var isActive = btn.getAttribute('data-community-tab') === target;
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        if (isActive) {
+          btn.className = 'community-tab-btn px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-gradient-to-r from-brand-accent to-pink-500 text-white shadow-lg shadow-brand-accent/25 inline-flex items-center gap-1.5';
+        } else {
+          btn.className = 'community-tab-btn px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/5 inline-flex items-center gap-1.5';
+        }
+      });
+    }
+
+    (function initCommunityTab() {
+      var params = new URLSearchParams(window.location.search);
+      var qTab = params.get('tab');
+      var hash = window.location.hash;
+      if (qTab === 'events' || hash === '#event-heroes') {
+        switchCommunityTab('events');
+      } else if (qTab === 'notices' || hash === '#notices') {
+        switchCommunityTab('notices');
+      } else {
+        switchCommunityTab('insights');
+      }
+      window.addEventListener('hashchange', function () {
+        if (window.location.hash === '#event-heroes') switchCommunityTab('events');
+        else if (window.location.hash === '#notices') switchCommunityTab('notices');
+      });
+    })();
+
     // 아티클 요일/카테고리별 필터링
     function filterArticles(day) {
       window.__articleTag = day;

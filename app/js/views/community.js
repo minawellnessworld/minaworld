@@ -1,17 +1,17 @@
 /* S07. MINA COMMUNITY — 7개 카테고리 · 게시글 · 댓글 + 하루 한 스푼, 뇌과학 연재 */
-import { COMMUNITY_CATEGORIES, categoryLabel, BRAND, HEROES_EVENT } from '../config.js?v=2.0.48';
+import { COMMUNITY_CATEGORIES, categoryLabel, BRAND, HEROES_EVENT } from '../config.js?v=2.0.49';
 import {
   state, listPosts, getPost, createPost, updatePost, deletePost,
   listComments, addComment, deleteComment, isStaff, isAdmin, friendlyError
-} from '../store.js?v=2.0.48';
+} from '../store.js?v=2.0.49';
 import {
   listSpoonArticles, getSpoonArticle, spoonDateLabel, spoonWeekday
-} from '../spoon.js?v=2.0.48';
+} from '../spoon.js?v=2.0.49';
 import {
   icon, esc, timeAgo, fmtDateTime, toast, emptyState, noticeBox, sectionHead,
   badge, openSheet, closeSheet, setBusy, confirmDialog, go, track
-} from '../ui.js?v=2.0.48';
-import { shareBar, shareChipButton, shareIconButton } from '../share.js?v=2.0.48';
+} from '../ui.js?v=2.0.49';
+import { shareBar, shareChipButton, shareIconButton } from '../share.js?v=2.0.49';
 
 var SPOON_TAG = '하루 한 스푼';
 
@@ -464,13 +464,16 @@ export async function render(ctx) {
     }
   }
 
-  /* 경찰관·소방관 무료 뇌파측정 이벤트 — 커뮤니티 상단 배너 */
+  /* 경찰관·소방관 무료 뇌파측정 이벤트 — 전체/이벤트 탭에서만 상단 배너 표시 */
+  var showEventHero = showAll || category === 'event';
   var heroesPost = null;
-  try {
-    heroesPost = await getPost(HEROES_EVENT.postId);
-    if (heroesPost && heroesPost.is_hidden) heroesPost = null;
-  } catch (err) {
-    heroesPost = null;
+  if (showEventHero) {
+    try {
+      heroesPost = await getPost(HEROES_EVENT.postId);
+      if (heroesPost && heroesPost.is_hidden) heroesPost = null;
+    } catch (err) {
+      heroesPost = null;
+    }
   }
   var eventHero = heroesPost
     ? '<section class="section">' +
