@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TTMVKBHNZM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-TTMVKBHNZM');
+  </script>
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  <script>
+    if (location.protocol === 'http:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+      location.replace(location.href.replace('http:', 'https:'));
+    }
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>같은 길, 같은 대화, 같은 하루 — '인지 예비능'은 낯선 것과 사람에게서 쌓입니다 | 하루 한 스푼, 뇌과학 - MINA Wellness World</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+  <meta name="description" content="인지 예비능이 무엇이고 왜 교육·직업·활동 같은 대리 지표로 추정하는지, 수녀 연구(부검 14명)·러시 부검 코호트(294명)·사회 관계 메타분석(19편·24,966명)·ACTIVE 10년 추적(2,802명)·인지훈련 메타분석(51편)의 실제 수치와 한계를 정리했습니다. 뇌파측정으로 확인되는 것과 확인되지 않는 것, 시니어·가족이 함께하는 4주 루틴을 한 편에 담았습니다." />
+  <meta name="keywords" content="인지 예비능, cognitive reserve, 뇌 예비능, 새로운 배움, 낯선 자극, 사회적 대화, 시니어 인지 활력, 세대 간 대화, 신경가소성, 뉴로피드백, 뇌파측정, 무선 EEG, 미나월드, 뉴로웰니스" />
+  <meta name="robots" content="index, follow" />
+  <meta name="google-site-verification" content="Vi6kKPe24ViYvS4NbUpW02Nco_04PP_qHLX9UmNT3QM" />
+  <meta name="naver-site-verification" content="b397311e6eb26e5eec40f3994740c10e6a243a4a" />
+  <link rel="canonical" href="https://www.minaworld.co.kr/article-2026-12-06-cognitive-reserve-novelty-conversation.html" />
+  <meta property="og:site_name" content="MINA Wellness World" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.minaworld.co.kr/article-2026-12-06-cognitive-reserve-novelty-conversation.html" />
+  <meta property="og:title" content="같은 길, 같은 대화, 같은 하루 — '인지 예비능'은 낯선 것과 사람에게서 쌓입니다 | 하루 한 스푼, 뇌과학 - MINA Wellness World" />
+  <meta property="og:description" content="인지 예비능의 개념과 대리 지표, 활동·사람·낯섦을 다룬 연구 8편의 실제 수치와 한계를 정리했습니다. 뇌파측정으로 확인되는 것과 확인되지 않는 것, 시니어·가족이 함께하는 4주 루틴을 한 편에 담았습니다." />
+  <meta property="og:image" content="https://www.minaworld.co.kr/assets/og-mina-logo.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.minaworld.co.kr/assets/og-mina-logo.png" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts & Pretendard -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', 'sans-serif'],
+            serif: ['Cinzel', 'serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#070D1E',
+              navy: '#0B1633',
+              card: '#122046',
+              accent: '#FF7E95',
+              accentHover: '#FF607D',
+              gold: '#E5C07B',
+              mint: '#3CD070',
+              blue: '#4A90E2',
+              purple: '#A855F7'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #070D1E;
+      color: #E2E8F0;
+      font-family: 'Pretendard', sans-serif;
+    }
+    .card-glow {
+      box-shadow: 0 10px 30px -10px rgba(11, 22, 51, 0.7);
+    }
+    #reading-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(to right, #4A90E2, #22D3EE, #3CD070);
+      width: 0%;
+      z-index: 100;
+      transition: width 0.1s ease-out;
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col justify-between selection:bg-brand-accent selection:text-white">
+  
+  <!-- 상단 읽기 진행률 바 -->
+  <div id="reading-bar"></div>
+
+  <!-- 헤더 / 내비게이션 바 -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-brand-dark/85 border-b border-white/10 transition-all">
+    <div class="max-w-5xl mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <span class="font-serif font-bold text-xl tracking-wider text-white group-hover:text-brand-accent transition">MINA</span>
+        <span class="text-xs uppercase tracking-widest text-brand-accent font-semibold">Wellness World</span>
+      </a>
+
+      <div class="flex items-center gap-4 text-xs font-semibold">
+        <a href="community.html" class="hidden sm:inline-flex items-center gap-1.5 text-slate-300 hover:text-white px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition">
+          <span>📚 하루 한 스푼 뇌과학 목록</span>
+        </a>
+        <a href="index.html" class="inline-flex items-center gap-1 text-slate-300 hover:text-brand-accent transition">
+          <span>← 메인 홈으로</span>
+        </a>
+        <a href="contact.html" class="px-4 py-2 rounded-full bg-brand-accent hover:bg-brand-accentHover text-white shadow-md shadow-brand-accent/20 transition">
+          상담/제휴 문의
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 아티클 본문 영역 -->
+  <main class="max-w-4xl mx-auto px-6 py-12 md:py-16 w-full">
+    
+    <!-- 빵부스러기 내비게이션 -->
+    <nav class="flex items-center gap-2 text-xs text-slate-400 mb-8 overflow-x-auto no-scrollbar">
+      <a href="index.html" class="hover:text-white transition">홈</a>
+      <span>/</span>
+      <a href="community.html" class="hover:text-white transition">하루 한 스푼, 뇌과학</a>
+      <span>/</span>
+      <span class="text-brand-gold font-medium">일요일 · 인지 예비능과 새로운 배움</span>
+    </nav>
+
+    <!-- 아티클 헤더 -->
+    <header class="mb-12">
+      <div class="flex flex-wrap items-center gap-3 mb-4 text-xs">
+        <span class="px-3 py-1 rounded-full font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">일요일 · 생활 습관·시니어·가족</span>
+        <span class="text-slate-400">2026.12.06</span>
+        <span class="text-slate-500">·</span>
+        <span class="text-slate-400">20분 완독</span>
+      </div>
+
+      <h1 class="text-3xl md:text-5xl font-extrabold text-white leading-tight mb-4 tracking-tight" style="word-break: keep-all;">
+        같은 길, 같은 대화, 같은 하루 — '인지 예비능'은 낯선 것과 사람에게서 쌓입니다
+      </h1>
+      
+      <p class="text-base md:text-xl text-slate-300 font-medium leading-relaxed mb-8" style="word-break: keep-all;">
+        같은 나이, 같은 병리에도 어떤 분은 오래 스스로 일상을 꾸립니다. 이 차이를 설명하는 개념이 <strong class="text-white">인지 예비능</strong>입니다. 이 글은 예비능이 무엇이고 왜 교육·직업·활동 같은 <strong class="text-white">대리 지표로 추정</strong>하는지, 활동·사람·낯섦을 다룬 <strong class="text-white">연구 8편의 실제 수치와 한계</strong>, 뇌파측정으로 확인되는 것과 확인되지 않는 것, 시니어·가족이 함께하는 <strong class="text-white">4주 루틴</strong>을 한 편에 정리했습니다.
+      </p>
+
+      <!-- 작성자 정보 -->
+      <div class="flex items-center gap-4 py-4 px-5 rounded-2xl bg-brand-card/70 border border-white/10">
+        <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-emerald-400 to-brand-accent flex items-center justify-center text-lg font-bold text-white shadow-md">
+          M
+        </div>
+        <div>
+          <div class="text-sm font-bold text-white flex items-center gap-2">
+            이미나 대표
+            <span class="text-[11px] font-normal text-slate-400">| 뇌교육상담사 · MINA Wellness World</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-0.5">
+            뇌과학 기반 뉴로웰니스 솔루션으로 건강한 뇌 컨디션을 함께 만듭니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- 핵심 요약 콜아웃 박스 -->
+      <div class="mt-8 p-6 rounded-2xl bg-brand-navy border-l-4 border-brand-gold border-r border-t border-b border-white/10 card-glow">
+        <div class="flex items-center gap-2 text-brand-gold font-bold text-xs uppercase tracking-wider mb-2">
+          <span>💡 30초 핵심 요약 (Executive Summary)</span>
+        </div>
+        <p class="text-sm text-slate-200 leading-relaxed">
+          뇌에 쌓인 병리의 양이 비슷한데도 어떤 분은 오래 기능을 유지하고, 어떤 분은 더 이른 시기에 도움이 필요해집니다. 이 차이를 설명하는 개념이 <strong class="text-white">인지 예비능(cognitive reserve)</strong>입니다 — 뇌의 크기 같은 '양'이 아니라, 같은 병리에도 과제를 처리하는 <strong class="text-white">'방식'의 여유</strong>입니다(스턴 2012). 부검을 포함한 러시 코호트에서는 평균 89세 294명의 인지 활동이 병리와 별개로 저하 속도와 관련 있었고, 이른 삶과 늦은 삶의 활동이 <strong class="text-white">병리로 설명되지 않는 저하 변동의 14%</strong>를 설명했습니다(윌슨 등 2013). 사람 쪽 근거도 있습니다 — 19개 코호트·<strong class="text-white">24,966명</strong>을 묶은 메타분석에서 사회 접촉이 적은 사람의 치매 발생 위험은 <strong class="text-white">1.57배</strong>(1.32~1.85)였습니다(카이퍼 등 2015). 다만 이것은 관찰 연구이고, 정작 컴퓨터 인지훈련의 효과는 작았습니다(<strong class="text-white">g=0.22</strong>, 51편·4,885명, 램피트 등 2014). 그래서 오늘의 제안은 두뇌 게임이 아니라 <strong class="text-white">주 2회의 낯선 10분, 설명하는 대화, 그리고 4주 기록</strong>입니다.
+        </p>
+      </div>
+
+      <!-- 상단 비의료 고지 (필수) -->
+      <div class="mt-4 p-5 rounded-2xl bg-brand-accent/10 border border-brand-accent/40">
+        <p class="text-xs text-slate-200 leading-relaxed">
+          ⚠️ <strong class="text-white">본 글은 뇌과학 연구 동향과 비의료 웰니스 훈련 정보를 안내하는 글입니다.</strong> 미나월드의 뇌파측정과 뉴로피드백은 의료기관의 <strong class="text-white">진단·치료를 대체하지 않는 비의료 두뇌 훈련·뇌 컨디션 관리 서비스</strong>입니다. 기억력 저하가 걱정되거나 말·걸음·일상 동작의 변화가 뚜렷하다면, 먼저 의료기관에서 진료와 검사를 받으셔야 합니다.
+        </p>
+      </div>
+    </header>
+
+    <!-- 상세 본문 -->
+    <article class="mb-16">
+      <div class="prose prose-invert max-w-none text-slate-300 space-y-8 text-base leading-relaxed">
+        
+        <section class="space-y-4">
+          <h2 class="text-2xl font-bold text-white flex items-center gap-3 border-b border-white/10 pb-3">
+            <span class="text-brand-gold">01.</span> 왜 '익숙한 것'은 뇌를 깨우지 않는가 — 예비능이라는 개념
+          </h2>
+          <p>
+            2024년 12월 23일, 65세 이상 주민등록 인구가 <strong class="text-white">1,024만 4,550명</strong>으로 전체의 <strong class="text-white">20.00%</strong>를 넘어섰습니다(행정안전부). 초고령사회라는 말이 뉴스가 아니라 가족 식탁의 주제가 된 지 오래입니다. 그런데 같은 나이, 같은 진단, 비슷한 생활을 해 온 두 분이 남은 10년을 아주 다르게 살아가는 것을 우리는 자주 봅니다. 한 분은 80대까지 장보기와 일정을 스스로 하고, 다른 한 분은 훨씬 이른 시기에 누군가의 도움이 필요해집니다.
+          </p>
+          <p>
+            이 차이를 설명하려고 만들어진 개념이 <strong class="text-white">인지 예비능(cognitive reserve)</strong>입니다. 스턴(2012)은 예비능을 두 갈래로 나눴습니다. <strong class="text-white">뇌 예비능(brain reserve)</strong>은 뉴런과 시냅스의 수, 뇌의 크기처럼 병리를 견디는 '양'입니다. <strong class="text-white">인지 예비능</strong>은 같은 양의 병리가 있어도 과제를 처리하는 방식이 달라 기능이 유지되는 정도, 즉 '방식'의 여유입니다. 전자는 수동적 모델, 후자는 능동적 모델이라고 불립니다. 뇌가 버틸 양이 많은 것과, 병리가 와도 다른 회로를 동원해 처리하는 것은 다른 이야기입니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">① 예비능은 '재는 값'이 아니라 '추정하는 값'입니다</h3>
+          <p>
+            인지 예비능에는 정해진 숫자가 하나 없습니다. 연구는 보통 <strong class="text-white">교육 연한, 직업의 복잡도, 평생의 인지 활동, 여가 참여</strong> 같은 대리 지표로 추정합니다. 그래서 '내 예비능은 몇 점'이라고 말할 수 없고, 뇌 사진이나 뇌파에서 읽어낼 수도 없습니다. 뇌 예비능이 크기·시냅스 수 같은 구조적 양이라면, 인지 예비능은 관찰된 수행에서 <strong class="text-white">역으로 추정하는 구성 개념</strong>에 가깝습니다. 이 점을 먼저 붙잡아 두면, 뒤에 나오는 연구들의 한계가 자연스럽게 이해됩니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">② 효율은 좋지만, 효율만으로는 새로 배우지 않습니다</h3>
+          <p>
+            익숙한 길로 나가고, 익숙한 순서로 저녁을 만들고, 익숙한 사람과 익숙한 화제로 이야기하는 하루는 뇌 입장에서 매우 효율적입니다. 같은 일에 전전두엽을 덜 씁니다. 문제는 그 효율이 <strong class="text-white">'예측을 잘 맞히는 방향'으로만</strong> 작동한다는 점입니다. 뇌는 다음에 올 것을 잘 맞히도록 최적화되고, 잘 맞히는 상황에서는 새로운 학습 신호가 거의 생기지 않습니다. 편안함은 게으름이 아니라 <strong class="text-white">예측이 성공하고 있다는 신호</strong>입니다.
+          </p>
+          <p>
+            여기서 흔히 착각하는 것이 <strong class="text-white">'새로움 = 어려움'</strong>이라는 등식입니다. 힘든 일도 매일 같은 방식이면 예측 가능합니다. 반대로 아주 쉬운 일도 처음 해 보는 것이면 예측 오차가 생깁니다. 동물 연구에서는 해마가 '저장된 기억과 다른 정보'를 감지하면 중뇌 도파민 회로를 거쳐 장기기억 저장을 돕는 경로가 제안됐습니다(리스먼·그레이스 2005). 사람 연구에서는 이야기를 듣는 동안 화자와 청자의 뇌 활동이 시공간적으로 결합하고, 이해하지 못하는 말(러시아어)을 들으면 그 결합이 사라졌습니다(스티븐스 등 2010). 두 연구 모두 <strong class="text-white">'새롭고 의미 있는 입력'이 이해와 기억의 입구를 여는 쪽</strong>을 가리킵니다. 다만 하나는 동물·침습 연구이고, 다른 하나는 마주 앉은 대화가 아니라 녹음된 이야기를 들은 실험입니다. 일상 대화에 그대로 옮겨 말할 수는 없습니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">③ 예비능이 높으면 늦게 시작하고, 시작하면 더 가파릅니다</h3>
+          <p>
+            불편하지만 중요한 사실이 있습니다. 예비능이 높은 사람은 증상이 나타나는 시점이 늦지만, <strong class="text-white">일단 증상이 시작되면 저하 속도가 더 빠른</strong> 것으로 보고됩니다. 스턴의 설명에 따르면 병리가 기능을 무너뜨리는 임계점에 닿는 시점이 늦어지고, 그 뒤로는 남은 여유가 적기 때문입니다. 그래서 예비능은 <strong class="text-white">'지금 관리하지 않아도 된다'는 허가증이 아닙니다.</strong> 오히려 늦게까지 버티는 만큼, 버티는 동안의 생활이 더 중요해집니다.
+          </p>
+
+          <div class="p-5 rounded-2xl bg-brand-navy border border-brand-gold/30 my-6">
+            <h4 class="text-sm font-bold text-brand-gold mb-2">🧭 이 글의 층위 — 앞선 글들과 겹치지 않는 지점</h4>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              <a href="article-2026-11-29-nature-attention-restoration.html" class="text-brand-blue hover:underline">11-29 자연 노출 편</a>은 <strong class="text-white">야외 환경과 주의 회복</strong>을, <a href="article-2026-11-22-shortform-dopamine-digital-detox.html" class="text-brand-blue hover:underline">11-22 숏폼 편</a>은 <strong class="text-white">자극의 세기와 도파민 기준선</strong>을, <a href="article-2026-11-18-hippocampus-retrieval-memory.html" class="text-brand-blue hover:underline">11-18 해마 편</a>은 <strong class="text-white">기억을 꺼내는 방식</strong>을, <a href="article-neuroplasticity.html" class="text-brand-blue hover:underline">11-09 신경가소성 편</a>은 <strong class="text-white">시냅스가 변하는 기전</strong>을 다뤘습니다. 이 글은 그 위에 한 층을 더합니다. <strong class="text-white">'무엇을 새롭다고 셀 것인가', '사람과의 대화가 왜 다른 자극과 구분되는가', '나이 든 뇌에서 그 근거가 어디까지 확인됐는가'</strong>입니다. 그래서 산책 코스나 숏폼 사용법을 반복하지 않고, 예비능·활동·사회적 접촉·낯섦이라는 네 축으로 새로 채웁니다.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+            <div class="p-5 rounded-2xl bg-white/5 border border-brand-mint/30">
+              <span class="text-xs font-bold text-emerald-300 uppercase tracking-wider block mb-2">예비능을 쌓는 쪽으로 기울이는 것</span>
+              <ul class="text-xs text-slate-300 leading-relaxed space-y-1.5 list-disc pl-4">
+                <li><strong class="text-white">낯섦</strong> — 같은 일을 처음의 방식으로 해 보는 경험</li>
+                <li><strong class="text-white">설명</strong> — 아는 것을 남에게 말로 풀어내는 일</li>
+                <li><strong class="text-white">사람</strong> — 용무가 아닌 대화, 되묻고 되받는 대화</li>
+                <li><strong class="text-white">역할</strong> — 가르치고 돌보고 맡아 보는 자리</li>
+                <li><strong class="text-white">기록</strong> — 무엇이 달라졌는지 남기는 습관</li>
+              </ul>
+            </div>
+            <div class="p-5 rounded-2xl bg-white/5 border border-brand-accent/30">
+              <span class="text-xs font-bold text-brand-accent uppercase tracking-wider block mb-2">예비능으로 메울 수 없는 것</span>
+              <ul class="text-xs text-slate-300 leading-relaxed space-y-1.5 list-disc pl-4">
+                <li><strong class="text-white">수면 부족</strong> — 그날 밤의 잠을 대신하지 못합니다</li>
+                <li><strong class="text-white">청력·시력 저하</strong> — 듣지 못하면 대화의 절반이 사라집니다</li>
+                <li><strong class="text-white">우울·불안</strong> — 진료와 상담의 영역입니다</li>
+                <li><strong class="text-white">혈관·대사 건강</strong> — 혈압·혈당·운동의 몫입니다</li>
+                <li><strong class="text-white">진단과 치료</strong> — 의료기관의 영역입니다</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-2xl font-bold text-white flex items-center gap-3 border-b border-white/10 pb-3">
+            <span class="text-brand-gold">02.</span> 연구가 실제로 보여준 것 — 활동·사람·낯섦
+          </h2>
+          <p>
+            여기서부터는 실제로 측정된 숫자입니다. 먼저 알아 둘 것이 있습니다. 이 분야의 근거는 대부분 <strong class="text-white">관찰 연구</strong>입니다. 사람을 무작위로 '평생 독서하는 집단'과 '안 하는 집단'으로 나눌 수 없기 때문입니다. 그래서 연구들이 말할 수 있는 것은 대개 <strong class="text-white">'함께 간다'</strong>까지이고, '이것 때문에 그렇다'는 무작위 연구에서만 말할 수 있습니다. 그 무작위 연구는 몇 개 있고, 효과는 생각보다 작고 좁습니다. 두 종류를 나눠서 보겠습니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">① 20대 초의 글 한 편이 60년 뒤를 예고했다 — 수녀 연구 (스노든 등 1996)</h3>
+          <p>
+            미국의 수녀 연구는 678명의 수녀가 등록한 장기 코호트입니다. 연구진은 수녀들이 20대 초에 수도원에 들어오며 쓴 자서전에서 <strong class="text-white">아이디어 밀도(10단어당 표현된 생각의 수)</strong>와 문법적 복잡성을 계산했습니다. 약 58년 뒤 인지검사를 받은 93명을 보니, 초기 아이디어 밀도가 낮았던 사람일수록 늦은 삶의 인지 점수가 낮았습니다. 그리고 사망 후 부검을 한 <strong class="text-white">14명</strong> 가운데, 초기 아이디어 밀도가 낮았던 사람 <strong class="text-white">전원</strong>에게 알츠하이머병 병리가 있었고, 높았던 사람에게는 <strong class="text-white">한 명도 없었습니다.</strong>
+          </p>
+          <p>
+            숫자가 강렬해서 자주 인용되지만, 이 연구의 핵심은 <strong class="text-white">부검 14명</strong>이라는 규모입니다. 678명 중 언어 점수가 남아 있던 사람이 93명, 그중 부검까지 이어진 사람이 14명이었습니다. 단일 수녀 집단이고, 교육·생활 조건이 비슷하며, 인과의 방향도 확정할 수 없습니다. 저자들도 "놀라운 관찰"이라고 표현했습니다. 이 연구가 말해 주는 것은 <strong class="text-white">'언어를 많이 쓰는 삶이 병리를 막았다'</strong>가 아니라, <strong class="text-white">'평생의 언어·인지 습관이 병리와 별개로 기능과 연결된다'</strong>는 방향입니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">② 부검까지 포함한 코호트 — 활동은 병리와 별개로 저하 속도와 관련 (윌슨 등 2013)</h3>
+          <p>
+            러시 메모리·노화 연구는 이 방향을 더 정교하게 검증했습니다. 1,651명 중 사망해 부검을 마친 <strong class="text-white">294명</strong>(평균 사망 나이 89.3세, 평균 교육 14.4년, 여성 67.7%)을 대상으로, 생전에 물어본 인지 활동 빈도와 사후 병리(아밀로이드·타우·경색·루이소체)를 함께 모형에 넣었습니다. 결과는 이랬습니다. 병리를 모두 보정해도 <strong class="text-white">늦은 삶의 인지 활동</strong>은 저하 속도와 관련이 있었고(추정값 0.028, p&lt;0.001), <strong class="text-white">이른 삶의 활동</strong>도 마찬가지였습니다(0.034, p=0.008). 둘을 함께 넣으면 <strong class="text-white">병리로 설명되지 않는 저하 변동의 14%</strong>를 설명했습니다.
+          </p>
+          <p>
+            크기로 보면 이렇습니다. 활동이 평균(50백분위)인 사람과 비교해, 활동이 적은 쪽(10백분위)은 저하가 <strong class="text-white">48.4% 더 빨랐고</strong>, 활동이 많은 쪽(90백분위)은 <strong class="text-white">32.3% 더 느렸습니다.</strong> 흥미로운 점은 이 활동이 병리와 <strong class="text-white">상호작용하지 않았다</strong>는 것입니다. 즉 활동이 병리를 줄인 것이 아니라, 병리가 있어도 그 위에서 기능이 덜 떨어지게 하는 쪽으로 관련됐습니다. 한계도 분명합니다. 선택된 코호트이고, 이른 삶의 활동은 회고 보고이며, 추적 기간이 5.8년으로 짧아 치매 발생 과정의 변화를 검증하기에는 부족했습니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">③ 교육·직업·활동을 묶은 숫자 — 스턴 2012 리뷰</h3>
+          <p>
+            스턴(2012)은 자신의 593명 코호트에서 교육과 직업의 몫을 계산했습니다. 교육이 <strong class="text-white">8년 미만</strong>인 사람은 그보다 많은 사람보다 치매 발생 위험이 <strong class="text-white">2.2배</strong> 높았고, 평생 직업 수준이 낮은 집단은 <strong class="text-white">2.25배</strong> 높았습니다. 2004년까지 발표된 22편의 코호트 연구를 정리한 리뷰에서는 교육·직업·병전 지능·정신 활동을 종합해 <strong class="text-white">위험이 46% 낮아지는</strong> 것으로 계산했습니다. 다만 저자 자신이 "역학 연구는 예비능 개념을 지지하지만 결정적 증거는 아니다"라고 못 박았습니다. 통제된 연구만이 어떤 경험이 유익한지 확정할 수 있다는 것입니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">④ 사람 쪽 근거 — 19개 코호트·24,966명 (카이퍼 등 2015)</h3>
+          <p>
+            사회적 관계를 다룬 체계적 문헌고찰·메타분석은 <strong class="text-white">19개 종단 코호트, 24,966명</strong>을 묶었습니다. 추적 기간은 2~15년이었습니다. 결과는 항목에 따라 갈렸습니다. <strong class="text-white">사회 참여가 낮은</strong> 사람의 치매 발생 위험은 1.41배(95% CI 1.13~1.75), <strong class="text-white">사회 접촉 빈도가 낮은</strong> 사람은 1.57배(1.32~1.85), <strong class="text-white">외로움이 높은</strong> 사람은 1.58배(1.19~2.09)였습니다. 반면 <strong class="text-white">네트워크 크기</strong>는 연구마다 결과가 엇갈렸고, <strong class="text-white">관계 만족도</strong>는 유의하지 않았습니다(1.25, 0.96~1.62).
+          </p>
+          <p>
+            저자들의 해석이 중요합니다. 위험과 관련된 것은 '친구가 몇 명인가'가 아니라 <strong class="text-white">'얼마나 자주 만나고, 무엇인가에 함께 참여하는가'</strong>였습니다. 그리고 이 연관의 크기는 교육 수준이 낮은 것, 신체 활동이 부족한 것, 늦은 삶의 우울과 비슷한 수준이었습니다. 한계도 함께 봐야 합니다. 사회 참여 항목에서는 <strong class="text-white">출판 편향이 발견되어</strong> 위험 추정치가 과대평가됐을 수 있다고 저자들이 밝혔습니다. 관찰 연구이므로 <strong class="text-white">'외로우면 치매가 온다'가 아니라 '외로움과 치매 발생이 같은 방향으로 간다'</strong>까지입니다. 방향이 반대일 가능성(초기 병리 때문에 사회 활동이 줄어듦)도 배제할 수 없습니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">⑤ 무작위 연구는 무엇을 말했나 — ACTIVE 10년 (에드워즈 등 2017)</h3>
+          <p>
+            ACTIVE는 65세 이상 건강한 성인 <strong class="text-white">2,802명</strong>을 기억·추론·처리속도 세 훈련군과 대조군에 무작위 배정한 대규모 시험입니다. 훈련은 5~6주에 걸쳐 60~75분씩 10회, 이후 두 차례 보강 훈련이 있었습니다. 10년 추적에서 치매 사례는 260건이었습니다. 결과는 <strong class="text-white">처리속도 훈련군만</strong> 대조군보다 위험이 낮았습니다(위험비 0.71, 95% CI 0.50~0.998, p=0.049). 29% 감소라는 숫자가 여기서 나옵니다. 기억 훈련(0.79, 0.57~1.11)과 추론 훈련(0.79, 0.56~1.10)은 유의하지 않았습니다.
+          </p>
+          <p>
+            이 연구를 읽을 때 지켜야 할 선이 있습니다. 첫째, <strong class="text-white">치매는 1차 결과가 아니었습니다.</strong> 원래 설계된 1차 결과는 5년 시점이었고, 10년 치매 위험은 <strong class="text-white">2차 분석</strong>입니다. 둘째, 치매 판정이 임상 진단이 아니라 심리검사 점수·간이정신상태검사·자기보고를 조합한 <strong class="text-white">조작적 정의</strong>였습니다. 셋째, 효과의 신뢰구간 상한이 0.998로 <strong class="text-white">경계선</strong>입니다. 저자들도 훈련 횟수와 위험의 관계가 역인과일 수 있다고 밝혔습니다. 그래도 '특정 종류의 훈련이 10년 뒤와 관련됐다'는 사실은 이 분야에서 가장 강한 근거 중 하나입니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">⑥ 그런데 컴퓨터 인지훈련의 효과는 작았습니다 — 램피트 등 2014</h3>
+          <p>
+            건강한 60세 이상을 대상으로 한 컴퓨터 인지훈련 무작위 시험 <strong class="text-white">51편, 4,885명</strong>을 묶은 메타분석이 있습니다. 전체 효과 크기는 <strong class="text-white">g=0.22</strong>(95% CI 0.15~0.29)로 작았습니다. 영역별로는 처리속도 0.31, 비언어 기억 0.24, 작업기억 0.22였고, <strong class="text-white">실행기능과 주의는 유의하지 않았습니다</strong>(0.09, −0.02~0.19). 설계에 따라 차이가 컸습니다. <strong class="text-white">집단으로 함께 한 훈련은 0.29</strong>였지만 <strong class="text-white">집단 없이 집에서 혼자 한 훈련은 0.09로 효과가 없었고</strong>, 주 3회를 넘는 훈련은 오히려 효과가 없었습니다(0.07). 저자들은 추적 조사가 없어 <strong class="text-white">효과가 유지되는지 알 수 없다</strong>고 명시했습니다.
+          </p>
+          <p>
+            시먼스 등(2016)의 검토는 더 단호합니다. 뇌훈련 프로그램은 <strong class="text-white">훈련한 과제의 수행은 늘리지만, 유사한 과제로의 전이는 근거가 적고, 실생활 수행으로의 전이는 거의 확인되지 않는다</strong>는 것입니다. 이 검토의 결론은 "효과가 없다"가 아니라 <strong class="text-white">"근거가 불충분하다"</strong>입니다. 그래서 두뇌 게임을 하든 안 하든, 그것을 <strong class="text-white">예비능을 쌓는 주된 방법으로 기대하기는 어렵습니다.</strong>
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">⑦ 낯선 배움 하나 — 4개월 영어 수업 (부비코 등 2019)</h3>
+          <p>
+            '새로운 배움'의 근거로 자주 인용되는 연구입니다. 이탈리아에서 59~79세 성인 <strong class="text-white">26명</strong>을 모집해, 14명은 16주 동안 주 2시간 영어 초급 수업을 듣고 12명은 대조군으로 두었습니다. 4개월 뒤 대조군의 간이정신상태검사 점수는 <strong class="text-white">29.35에서 28.28로 낮아졌고</strong>, 수업군은 <strong class="text-white">27.23에서 27.81로 유지</strong>됐습니다. 기능적 MRI에서는 수업군의 우측 하전두이랑·우측 상전두이랑·좌측 상두정소엽 연결성이 증가했습니다.
+          </p>
+          <p>
+            이 결과를 그대로 옮기면 안 됩니다. <strong class="text-white">26명</strong>의 소규모 연구이고, 두 집단은 시작 시점부터 <strong class="text-white">나이(65.7세 vs 69.5세)와 교육 연한(13.0년 vs 9.6년)이 달랐으며</strong>, 대조군의 점수가 원래 더 높았습니다. 저자들도 표본과 단일 기관의 한계를 밝혔습니다. 그러므로 이 연구가 지지하는 것은 <strong class="text-white">'4개월의 낯선 언어 학습이 어떤 사람들에게는 인지 점수를 유지하는 것과 함께 관찰됐다'</strong>까지입니다. '언어를 배우면 뇌가 젊어진다'는 문장은 이 연구로 지지되지 않습니다.
+          </p>
+
+          <div class="overflow-x-auto my-6">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="bg-white/5 text-slate-200">
+                  <th class="px-3 py-2.5 border border-white/10 font-bold whitespace-nowrap">연구</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">대상·규모</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">결과</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">한계</th>
+                </tr>
+              </thead>
+              <tbody class="text-slate-300">
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">스노든 등 1996<br><span class="text-[11px] font-normal text-slate-400">JAMA · 수녀 연구</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">등록 678명 · 인지검사 93명 · 부검 14명</td>
+                  <td class="px-3 py-2.5 border border-white/10">초기 아이디어 밀도 낮음 → 부검 14명 전원 병리, 높음 → 0명</td>
+                  <td class="px-3 py-2.5 border border-white/10">부검 14명·단일 집단·인과 불명</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">윌슨 등 2013<br><span class="text-[11px] font-normal text-slate-400">Neurology · 러시</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">294명 부검 포함 · 평균 89.3세 · 5.8년</td>
+                  <td class="px-3 py-2.5 border border-white/10">활동이 병리와 별개로 저하와 관련 · 병리 외 변동의 14% 설명</td>
+                  <td class="px-3 py-2.5 border border-white/10">선택 코호트 · 회고 보고 · 짧은 추적</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">스턴 2012<br><span class="text-[11px] font-normal text-slate-400">Lancet Neurology · 리뷰</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">593명 코호트 + 22편 리뷰</td>
+                  <td class="px-3 py-2.5 border border-white/10">교육 8년 미만 2.2배 · 직업 수준 낮음 2.25배 · 22편 종합 46% 낮음</td>
+                  <td class="px-3 py-2.5 border border-white/10">역학 연구 · 대리 지표 · 인과 아님</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">카이퍼 등 2015<br><span class="text-[11px] font-normal text-slate-400">Ageing Res Rev</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">19개 코호트 · 24,966명 · 2~15년</td>
+                  <td class="px-3 py-2.5 border border-white/10">사회참여↓ 1.41배 · 접촉↓ 1.57배 · 외로움↑ 1.58배</td>
+                  <td class="px-3 py-2.5 border border-white/10">사회참여 항목 출판편향 · 역방향 가능성</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">에드워즈 등 2017<br><span class="text-[11px] font-normal text-slate-400">ACTIVE · 10년</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">무작위 2,802명 · 65세 이상</td>
+                  <td class="px-3 py-2.5 border border-white/10">처리속도 훈련 위험비 0.71(0.50~0.998) · 29% 낮음</td>
+                  <td class="px-3 py-2.5 border border-white/10">2차 분석 · 임상 진단 아님 · 경계선</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">램피트 등 2014<br><span class="text-[11px] font-normal text-slate-400">PLoS Medicine</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">51편 무작위 · 4,885명</td>
+                  <td class="px-3 py-2.5 border border-white/10">전체 g=0.22 · 실행기능·주의 비유의 · 집단 0.29 vs 가정 0.09</td>
+                  <td class="px-3 py-2.5 border border-white/10">효과 유지 미확인 · 시험 규모 작음</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">부비코 등 2019<br><span class="text-[11px] font-normal text-slate-400">Front Neurosci</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">59~79세 26명(훈련 14·대조 12) · 16주</td>
+                  <td class="px-3 py-2.5 border border-white/10">대조군 29.35→28.28 하락 · 훈련군 27.23→27.81 유지 · 전두·두정 연결성↑</td>
+                  <td class="px-3 py-2.5 border border-white/10">소규모 · 집단 간 나이·교육 차이</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">시먼스 등 2016<br><span class="text-[11px] font-normal text-slate-400">Psychol Sci Public Interest</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">뇌훈련 문헌 검토</td>
+                  <td class="px-3 py-2.5 border border-white/10">훈련 과제는 향상 · 유사 과제 전이 근거 적음 · 실생활 전이 거의 없음</td>
+                  <td class="px-3 py-2.5 border border-white/10">'효과 없음'이 아니라 '근거 불충분'</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-brand-navy border border-brand-blue/30 my-6">
+            <h4 class="text-sm font-bold text-cyan-300 mb-2">📏 증거를 읽을 때 붙잡아야 할 세 가지</h4>
+            <ul class="text-xs text-slate-300 leading-relaxed space-y-2 list-disc pl-5">
+              <li><strong class="text-white">관찰 연구는 '함께 간다'까지만 말합니다.</strong> 수녀 연구, 러시 코호트, 사회 관계 메타분석은 모두 관찰입니다. 활동이 많은 사람이 덜 떨어지는 것은 사실이지만, 활동이 원인인지, 건강한 사람이 원래 활동을 더 하는 것인지(역인과)는 따로 검증해야 합니다.</li>
+              <li><strong class="text-white">무작위 연구의 효과는 작고 좁습니다.</strong> ACTIVE의 29%는 2차 분석이고 특정 훈련(처리속도)에서만 나왔습니다. 인지훈련 메타분석의 전체 효과는 g=0.22로 작았고, 실행기능·주의에서는 유의하지 않았습니다.</li>
+              <li><strong class="text-white">'무엇을 새로움으로 셌는지'가 연구마다 다릅니다.</strong> 독서, 퀴즈, 언어 수업, 사교 모임, 직업 활동은 서로 다른 자극입니다. 이 글은 이들을 하나의 '인지 활동'으로 묶은 연구들을 소개하지만, 실제로는 각기 다른 경험이라는 점을 기억해 주세요.</li>
+            </ul>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-brand-navy border border-brand-accent/30 my-6">
+            <h4 class="text-sm font-bold text-brand-accent mb-2">⚖️ 반대편의 목소리도 함께 둡니다 — 솔트하우스 2006</h4>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              '쓰지 않으면 잃는다(use it or lose it)' 가설을 검토한 솔트하우스(2006)의 결론은 냉정합니다. 활동량과 인지 수준이 함께 움직인다는 연구는 많지만, <strong class="text-white">'활동이 많은 사람은 나이 듦에 따른 저하 속도가 느리다'는 상호작용을 보여준 연구는 드물다</strong>는 것입니다. 훈련 효과도 대개 <strong class="text-white">훈련한 활동에 국한</strong>되고, 장기 추적이 부족합니다. 다만 그는 활동을 계속할 이유를 따로 적었습니다. 해가 된다는 근거는 없고, 대개 즐겁고, <strong class="text-white">'아직 할 수 있다'는 사실 자체가 확인이 된다</strong>는 것입니다. 이 글도 그 입장에 섭니다. 약속하지 않고, 그래도 해 볼 만한 이유를 정확히 적는 쪽입니다.
+            </p>
+          </div>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-2xl font-bold text-white flex items-center gap-3 border-b border-white/10 pb-3">
+            <span class="text-brand-gold">03.</span> 뇌파측정이 보여주는 것, 보여주지 않는 것
+          </h2>
+          <p>
+            여기서 기대를 정확히 맞춰야 합니다. 미나월드의 무선 EEG는 <strong class="text-white">인지 예비능을 재는 장치가 아닙니다.</strong> 이마 좌우(FP1·FP2)에 붙인 전극으로 전두극 부위 피질의 전기 리듬을 읽는 장치입니다. 이 구분이 특히 중요한 이유는, '새로운 걸 배우면 뇌가 좋아진다'는 기대가 '뇌파로 그게 보인다'는 기대로 미끄러지기 쉽기 때문입니다.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+            <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
+              <span class="text-xs font-bold text-cyan-400 uppercase tracking-wider block mb-2">보여주는 것</span>
+              <ul class="text-xs text-slate-300 leading-relaxed space-y-1.5 list-disc pl-4">
+                <li>알파(8~12Hz)·세타(4~8Hz)·SMR(12~15Hz)·베타(15~30Hz) 대역의 상대적 세기</li>
+                <li>개안에서 폐안으로 바뀔 때의 알파 변화 폭</li>
+                <li>집중 과제를 하는 동안의 리듬 변화</li>
+                <li>턱·이마의 긴장이 섞여 들어온 고베타(준비 상태와 구분이 필요한 신호)</li>
+                <li>이마 좌우(FP1·FP2)의 진폭·동조 차이</li>
+                <li>각성의 방향 — 과각성 쪽인지, 저각성 쪽인지</li>
+              </ul>
+            </div>
+            <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
+              <span class="text-xs font-bold text-brand-accent uppercase tracking-wider block mb-2">보여주지 않는 것</span>
+              <ul class="text-xs text-slate-300 leading-relaxed space-y-1.5 list-disc pl-4">
+                <li><strong class="text-white">인지 예비능의 크기</strong> — 구성 개념이며 직접 재는 값이 아닙니다</li>
+                <li><strong class="text-white">해마·전두엽의 위축이나 아밀로이드</strong> — MRI·PET·부검의 영역입니다</li>
+                <li><strong class="text-white">교육 연한·직업 이력</strong> — 기록으로 확인할 정보입니다</li>
+                <li>기억력·집중력·지능의 절대 점수</li>
+                <li>치매나 경도인지장애의 판정</li>
+                <li>'오늘 새로 배운 양'이나 '예비능이 얼마나 쌓였는지'</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-brand-navy border border-brand-gold/30 my-6">
+            <h4 class="text-sm font-bold text-brand-gold mb-2">🔬 한 가지는 분명히 해 두겠습니다 — 뇌파로 예비능을 볼 수는 없습니다</h4>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              이 글에 2.2배, 1.57배, 14% 같은 숫자가 나오지만, 미나월드의 측정으로 그 숫자들을 재현할 수는 없습니다. <strong class="text-white">예비능은 신경심리검사·교육·직업 이력·영상·부검을 조합해 추정하는 개념</strong>이고, <strong class="text-white">병리는 MRI·PET·부검이 봅니다.</strong> 이마 전극으로 읽히는 것은 피질 표면의 큰 리듬, 그중에서도 전두극 부위의 신호입니다. 그 리듬이 보여 주는 것은 <strong class="text-white">각성과 긴장·이완이라는 오늘의 상태</strong>입니다. 상태는 새로운 것을 배우기 좋은 조건을 만드는 데 도움이 되지만, 상태와 예비능은 같은 것이 아닙니다.
+            </p>
+          </div>
+
+          <h3 class="text-lg font-bold text-white pt-2">측정한다면 — 조건을 먼저 맞춰야 합니다</h3>
+          <p>
+            '새로운 활동을 한 뒤 뇌파가 달라졌다'는 비교에서 흔히 생기는 착시가 있습니다. 활동 뒤에는 <strong class="text-white">들뜸과 피로가 함께 남고</strong>, 커피를 마셨다면 각성이 올라가 있고, 낯선 장소에 다녀왔다면 긴장이 턱과 어깨에 남아 있습니다. 이 상태의 신호에는 근육의 전기 활동이 섞여 고베타가 올라갑니다. 이걸 '뇌가 활성화됐다'로 읽으면 실제와 다른 해석이 됩니다.
+          </p>
+          <p>
+            그래서 비교 측정을 할 때는 보통 이렇게 설계합니다. <strong class="text-white">같은 시간대에, 카페인은 3시간 전부터 피하고, 턱과 어깨의 힘을 먼저 빼고, 앉아서 5분 안정한 뒤 측정</strong>합니다. 활동 전후를 비교하려면 활동의 종류·시간·강도를 4주 동안 같게 유지해야 합니다. 매번 다른 활동을 하면서 뇌파만 비교하면, 무엇이 원인인지 알 수 없습니다.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+            <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
+              <span class="text-xs font-bold text-brand-accent uppercase tracking-wider block mb-1">유형 A</span>
+              <h4 class="text-base font-bold text-white mb-2">조용하지만 낯섦이 없는 하루</h4>
+              <ul class="text-xs text-slate-400 leading-relaxed space-y-1.5 list-disc pl-4">
+                <li>일주일이 지난주와 거의 같습니다</li>
+                <li>대화는 대부분 용무·안부·일정입니다</li>
+                <li>새로 배운 것을 물으면 잘 떠오르지 않습니다</li>
+                <li>뇌파에서는 특별한 이상보다 <strong class="text-white">리듬의 단조로움</strong>이 보일 수 있습니다</li>
+              </ul>
+            </div>
+            <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
+              <span class="text-xs font-bold text-brand-purple uppercase tracking-wider block mb-1">유형 B</span>
+              <h4 class="text-base font-bold text-white mb-2">새로움이 몰아서 오는 하루</h4>
+              <ul class="text-xs text-slate-400 leading-relaxed space-y-1.5 list-disc pl-4">
+                <li>여행·행사·모임이 한 주에 몰려 있습니다</li>
+                <li>저녁이면 머리가 멍하고 잠이 늦어집니다</li>
+                <li>새로운 것을 많이 했는데 기억에 남는 것이 적습니다</li>
+                <li>뇌파에서는 과각성 쪽 신호가 먼저 보일 수 있습니다</li>
+              </ul>
+            </div>
+            <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
+              <span class="text-xs font-bold text-brand-blue uppercase tracking-wider block mb-1">유형 C</span>
+              <h4 class="text-base font-bold text-white mb-2">하고 있는데 기록이 없는 하루</h4>
+              <ul class="text-xs text-slate-400 leading-relaxed space-y-1.5 list-disc pl-4">
+                <li>새로운 것을 하고는 있는데 무엇을 했는지 못 씁니다</li>
+                <li>좋아진 느낌은 있는데 비교할 기준이 없습니다</li>
+                <li>가족도 '요즘 좋아 보인다' 정도로만 기억합니다</li>
+                <li>뇌파보다 <strong class="text-white">기록 설계</strong>의 문제일 가능성이 큽니다</li>
+              </ul>
+            </div>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            ※ 위 세 유형은 뇌파 대역의 일반적 해석과 현장 관찰을 일상 언어로 옮긴 것으로, 진단적 분류가 아닙니다. 같은 사람도 수면·일정·건강 상태에 따라 유형을 오갑니다. 유형 B에서 어지럼·두통·가슴 두근거림이 함께 나타난다면, 활동을 줄이고 <strong class="text-slate-300">진료가 먼저</strong>입니다.
+          </p>
+
+          <div class="p-5 rounded-2xl bg-brand-navy border border-brand-blue/30 my-6">
+            <h4 class="text-sm font-bold text-cyan-300 mb-2">🔍 최근 한 달 30초 셀프 체크</h4>
+            <p class="text-xs text-slate-300 leading-relaxed mb-2">
+              아래 세 문장 중 <strong class="text-white">두 개 이상</strong>이 최근 한 달 사이 자주 해당된다면, 목표를 '더 열심히 배우기'가 아니라 <strong class="text-white">'주 2회, 낯선 10분을 일정에 넣기'</strong>로 잡아 볼 만합니다.
+            </p>
+            <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-5">
+              <li><strong>① 이번 주에 처음 해 본 일이 하나도 떠오르지 않는다.</strong> 낯섦이 빠진 주의 신호입니다.</li>
+              <li><strong>② 최근 대화가 대부분 용무·안부·일정이었다.</strong> 사람은 만나도 '설명하는 대화'가 빠진 신호입니다.</li>
+              <li><strong>③ 새로 한 일을 누군가에게 설명해 보라고 하면 두 문장에서 막힌다.</strong> 경험은 했지만 정리가 남지 않은 신호입니다.</li>
+            </ul>
+            <p class="text-xs text-slate-400 pt-2">
+              ※ 이 신호들은 질환의 증상이 아니라 <strong class="text-slate-300">생활의 낯섦을 점검할 지점</strong>입니다. 같은 질문을 반복하거나 길을 잃는 일이 최근 들어 잦아졌다면, 활동을 늘리기 전에 진료를 먼저 받으시길 권합니다.
+            </p>
+          </div>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-2xl font-bold text-white flex items-center gap-3 border-b border-white/10 pb-3">
+            <span class="text-brand-accent">정리</span> 오늘 기억할 세 문장
+          </h2>
+          <div class="bg-brand-navy p-6 rounded-2xl border border-white/10 space-y-3">
+            <ul class="text-xs text-slate-300 space-y-2.5 list-disc pl-5">
+              <li><strong class="text-white">예비능은 '양'이 아니라 '방식'입니다.</strong> 같은 병리에도 다른 회로를 쓰는 여유이고, 그래서 숫자 하나로 재지 못합니다. 교육·직업·활동은 그 여유를 추정하는 대리 지표입니다.</li>
+              <li><strong class="text-white">근거가 가장 강한 것은 '사람'과 '지속'입니다.</strong> 사회 접촉과 참여는 여러 코호트에서 일관되게 같은 방향을 가리켰고, 컴퓨터 인지훈련의 효과는 작았습니다. 새로움은 과제보다 맥락에서 옵니다.</li>
+              <li><strong class="text-white">뇌파는 상태를, 기록은 변화를 봅니다.</strong> 뇌파로 예비능을 볼 수는 없습니다. 대신 오늘의 각성을 확인하고, 4주 뒤 같은 조건으로 다시 재는 일은 할 수 있습니다.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="space-y-4 pt-4 border-t border-white/10">
+          <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+            <span class="text-brand-gold">04.</span> 주 2회 '낯선 10분' 4단계 &amp; 시니어·가족 루틴
+          </h2>
+          <p>
+            아래는 연구에서 확인된 지점을 <strong class="text-white">일상의 순서</strong>로 옮긴 것입니다. 네 단계를 모두 매주 할 필요는 없습니다. <strong class="text-white">①과 ④만 4주</strong> 해 보세요. 목표는 '더 많이 배우기'가 아니라 <strong class="text-white">예측이 잘 맞지 않는 경험을 일정에 남기는 것</strong>입니다. 이미 하고 있는 산책·운동·취미를 없애라는 뜻이 아니라, 그 옆에 한 칸을 더하는 것입니다.
+          </p>
+
+          <div class="overflow-x-auto my-6">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="bg-white/5 text-slate-200">
+                  <th class="px-3 py-2.5 border border-white/10 font-bold whitespace-nowrap">단계</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">무엇을 하나</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">왜 그렇게 하나</th>
+                </tr>
+              </thead>
+              <tbody class="text-slate-300">
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">① 주 2회<br><span class="text-[11px] font-normal text-slate-400">낯선 10분</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">일주일에 <strong class="text-white">두 번, 처음 해 보는 일 10분</strong>을 정합니다. 다른 길로 장보기, 처음 보는 시장 한 바퀴, 새 레시피 한 가지, 안 듣던 장르의 노래 한 곡, 새로 생긴 가게 들여다보기.</td>
+                  <td class="px-3 py-2.5 border border-white/10">익숙한 경로는 예측이 맞아 새로운 학습 신호가 거의 생기지 않습니다. <strong class="text-white">크게 어려울 필요는 없고, 예측이 어긋나면 됩니다.</strong></td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">② 하루 1회<br><span class="text-[11px] font-normal text-slate-400">설명하는 대화</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">오늘 본 것 하나를 골라 <strong class="text-white">세 문장으로 설명</strong>하고, 듣는 사람이 <strong class="text-white">한 번은 되묻습니다</strong>("그게 왜 신기했어?"). 설명하는 쪽이 번갈아 되어야 합니다.</td>
+                  <td class="px-3 py-2.5 border border-white/10">이해가 되는 대화에서 화자와 청자의 뇌 활동이 결합하고, 이해하지 못하면 결합이 사라졌습니다(스티븐스 등 2010). <strong class="text-white">되묻는 한마디가 '듣는 대화'를 '이해하는 대화'로 바꿉니다.</strong></td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">③ 주 1회<br><span class="text-[11px] font-normal text-slate-400">세대 간 주고받기</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">부모님께는 <strong class="text-white">새로운 것 하나를 배우고</strong>(앱 기능, 사진 보내기), 손주에게는 <strong class="text-white">옛것 하나를 들려줍니다</strong>(옛 도구, 옛 장소, 옛 노래). 가르치는 쪽과 배우는 쪽이 고정되지 않게 합니다.</td>
+                  <td class="px-3 py-2.5 border border-white/10">사회적 접촉과 참여가 낮은 사람의 치매 발생 위험이 더 높았던 코호트 결과(카이퍼 등 2015)는 <strong class="text-white">'만남의 횟수'보다 '함께 무언가를 하는 자리'</strong>를 가리킵니다.</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">④ 4주<br><span class="text-[11px] font-normal text-slate-400">3줄 기록·재측정</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">매주 <strong class="text-white">세 줄</strong>만 적습니다 — 처음 해 본 것 / 누구와 어떤 대화를 했는지 / 그때 몸과 기분. 4주째에 같은 조건으로 뇌파측정을 다시 합니다.</td>
+                  <td class="px-3 py-2.5 border border-white/10">기록이 없으면 '좋아진 느낌'만 남습니다. 무작위 교차 설계가 아니라도, <strong class="text-white">같은 조건의 전후 비교</strong>는 혼자서도 만들 수 있는 가장 정직한 근거입니다.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+            <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-2">⏱ 바쁜 주 — 최소 버전</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                월요일과 목요일에 <strong class="text-white">평소와 다른 길로 10분 걷기</strong>, 저녁에 <strong class="text-white">세 문장 설명 한 번</strong>. 총 주 30분입니다. 완벽한 계획보다 <strong class="text-white">매주 같은 자리에 들어가는 30분</strong>이 비교를 만듭니다. 여행이나 행사가 몰린 주는 ①을 빼고 ②만 해도 됩니다.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white/5 border border-brand-gold/30">
+              <h4 class="text-sm font-bold text-brand-gold mb-2">🧠 뇌파측정 회차가 있는 주</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                측정일에는 <strong class="text-white">평소의 수면·카페인·식사를 그대로</strong> 유지하세요. 특별히 좋은 컨디션을 만들려고 바꾸면 비교가 안 됩니다. 측정은 <strong class="text-white">정규 회차(1회 약 40분)</strong>로 하고, 그 주에 한 낯선 활동을 기록에 함께 남기면 다음 4주와 나란히 볼 수 있습니다.
+              </p>
+            </div>
+          </div>
+
+          <h3 class="text-lg font-bold text-white pt-2">부모님·아이·함께 사는 가족 — 각자의 자리</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-2">부모님께</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                새 활동을 <strong class="text-white">권하지 말고 같이 하세요.</strong> "배우시면 좋아요"보다 "저랑 같이 한 번 가 볼까요"가 훨씬 잘 통합니다. <strong class="text-white">청력</strong>을 먼저 확인해 주세요. 잘 듣지 못하면 대화가 줄고, 대화가 줄면 가장 좋은 자극이 먼저 사라집니다. 활동은 <strong class="text-white">평지·그늘·짧은 거리</strong>로 시작하고, 계단·미끄러운 곳·어두운 시간대는 피하세요.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-2">아이·손주에게</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                아이에게는 <strong class="text-white">'가르치는 역할'</strong>을 맡겨 보세요. 새 앱 하나, 새 게임 하나를 어르신께 알려 주는 일은 아이에게도 낯선 설명이고, 어르신에게도 낯선 배움입니다. <strong class="text-white">질문을 만들어 오는 놀이</strong>("오늘 처음 본 것 세 가지")는 대화를 길게 만듭니다. 정답을 맞히는 놀이보다 <strong class="text-white">설명하는 놀이</strong>가 오래 남습니다.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-2">함께 사는 가족</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                대화가 <strong class="text-white">용무와 안부로만</strong> 채워지지 않게, 하루 한 번 <strong class="text-white">'오늘 처음 본 것'</strong>을 물어보세요. 식탁에서 한 사람씩 세 문장으로 말하는 규칙은 부담이 적고 효과가 오래갑니다. 기억이 흐려진 분과는 <strong class="text-white">틀린 기억을 고쳐 주기보다 이야기를 이어 가는 쪽</strong>이 대화를 지킵니다.
+              </p>
+            </div>
+          </div>
+
+          <h3 class="text-lg font-bold text-white pt-2">4주 확인 설계 — 약속하는 대신, 데이터를 만드는 방법</h3>
+          <p>
+            '낯선 10분이 좋다'고 말하려면, 자기 조건에서 비교할 수 있어야 합니다. 아래 네 지표는 종이나 앱에 1분이면 적을 수 있는 것들입니다. <strong class="text-white">측정이 일상을 방해하지 않는 범위</strong>에서 고르세요.
+          </p>
+          <div class="overflow-x-auto my-6">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="bg-white/5 text-slate-200">
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">지표</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">어떻게 적나</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">무엇을 알 수 있나</th>
+                </tr>
+              </thead>
+              <tbody class="text-slate-300">
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">처음 해 본 일</td>
+                  <td class="px-3 py-2.5 border border-white/10">한 주에 <strong class="text-white">몇 가지</strong>였는지 숫자 하나</td>
+                  <td class="px-3 py-2.5 border border-white/10">낯섦의 양. 많을수록 좋은 것은 아니고, 0이 아님이 중요합니다</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">설명한 대화</td>
+                  <td class="px-3 py-2.5 border border-white/10">세 문장 설명을 <strong class="text-white">몇 번</strong> 했는지</td>
+                  <td class="px-3 py-2.5 border border-white/10">말로 꺼내는 연습의 빈도. 인출·설명의 몫</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">대화 상대</td>
+                  <td class="px-3 py-2.5 border border-white/10">이번 주에 <strong class="text-white">몇 명</strong>과 이야기했는지(용무 제외)</td>
+                  <td class="px-3 py-2.5 border border-white/10">사회 접촉의 폭. 코호트 연구가 가리킨 축</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">한 문장</td>
+                  <td class="px-3 py-2.5 border border-white/10">본인이 직접 쓰는 <strong class="text-white">한 문장</strong>("오늘은 시장에서 처음 보는 생선을 물어봤다")</td>
+                  <td class="px-3 py-2.5 border border-white/10">숫자로 안 잡히는 변화의 단서. 다음 4주의 재료</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="p-5 rounded-2xl bg-brand-navy border border-brand-blue/30 my-6">
+            <h4 class="text-sm font-bold text-cyan-300 mb-2">📋 비교할 때 지킬 네 가지</h4>
+            <ul class="text-xs text-slate-300 leading-relaxed space-y-2 list-disc pl-5">
+              <li><strong class="text-white">활동의 종류를 4주 동안 고정</strong>합니다. 매주 다른 활동을 하면서 비교하면 무엇이 원인인지 알 수 없습니다.</li>
+              <li><strong class="text-white">뇌파측정은 같은 시간대·같은 조건</strong>으로 합니다. 수면·카페인·머리카락 상태가 다르면 값이 흔들립니다.</li>
+              <li><strong class="text-white">좋았던 주만 기억하지 않기.</strong> 활동을 못 한 주의 기록도 함께 보세요. 그게 다음 계획을 만듭니다.</li>
+              <li><strong class="text-white">숫자가 나빠져도 활동을 늘리지 않기.</strong> 갑자기 활동량을 늘리면 피로가 먼저 쌓입니다. 먼저 수면과 컨디션을 봅니다.</li>
+            </ul>
+          </div>
+
+          <h3 class="text-lg font-bold text-white pt-2">미나월드의 진행 순서</h3>
+          <div class="overflow-x-auto my-6">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="bg-white/5 text-slate-200">
+                  <th class="px-3 py-2.5 border border-white/10 font-bold whitespace-nowrap">단계</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">무엇을 하나</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">무엇이 남는가</th>
+                </tr>
+              </thead>
+              <tbody class="text-slate-300">
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">① 뇌파측정<br><span class="text-[11px] font-normal text-slate-400">기준선 확인</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">무선 EEG(이마 좌우 FP1·FP2)로 개안·폐안·집중 과제 구간을 측정</td>
+                  <td class="px-3 py-2.5 border border-white/10">오늘의 각성 기준선 결과지(간편 8항목·종합 10항목)</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">② 프로토콜 설계</td>
+                  <td class="px-3 py-2.5 border border-white/10">과열 쪽인지 가라앉은 쪽인지, 알파·세타 비율을 보고 목표 리듬과 난이도를 정함</td>
+                  <td class="px-3 py-2.5 border border-white/10">이번 회차에 무엇을 보상할지 정한 훈련 설계</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">③ 1:1 피드백 훈련<br><span class="text-[11px] font-normal text-slate-400">1회 약 40분</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">화면·소리 피드백을 보며 훈련, 회차별 점수·프로토콜·전극 상태 기록</td>
+                  <td class="px-3 py-2.5 border border-white/10">MINA WORLD 앱에 쌓이는 회차 기록과 추이</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">④ 재측정<br><span class="text-[11px] font-normal text-slate-400">4주 단위</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">같은 조건(비슷한 요일·시간·수면)으로 다시 측정해 전후 비교</td>
+                  <td class="px-3 py-2.5 border border-white/10">좋아진 항목·그대로인 항목의 구분, 다음 4주 계획</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            기록은 <strong class="text-white">MINA WORLD</strong> 앱의 <strong class="text-white">NEURO TRAINING</strong>에 회차별로 쌓이고, 측정 결과지는 <strong class="text-white">MY BRAIN</strong>에서 이전 결과와 나란히 비교됩니다. 뇌파 대역이 각각 무엇을 뜻하는지는 <a href="article-2026-11-21-alpha-smr-beta-brainwaves.html" class="text-brand-blue hover:underline">알파파·SMR파·하이베타파 편</a>에, 훈련의 원리와 진행 방식은 <a href="article-2026-11-26-neurofeedback-complete-guide.html" class="text-brand-blue hover:underline">뉴로피드백 완벽 가이드</a>에 더 자세히 정리해 두었습니다.
+          </p>
+          <p class="text-xs text-slate-400 leading-relaxed bg-white/5 border border-white/10 rounded-xl p-4">
+            ※ 여기서 분명히 해 두겠습니다. <strong class="text-slate-300">뉴로피드백이 인지 예비능을 높이거나 치매 위험을 낮춘다는 연구는 아직 없습니다.</strong> 이 글이 인용한 근거는 활동·사람·낯선 배움에 관한 것이고, 뉴로피드백은 그 위에 얹는 '오늘의 각성 조절 연습'입니다. 미나월드가 하는 일은 ① 오늘의 각성 기준선을 확인하고 ② 그 방향에 맞춰 훈련을 설계하고 ③ 회차 기록을 남기고 ④ 4주 단위로 다시 재는 것까지입니다. <strong class="text-slate-300">새로운 활동을 무엇으로 채울지는 당신과 가족의 몫이고, 그 둘을 한 이름으로 묶어 약속하지 않습니다.</strong>
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">자주 묻는 질문</h3>
+          <div class="space-y-3 my-6">
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-1.5">Q1. 두뇌 게임 앱을 하면 예비능이 쌓이나요?</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                51편의 무작위 시험을 묶으면 전체 효과는 <strong class="text-white">g=0.22</strong>로 작았고, 실행기능·주의에서는 유의하지 않았습니다(램피트 등 2014). 훈련한 과제는 늘지만 실생활 전이는 근거가 부족합니다(시먼스 등 2016). 게임을 즐기신다면 계속하셔도 됩니다. 다만 그것을 <strong class="text-white">예비능의 주된 통로로 기대하기는 어렵습니다.</strong> 같은 시간이라면 사람과 마주 앉는 쪽이 근거가 더 두껍습니다.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-1.5">Q2. 일흔이 넘었는데 지금 시작해도 의미가 있나요?</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                '늦지 않았다'고 단정할 근거는 아직 충분하지 않습니다. 다만 <strong class="text-white">이미 활동이 많은 사람이 덜 떨어졌다</strong>는 관찰(윌슨 등 2013)과, <strong class="text-white">65세 이상에서 처리속도 훈련이 10년 뒤 치매 위험과 관련됐다</strong>는 무작위 연구(에드워즈 등 2017)가 있습니다. 효과 크기는 작고 조건부입니다. 그래서 저희가 드릴 수 있는 말은 <strong class="text-white">"오늘 처음 해 보는 일 하나를 일정에 넣어 보고, 4주 뒤 스스로 비교해 보자"</strong>까지입니다.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-1.5">Q3. 뇌파로 인지 예비능을 볼 수 있나요?</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                볼 수 없습니다. 예비능은 신경심리검사·교육·직업 이력·영상·부검을 조합해 <strong class="text-white">추정하는 개념</strong>이고, 이마 전극(FP1·FP2)으로 읽는 것은 전두극 피질의 리듬입니다. 그 리듬은 <strong class="text-white">각성·긴장·이완이라는 오늘의 상태</strong>를 보여 줍니다. 상태를 확인하는 것과 예비능을 재는 것은 다른 일입니다.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-1.5">Q4. 부모님이 새로운 활동을 싫어하시면 어떻게 하나요?</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                억지로 새 활동을 만들지 마세요. <strong class="text-white">이미 하시는 일에 낯섦 한 겹만 더하는</strong> 쪽이 잘 통합니다. 늘 가시던 시장에서 다른 골목으로 한 번, 늘 드시던 반찬에 새 재료 하나, 늘 보시던 프로그램에서 다른 채널 하나. 그리고 <strong class="text-white">대화의 방식</strong>을 바꾸는 것이 활동을 늘리는 것보다 쉽습니다. 오늘 본 것을 세 문장으로 말해 달라고, 한 번만 부탁해 보세요.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-1.5">Q5. 대화만으로 충분한가요?</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                충분하다고 말할 수 없습니다. 대화는 <strong class="text-white">여러 자극 중 근거가 비교적 일관된 하나</strong>일 뿐입니다. 운동·수면·혈관 건강·청력 관리가 함께 가야 합니다. 특히 <strong class="text-white">청력</strong>은 대화의 전제입니다. 잘 안 들리는 상태로 대화를 오래 하면, 대화는 줄고 피로만 남습니다.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-1.5">Q6. 가족력이 있는데 미리 준비할 수 있나요?</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                위험을 <strong class="text-white">0으로 만들 수 있다고 말할 수는 없습니다.</strong> 가족력은 의료기관에서 상담하고 검사 계획을 세울 영역입니다. 생활에서는 오늘 말한 네 가지(낯선 10분·설명하는 대화·세대 간 주고받기·기록)를 하면서, <strong class="text-white">수면·혈압·혈당·운동·청력</strong>을 함께 챙기시는 편이 근거에 가깝습니다. 미나월드의 프로그램은 그 생활을 점검하는 보조 도구이지, 진단이나 치료를 대신하지 않습니다.
+              </p>
+            </div>
+          </div>
+
+          <h3 class="text-lg font-bold text-white pt-2">이용 안내</h3>
+          <p>
+            뇌파측정과 뉴로피드백은 <strong class="text-white">1회 단회</strong>부터 <strong class="text-white">10·20·30회</strong> 단위로 진행합니다. 1회는 약 40분, 권장 리듬은 주 1~2회, 변화 확인은 4주 단위 재측정으로 합니다. 처음 오시는 날에는 <strong class="text-white">최근 4주에 처음 해 본 일과 최근 대화 상대</strong>를 세 줄로 적어 오시면 해석이 훨씬 구체해집니다. 부모님과 함께 오시는 경우에는 <strong class="text-white">평소 복용 중인 약과 최근 검사 결과</strong>를 메모해 오시면 상담이 짧아집니다.
+          </p>
+
+          <div class="p-5 rounded-2xl bg-brand-navy border border-brand-gold/30 my-6">
+            <h4 class="text-sm font-bold text-brand-gold mb-2">💬 예약·비용 안내</h4>
+            <p class="text-xs text-slate-300 leading-relaxed mb-3">
+              <strong class="text-white">금액과 구성은 1:1 상담 및 예약 시 안내해 드립니다.</strong> 상담에서는 연령과 생활 리듬, 최근의 수면·활동, 가족과의 대화 방식, 걱정되는 증상의 유무를 먼저 듣고 그에 맞춰 회차 구성을 함께 정합니다. 기업·기관의 시니어 프로그램과 제휴기관 프로그램은 인원과 장소에 따라 별도로 안내드립니다.
+            </p>
+            <a href="contact.html" class="inline-block px-5 py-2 rounded-full bg-brand-accent hover:bg-brand-accentHover text-white text-xs font-bold transition">1:1 상담·예약 문의하기</a>
+          </div>
+
+          <!-- 하단 비의료 고지 (필수) -->
+          <div class="p-5 rounded-2xl bg-brand-accent/10 border border-brand-accent/40 my-6">
+            <p class="text-xs text-slate-200 leading-relaxed">
+              ⚠️ <strong class="text-white">본 글은 뇌과학 연구 동향과 비의료 웰니스 훈련 정보를 안내하는 글입니다.</strong>
+            </p>
+            <p class="text-xs text-slate-300 leading-relaxed mt-2">
+              미나월드의 뇌파측정과 뉴로피드백은 의료기관의 진단·치료를 대체하지 않는 <strong class="text-white">비의료 두뇌 훈련·뇌 컨디션 관리 서비스</strong>입니다. 기억·언어·판단의 변화가 의심되거나 우울감이 2주 이상 이어진다면 먼저 의료기관에서 진료를 받으시길 권합니다. 본 프로그램은 약물 복용의 대체나 조절을 목적으로 하지 않습니다.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 my-6">
+            <a href="diagnostic.html" class="p-4 rounded-2xl bg-brand-card/70 border border-white/10 hover:border-brand-accent/50 transition block">
+              <span class="text-[11px] font-bold text-brand-accent block mb-1">1분 자가진단</span>
+              <span class="text-sm font-bold text-white block mb-1">내 뇌 컨디션 먼저 확인</span>
+              <span class="text-[11px] text-slate-400">수면·스트레스·집중·번아웃 유형</span>
+            </a>
+            <a href="programs.html" class="p-4 rounded-2xl bg-brand-card/70 border border-white/10 hover:border-brand-blue/50 transition block">
+              <span class="text-[11px] font-bold text-brand-blue block mb-1">PROGRAM</span>
+              <span class="text-sm font-bold text-white block mb-1">프로그램 전체 보기</span>
+              <span class="text-[11px] text-slate-400">1:1 코칭 · 기업 워크숍 · 시니어 케어</span>
+            </a>
+            <a href="contact.html" class="p-4 rounded-2xl bg-brand-accent/15 border border-brand-accent/40 hover:bg-brand-accent/25 transition block">
+              <span class="text-[11px] font-bold text-brand-accent block mb-1">CONTACT</span>
+              <span class="text-sm font-bold text-white block mb-1">상담·방문 문의</span>
+              <span class="text-[11px] text-slate-300">카카오톡 · 전화 010-5424-0807</span>
+            </a>
+          </div>
+
+          <div class="mt-4 p-5 rounded-2xl bg-brand-card border border-brand-blue/40 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <h4 class="text-base font-bold text-white mb-1">🧠 1:1 뇌파측정 &amp; 뉴로피드백 체험</h4>
+              <p class="text-xs text-slate-400">기준선 측정 + 맞춤 프로토콜 훈련 + 4주 단위 변화 추적</p>
+            </div>
+            <a href="contact.html" class="px-6 py-2.5 rounded-full bg-brand-accent hover:bg-brand-accentHover text-white text-xs font-bold shrink-0 transition">
+              상담 신청하기
+            </a>
+          </div>
+        </section>
+
+      </div>
+    </article>
+
+    <!-- 공유 및 하단 내비게이션 -->
+    <div class="py-8 border-t border-b border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-semibold">
+      <div class="flex items-center gap-3">
+        <span class="text-slate-400">아티클 공유하기:</span>
+        <button onclick="copyCurrentUrl()" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-white border border-white/10 transition flex items-center gap-1.5">
+          <span>🔗 링크 복사</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="community.html" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition">
+          목록으로 돌아가기
+        </a>
+        <a href="contact.html" class="px-5 py-2 rounded-xl bg-brand-accent hover:bg-brand-accentHover text-white shadow-md transition">
+          1:1 프로그램 상담 신청
+        </a>
+      </div>
+    </div>
+
+    <!-- 다른 요일의 '하루 한 스푼, 뇌과학' 추천 링크 -->
+    <section class="mt-16">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-xl font-bold text-white flex items-center gap-2">
+          <span>✨</span> 함께 읽으면 좋은 뇌과학 인사이트
+        </h3>
+        <a href="community.html" class="text-xs text-brand-accent hover:underline">전체보기 →</a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <a href="article-2026-11-29-nature-attention-restoration.html" class="p-5 rounded-2xl bg-brand-card/60 hover:bg-brand-card border border-white/10 hover:border-emerald-400/40 transition block group">
+          <div class="text-[11px] text-emerald-300 font-bold mb-1">일요일 · 자연 노출과 주의 회복</div>
+          <h4 class="text-sm font-bold text-white group-hover:text-emerald-300 transition mb-1">
+            일요일 산책이 월요일의 머리를 맑게 하는 이유 — 자연 노출과 전두엽 '주의 회복 이론(ART)'
+          </h4>
+          <p class="text-xs text-slate-400 line-clamp-2">산책 코스와 자연 노출의 근거를 볼 때</p>
+        </a>
+
+        <a href="article-2026-11-18-hippocampus-retrieval-memory.html" class="p-5 rounded-2xl bg-brand-card/60 hover:bg-brand-card border border-white/10 hover:border-blue-400/40 transition block group">
+          <div class="text-[11px] text-blue-400 font-bold mb-1">수요일 · 기억과 해마</div>
+          <h4 class="text-sm font-bold text-white group-hover:text-blue-400 transition mb-1">
+            열심히 읽었는데 기억이 안 나는 이유 — 해마의 망각 곡선과 인출 기억 설계
+          </h4>
+          <p class="text-xs text-slate-400 line-clamp-2">'설명하는 대화'가 왜 인출인지 볼 때</p>
+        </a>
+
+        <a href="article-neuroplasticity.html" class="p-5 rounded-2xl bg-brand-card/60 hover:bg-brand-card border border-white/10 hover:border-purple-400/40 transition block group">
+          <div class="text-[11px] text-purple-400 font-bold mb-1">월요일 · 신경가소성 기초</div>
+          <h4 class="text-sm font-bold text-white group-hover:text-purple-300 transition mb-1">
+            나이 들어도 뇌는 변한다 — 신경가소성(Neuroplasticity)의 기적
+          </h4>
+          <p class="text-xs text-slate-400 line-clamp-2">헵의 법칙·LTP·시냅스 가지치기부터 볼 때</p>
+        </a>
+
+        <a href="article-2026-11-26-neurofeedback-complete-guide.html" class="p-5 rounded-2xl bg-brand-card/60 hover:bg-brand-card border border-white/10 hover:border-amber-400/40 transition block group">
+          <div class="text-[11px] text-amber-300 font-bold mb-1">목요일 · 뉴로피드백 가이드</div>
+          <h4 class="text-sm font-bold text-white group-hover:text-amber-300 transition mb-1">
+            뉴로피드백 완벽 가이드 — 원리부터 진행 과정·대상별 활용까지
+          </h4>
+          <p class="text-xs text-slate-400 line-clamp-2">뇌파측정과 훈련이 무엇인지 처음부터 볼 때</p>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 푸터 (아임웹 정보 100% 반영) -->
+  <footer class="py-14 border-t border-white/10 text-xs text-slate-400 bg-brand-dark/95">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+        <!-- 1열: 브랜드 로고 및 저작권 -->
+        <div>
+          <h4 class="text-base font-bold text-white tracking-wider mb-2 font-serif">MINA WORLD</h4>
+          <p class="text-slate-500 text-xs">© 2026 Make.</p>
+        </div>
+
+        <!-- 2열: SITEMAP -->
+        <div>
+          <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-3">SITEMAP</h4>
+          <ul class="space-y-2 text-slate-400">
+            <li><a href="about.html" class="hover:text-white transition">ABOUT US</a></li>
+            <li><a href="programs.html" class="hover:text-white transition">PROGRAM</a></li>
+            <li><a href="community.html" class="hover:text-white transition">COMMUNITY</a></li>
+            <li><a href="contact.html" class="hover:text-white transition">CONTACT</a></li>
+          </ul>
+        </div>
+
+        <!-- 3열: SERVICE & BANK -->
+        <div>
+          <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">SERVICE</h4>
+          <p class="text-slate-300 font-medium mb-1">010-5424-0807</p>
+          <p class="text-slate-500 mb-0.5">Mon - Fri AM 09:00 - 18:00</p>
+          <p class="text-slate-500 mb-4">Sat.Sun.Red-Day Off</p>
+
+          <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">BANK</h4>
+          <p class="text-slate-400">KAKAO BANK 3333-37-1190044</p>
+        </div>
+
+        <!-- 4열: INSTAGRAM, NAVER, KAKAO TALK -->
+        <div>
+          <div class="mb-3">
+            <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">INSTAGRAM</h4>
+            <a href="https://www.instagram.com/wellnessworld.zip" target="_blank" class="text-slate-400 hover:text-brand-accent transition break-all">https://www.instagram.com/wellnessworld.zip</a>
+          </div>
+          <div class="mb-3">
+            <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">NAVER</h4>
+            <a href="https://naver.me/xhPGBxC0" target="_blank" class="text-slate-400 hover:text-brand-accent transition break-all">https://naver.me/xhPGBxC0</a>
+          </div>
+          <div>
+            <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">KAKAO TALK</h4>
+            <a href="http://pf.kakao.com/_WxmhEX" target="_blank" class="text-slate-400 hover:text-brand-accent transition break-all">http://pf.kakao.com/_WxmhEX</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 구분선 -->
+      <div class="border-t border-white/10 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-slate-500 mb-6">
+        <div>
+          <span>Seoul, Korea</span>
+          <span class="mx-2">|</span>
+          <span>Biz License 893-53-00975</span>
+          <span class="mx-2">|</span>
+          <span>© 2026 MINA WORLD. All rights reserved</span>
+        </div>
+        <div class="flex gap-4">
+          <a href="#" class="hover:text-slate-300 transition">Terms of Use</a>
+          <span class="text-slate-600">|</span>
+          <a href="#" class="hover:text-slate-300 transition">Privacy</a>
+        </div>
+      </div>
+
+      <!-- 맨 하단 한 줄 사업자 상세 정보 -->
+      <div class="text-[11px] text-slate-600 leading-relaxed">
+        상호명: 미나월드 대표자: 이미나 사업장주소: 서울 송파구 오금로46길 41 (가락동) 2층 2567호 연락처: 01054240807 사업자등록번호: 893-53-00975 대표자 이메일: minawellnesslab@gmail.com
+      </div>
+    </div>
+  </footer>
+
+
+  <script>
+    // 읽기 진행률 표시
+    window.addEventListener('scroll', function() {
+      var winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+      var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      var scrolled = (winScroll / height) * 100;
+      var bar = document.getElementById('reading-bar');
+      if (bar) {
+        bar.style.width = scrolled + '%';
+      }
+    });
+
+    // 현재 URL 클립보드 복사
+    function copyCurrentUrl() {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(window.location.href).then(function() {
+          alert('아티클 링크가 복사되었습니다! 원하는 곳에 공유해보세요.');
+        });
+      } else {
+        alert('주소창의 링크를 복사해주세요: ' + window.location.href);
+      }
+    }
+  </script>
+</body>
+</html>
