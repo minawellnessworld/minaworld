@@ -43,7 +43,7 @@ export var CONFIG = {
   SUPABASE_SCHEMA: 'public',
   STORAGE_BUCKET: 'brain-results',
   GA_MEASUREMENT_ID: 'G-TTMVKBHNZM',
-  APP_VERSION: '2.0.46',
+  APP_VERSION: '2.0.47',
   SCHEMA_VERSION: 'v2',
   SITE_URL: 'https://www.minaworld.co.kr',
   CONTACT_EMAIL: 'minawellnessworld@gmail.com',
@@ -118,7 +118,7 @@ export var HEROES_EVENT = {
     { no: '04', title: '촬영 안내 — 편하게 오세요',
       body: '콘텐츠 제작 시 뒷모습 촬영을 원칙으로 하며, 앞모습이 노출되는 경우에는 모자이크·이모티콘으로 가립니다.\n촬영을 원치 않으시는 경우, 사진·영상 촬영 없이도 무료 뇌파측정과 결과 안내는 동일하게 편하게 도와드립니다.' },
     { no: '05', title: '복장 · 준비물',
-      body: '가능하면 근무복을 착용해 주시고, 희망하지 않으시는 경우 자유복장으로 편하게 오셔도 됩니다. 특별히 준비하실 것은 없습니다.' },
+      body: '콘텐츠 촬영 시 가능하면 근무복을 착용해 주시고, 희망하지 않으시는 경우 자유복장으로 편하게 오셔도 됩니다. 특별히 준비하실 것은 없습니다.' },
     { no: '06', title: '신청 및 문의',
       body: '전화·문자 010-5424-0807 또는 앱 홈페이지 문의로 신청해 주세요.\n대표 이미나 · 국제종합뇌과학 소속 뇌교육상담사 / MINA Wellness World' }
   ]
