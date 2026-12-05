@@ -43,7 +43,7 @@ export var CONFIG = {
   SUPABASE_SCHEMA: 'public',
   STORAGE_BUCKET: 'brain-results',
   GA_MEASUREMENT_ID: 'G-TTMVKBHNZM',
-  APP_VERSION: '2.0.47',
+  APP_VERSION: '2.0.48',
   SCHEMA_VERSION: 'v2',
   SITE_URL: 'https://www.minaworld.co.kr',
   CONTACT_EMAIL: 'minawellnessworld@gmail.com',
@@ -120,7 +120,7 @@ export var HEROES_EVENT = {
     { no: '05', title: '복장 · 준비물',
       body: '콘텐츠 촬영 시 가능하면 근무복을 착용해 주시고, 희망하지 않으시는 경우 자유복장으로 편하게 오셔도 됩니다. 특별히 준비하실 것은 없습니다.' },
     { no: '06', title: '신청 및 문의',
-      body: '전화·문자 010-5424-0807 또는 앱 홈페이지 문의로 신청해 주세요.\n대표 이미나 · 국제종합뇌과학 소속 뇌교육상담사 / MINA Wellness World' }
+      body: '전화·문자 010-5424-0807 또는 앱 홈페이지 문의로 신청해 주세요.\n대표 이미나 · 국제종합뇌과학 연구소 소속 뇌교육상담사 / MINA Wellness World' }
   ]
 };
 
