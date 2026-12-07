@@ -43,7 +43,7 @@ export var CONFIG = {
   SUPABASE_SCHEMA: 'public',
   STORAGE_BUCKET: 'brain-results',
   GA_MEASUREMENT_ID: 'G-TTMVKBHNZM',
-  APP_VERSION: '2.0.49',
+  APP_VERSION: '2.0.50',
   SCHEMA_VERSION: 'v2',
   SITE_URL: 'https://www.minaworld.co.kr',
   CONTACT_EMAIL: 'minawellnessworld@gmail.com',
@@ -151,7 +151,7 @@ export var POINT_REASONS = {
 export var POINT_USE_CATEGORIES = ['brain_check', 'neuro_training'];
 
 /* =====================================================================
-   두뇌게임 7종 (BRAIN GAME)
+   두뇌게임 8종 (BRAIN GAME)
    - 매일 한 판씩 즐기는 웰니스 두뇌게임입니다. 포인트 적립과는 연결하지 않습니다.
    - 저장·표시하는 값은 본인이 실제로 플레이한 기록뿐입니다.
      (최고기록 · 최근기록 · 오늘 완료 · 연속 플레이 일수 / 타인 비교·뇌나이 없음)
@@ -241,6 +241,18 @@ export var BRAIN_GAMES = [
     unit: 'ms',
     ico: 'grid',
     tone: 'ivory'
+  },
+  {
+    key: 'num_match',
+    title: '숫자 합 10 매치',
+    en: 'NUMBER MATCH',
+    area: '수리 · 패턴 탐색',
+    desc: '같은 숫자나 합이 10인 두 숫자를 이어 지우기',
+    howto: '같은 숫자끼리, 또는 합이 10이 되는 두 숫자를 차례로 눌러 지우세요. 같은 줄·같은 열에서 사이가 비어 있거나, 대각선으로 바로 붙어 있으면 이어집니다. 줄 끝에서 다음 줄 첫 칸으로도 이어져요. 한 줄 9칸을 모두 비우면 +20점, 보드를 다 비우면 +100점. 막히면 힌트(3회)·줄 추가(4회)를 쓰세요.',
+    direction: 'higher',
+    unit: '점',
+    ico: 'grid',
+    tone: 'gold'
   }
 ];
 

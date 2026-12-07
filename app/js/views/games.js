@@ -1,4 +1,4 @@
-/* S11. BRAIN GAME — 두뇌게임 7종 + 최고기록·연속 출석(스트릭)
+/* S11. BRAIN GAME — 두뇌게임 8종 + 최고기록·연속 출석(스트릭)
    ---------------------------------------------------------------------
    · 저장·표시하는 값은 본인이 실제로 플레이한 기록뿐입니다.
      (최고기록 · 최근기록 · 오늘 완료 · 연속 플레이 일수 / 타인 비교·뇌나이 없음)
@@ -8,12 +8,12 @@
    · 게임 개수는 config.js 의 BRAIN_GAMES 길이를 그대로 따릅니다.
    · '오늘 챌린지' 완주 목표는 Math.min(4, 게임 수) — 게임이 늘어도 하루 부담은 4종.
    ===================================================================== */
-import { BRAIN_GAMES, brainGameMeta, brainGameScoreText } from '../config.js?v=2.0.49';
+import { BRAIN_GAMES, brainGameMeta, brainGameScoreText } from '../config.js?v=2.0.50';
 import {
   state, listBrainGameLogs, saveBrainGameLog, computeBrainGameStats, friendlyError
-} from '../store.js?v=2.0.49';
-import { icon, esc, toast, go, noticeBox } from '../ui.js?v=2.0.49';
-import { sfx, unlockSfx, sfxToggleHtml, bindSfxToggles } from '../game-sfx.js?v=2.0.49';
+} from '../store.js?v=2.0.50';
+import { icon, esc, toast, go, noticeBox } from '../ui.js?v=2.0.50';
+import { sfx, unlockSfx, sfxToggleHtml, bindSfxToggles } from '../game-sfx.js?v=2.0.50';
 
 var WEEK_SHORT = ['일', '월', '화', '수', '목', '금', '토'];
 
@@ -268,6 +268,33 @@ var GAME_PREVIEWS = {
         }
       }
     }
+    return out;
+  },
+  /* 8) 숫자 합 10 매치 — 9칸 숫자판 + 합이 10인 3·7 연결선 */
+  num_match: function () {
+    var grid = [
+      [4, 3, 8, 6, 2, 9],
+      [2, 0, 1, 9, 5, 4],
+      [6, 7, 3, 2, 8, 1],
+      [1, 5, 9, 4, 7, 6]
+    ];
+    var out = '';
+    for (var r = 0; r < 4; r++) {
+      for (var c = 0; c < 6; c++) {
+        var x = 8 + c * 12;
+        var y = 6 + r * 12;
+        var v = grid[r][c];
+        var hl = (r === 0 && c === 1) || (r === 2 && c === 1);
+        out += '<rect x="' + x + '" y="' + y + '" width="10" height="10" rx="3" fill="' +
+          (hl ? '#F5B82E' : (v ? '#FFFFFF' : 'rgba(255,255,255,.16)')) + '"' +
+          (hl ? ' stroke="#C98A0B" stroke-width="1"' : (v ? ' stroke="rgba(7,13,30,.08)" stroke-width=".6"' : '')) + '/>';
+        if (v) {
+          out += '<text x="' + (x + 5) + '" y="' + (y + 7.4) + '" text-anchor="middle" font-size="6" font-weight="800" fill="' +
+            (hl ? '#241A02' : '#2A3550') + '">' + v + '</text>';
+        }
+      }
+    }
+    out += '<path d="M25 18.5 25 29" stroke="#C98A0B" stroke-width="1.2" stroke-dasharray="2.4 1.8" stroke-linecap="round"/>';
     return out;
   }
 };
@@ -2589,6 +2616,391 @@ function runMiniSudoku(playEl, done) {
   }, 400);
 }
 
+/* ---------------------------------------- 8) 숫자 합 10 매치 (num_match)
+   · 9열 보드에서 '같은 숫자' 또는 '합이 10'인 두 칸을 이어 지웁니다.
+   · 이어지는 조건: 같은 줄·같은 열에서 사이가 모두 빈칸 · 대각선으로 바로 붙은 칸 ·
+     줄 끝에서 다음 줄 첫 칸으로 넘어가는 읽기 순서(사이 모두 빈칸).
+   · 한 줄(9칸)을 모두 비우면 그 줄이 사라지고 +20, 보드를 다 비우면 +100. */
+var NM_COLS = 9;
+var NM_START_ROWS = 4;
+var NM_MAX_ROWS = 8;
+var NM_PAIR_POINTS = 10;
+var NM_ROW_BONUS = 20;
+var NM_CLEAR_BONUS = 100;
+var NM_COMBO_STEP = 5;
+var NM_COMBO_MAX = 25;
+var NM_HINTS = 3;
+var NM_ADDS = 4;
+
+function nmRandNum() {
+  return 1 + Math.floor(Math.random() * 9);
+}
+
+function nmCellKey(r, c) {
+  return r + ':' + c;
+}
+
+/* 읽기 순서(줄 끝 → 다음 줄 첫 칸)에서 i1 과 i2 사이가 모두 빈칸인지 */
+function nmGapClear(rows, i1, i2) {
+  var from = Math.min(i1, i2);
+  var to = Math.max(i1, i2);
+  for (var i = from + 1; i < to; i++) {
+    var r = Math.floor(i / NM_COLS);
+    var c = i % NM_COLS;
+    if (rows[r] && rows[r][c]) return false;
+  }
+  return true;
+}
+
+function nmLinkable(rows, a, b) {
+  if (!a || !b || (a.r === b.r && a.c === b.c)) return false;
+  if (a.r === b.r) return nmGapClear(rows, a.r * NM_COLS + a.c, b.r * NM_COLS + b.c);
+  if (a.c === b.c) {
+    var from = Math.min(a.r, b.r) + 1;
+    var to = Math.max(a.r, b.r);
+    for (var r = from; r < to; r++) {
+      if (rows[r][a.c]) return false;
+    }
+    return true;
+  }
+  if (Math.abs(a.r - b.r) === 1 && Math.abs(a.c - b.c) === 1) return true;
+  /* 줄 끝에서 다음 줄 첫 칸처럼 읽기 순서로 이어지는 경우 */
+  return nmGapClear(rows, a.r * NM_COLS + a.c, b.r * NM_COLS + b.c);
+}
+
+/* 지울 수 있는 쌍 목록 (limit 개까지만 모읍니다) */
+function nmCollectPairs(rows, limit) {
+  var out = [];
+  var cells = [];
+  var r, c;
+  for (r = 0; r < rows.length; r++) {
+    for (c = 0; c < NM_COLS; c++) {
+      if (rows[r][c]) cells.push({ r: r, c: c });
+    }
+  }
+  for (var i = 0; i < cells.length; i++) {
+    for (var j = i + 1; j < cells.length; j++) {
+      var va = rows[cells[i].r][cells[i].c];
+      var vb = rows[cells[j].r][cells[j].c];
+      if (va !== vb && va + vb !== 10) continue;
+      if (!nmLinkable(rows, cells[i], cells[j])) continue;
+      out.push([cells[i], cells[j]]);
+      if (limit && out.length >= limit) return out;
+    }
+  }
+  return out;
+}
+
+function nmCellsLeft(rows) {
+  var n = 0;
+  for (var r = 0; r < rows.length; r++) {
+    for (var c = 0; c < NM_COLS; c++) {
+      if (rows[r][c]) n += 1;
+    }
+  }
+  return n;
+}
+
+/* 초기 4줄 36칸 — 이을 쌍이 3개 이상 있는 판이 나올 때까지 다시 만듭니다. */
+function nmMakeBoard() {
+  var rows = [];
+  for (var attempt = 0; attempt < 40; attempt++) {
+    rows = [];
+    for (var r = 0; r < NM_START_ROWS; r++) {
+      var row = [];
+      for (var c = 0; c < NM_COLS; c++) row.push(nmRandNum());
+      rows.push(row);
+    }
+    if (nmCollectPairs(rows, 3).length >= 3) return rows;
+  }
+  return rows;
+}
+
+function runNumMatch(playEl, done) {
+  var rows = nmMakeBoard();
+  var selected = null;
+  var hintCells = {};
+  var wrongCell = null;
+  var score = 0;
+  var combo = 0;
+  var matches = 0;
+  var mistakes = 0;
+  var hintsLeft = NM_HINTS;
+  var addsLeft = NM_ADDS;
+  var finished = false;
+  var locked = false;
+
+  playEl.innerHTML =
+    '<div class="bg-hud">' +
+      '<span class="bg-hud-item">점수<strong id="bg-nm-score">0</strong>점</span>' +
+      '<span class="bg-hud-item">지운 쌍<strong id="bg-nm-pairs">0</strong></span>' +
+      '<span class="bg-hud-item">실수<strong id="bg-nm-miss">0</strong></span>' +
+      '<span class="bg-hud-item">힌트<strong id="bg-nm-hints">' + NM_HINTS + '</strong></span>' +
+      '<span class="bg-hud-item">줄 추가<strong id="bg-nm-adds">' + NM_ADDS + '</strong></span>' +
+    '</div>' +
+    '<div class="bg-nm-board" id="bg-nm-board" role="group" aria-label="숫자 합 10 매치 보드"></div>' +
+    '<div class="bg-nm-tools">' +
+      '<button type="button" class="bg-nm-tool" id="bg-nm-hint">힌트</button>' +
+      '<button type="button" class="bg-nm-tool" id="bg-nm-add">줄 추가</button>' +
+      '<button type="button" class="bg-nm-tool" id="bg-nm-quit">여기서 마치기</button>' +
+    '</div>' +
+    '<p class="bg-status" id="bg-status">같은 숫자, 또는 합이 10이 되는 두 숫자를 차례로 누르세요. 9칸을 다 비우면 줄 보너스!</p>';
+
+  var boardEl = playEl.querySelector('#bg-nm-board');
+  var scoreEl = playEl.querySelector('#bg-nm-score');
+  var pairEl = playEl.querySelector('#bg-nm-pairs');
+  var missEl = playEl.querySelector('#bg-nm-miss');
+  var hintEl = playEl.querySelector('#bg-nm-hints');
+  var addEl = playEl.querySelector('#bg-nm-adds');
+  var statusEl = playEl.querySelector('#bg-status');
+  var hintBtn = playEl.querySelector('#bg-nm-hint');
+  var addBtn = playEl.querySelector('#bg-nm-add');
+  var quitBtn = playEl.querySelector('#bg-nm-quit');
+
+  function status(msg) {
+    statusEl.textContent = msg;
+  }
+
+  function paint() {
+    var html = '';
+    for (var r = 0; r < rows.length; r++) {
+      for (var c = 0; c < NM_COLS; c++) {
+        var v = rows[r][c];
+        var cls = 'bg-nm-cell';
+        if (!v) cls += ' is-empty';
+        if (selected && selected.r === r && selected.c === c) cls += ' is-sel';
+        if (v && hintCells[nmCellKey(r, c)]) cls += ' is-hint';
+        if (wrongCell && wrongCell.r === r && wrongCell.c === c) cls += ' is-wrong';
+        html += '<button type="button" class="' + cls + '" data-r="' + r + '" data-c="' + c + '"' +
+          (v ? '' : ' disabled tabindex="-1"') +
+          ' aria-label="' + (v ? (r + 1) + '행 ' + (c + 1) + '열 숫자 ' + v : '빈칸') + '">' +
+          (v || '') + '</button>';
+      }
+    }
+    boardEl.innerHTML = html;
+  }
+
+  function paintHud() {
+    scoreEl.textContent = String(score);
+    pairEl.textContent = String(matches);
+    missEl.textContent = String(mistakes);
+    hintEl.textContent = String(hintsLeft);
+    addEl.textContent = String(addsLeft);
+    hintBtn.disabled = finished || hintsLeft <= 0;
+    addBtn.disabled = finished || addsLeft <= 0 || rows.length >= NM_MAX_ROWS;
+    quitBtn.disabled = finished;
+  }
+
+  function finish(reason) {
+    if (finished) return;
+    finished = true;
+    locked = false;
+    clearAllTimers();
+    var attempts = matches + mistakes;
+    var accuracy = attempts > 0 ? Math.round((matches / attempts) * 100) : 100;
+    var head = reason === 'clear' ? '보드 올 클리어! ' : (reason === 'quit' ? '여기까지! ' : '');
+    status(head + '점수 ' + score + '점 · 지운 쌍 ' + matches + ' · 실수 ' + mistakes + '회');
+    paintHud();
+    sfx.chime();
+    later(function () {
+      done({ game_key: 'num_match', score: score, metric_ms: null, accuracy: accuracy });
+    }, 650);
+  }
+
+  function miss(b, msg) {
+    mistakes += 1;
+    combo = 0;
+    wrongCell = b;
+    sfx.wrong();
+    paint();
+    paintHud();
+    status(msg);
+    later(function () {
+      wrongCell = null;
+      if (!finished) paint();
+    }, 380);
+  }
+
+  function settle(msg) {
+    if (finished) return;
+    var cleared = 0;
+    for (var r = rows.length - 1; r >= 0; r--) {
+      var empty = true;
+      for (var c = 0; c < NM_COLS; c++) {
+        if (rows[r][c]) { empty = false; break; }
+      }
+      if (empty) {
+        rows.splice(r, 1);
+        cleared += 1;
+      }
+    }
+    if (cleared > 0) {
+      score += cleared * NM_ROW_BONUS;
+      msg += ' · 한 줄 완성 +' + (cleared * NM_ROW_BONUS);
+      sfx.clear(cleared);
+    }
+    paint();
+    paintHud();
+    if (nmCellsLeft(rows) === 0) {
+      score += NM_CLEAR_BONUS;
+      paintHud();
+      status('보드를 모두 비웠어요! 올 클리어 +' + NM_CLEAR_BONUS + '점');
+      later(function () { finish('clear'); }, 800);
+      return;
+    }
+    locked = false;
+    if (nmCollectPairs(rows, 1).length === 0) {
+      if (addsLeft > 0) {
+        status(msg + ' · 지금은 이을 숫자가 없어요 — [줄 추가]를 눌러 보세요.');
+      } else {
+        status(msg + ' · 이을 숫자가 더 없어요. 기록을 저장합니다.');
+        finish('stuck');
+      }
+      return;
+    }
+    status(msg + ' · 계속 이어 보세요!');
+  }
+
+  function doMatch(a, b) {
+    locked = true;
+    selected = null;
+    hintCells = {};
+    rows[a.r][a.c] = 0;
+    rows[b.r][b.c] = 0;
+    matches += 1;
+    combo += 1;
+    var bonus = Math.min(NM_COMBO_MAX, (combo - 1) * NM_COMBO_STEP);
+    var gain = NM_PAIR_POINTS + bonus;
+    score += gain;
+    sfx.correct();
+    paint();
+    paintHud();
+    var msg = '+' + gain + (bonus > 0 ? ' 콤보 x' + combo : '');
+    status(msg + ' — 잘 지웠어요!');
+    later(function () { settle(msg); }, 220);
+  }
+
+  function onCell(ev) {
+    if (finished || locked) return;
+    var btn = ev.target && ev.target.closest ? ev.target.closest('.bg-nm-cell') : null;
+    if (!btn) return;
+    var r = Number(btn.getAttribute('data-r'));
+    var c = Number(btn.getAttribute('data-c'));
+    if (!rows[r] || !rows[r][c]) return;
+    hintCells = {};
+    wrongCell = null;
+    if (!selected) {
+      selected = { r: r, c: c };
+      sfx.select();
+      paint();
+      status('이제 같은 숫자나 합이 10인 숫자를 하나 더 눌러 보세요.');
+      return;
+    }
+    if (selected.r === r && selected.c === c) {
+      selected = null;
+      sfx.tap();
+      paint();
+      status('선택을 풀었어요.');
+      return;
+    }
+    var a = selected;
+    var b = { r: r, c: c };
+    var va = rows[a.r][a.c];
+    var vb = rows[b.r][b.c];
+    selected = b;
+    if (!(va === vb || va + vb === 10)) {
+      miss(b, '같은 숫자이거나 더해서 10이 되는 두 숫자만 지울 수 있어요.');
+      return;
+    }
+    if (!nmLinkable(rows, a, b)) {
+      miss(b, '두 숫자 사이가 비어 있어야 이어져요. 붙어 있거나, 사이가 빈 같은 줄·열·대각선을 골라 보세요.');
+      return;
+    }
+    doMatch(a, b);
+  }
+
+  function useHint() {
+    if (finished || locked) return;
+    if (hintsLeft <= 0) {
+      sfx.nope();
+      status('힌트를 모두 썼어요. 남은 숫자는 직접 찾아보세요.');
+      return;
+    }
+    var pairs = nmCollectPairs(rows, 1);
+    if (!pairs.length) {
+      sfx.nope();
+      status(addsLeft > 0 ? '지금은 이을 수 있는 숫자가 없어요. [줄 추가]를 눌러 보세요.' : '이을 수 있는 숫자가 더 없어요.');
+      return;
+    }
+    hintCells = {};
+    hintCells[nmCellKey(pairs[0][0].r, pairs[0][0].c)] = true;
+    hintCells[nmCellKey(pairs[0][1].r, pairs[0][1].c)] = true;
+    selected = null;
+    combo = 0;
+    hintsLeft -= 1;
+    sfx.hint();
+    paint();
+    paintHud();
+    status('반짝이는 두 숫자(같은 숫자 또는 합 10)를 차례로 눌러 보세요.');
+  }
+
+  function addRow() {
+    if (finished || locked) return;
+    if (addsLeft <= 0) {
+      sfx.nope();
+      status('줄 추가를 모두 썼어요.');
+      return;
+    }
+    if (rows.length >= NM_MAX_ROWS) {
+      sfx.nope();
+      status('보드가 가득 찼어요 — 남은 숫자를 이어 보세요.');
+      return;
+    }
+    var remain = [];
+    for (var r = 0; r < rows.length; r++) {
+      for (var c = 0; c < NM_COLS; c++) {
+        if (rows[r][c]) remain.push(rows[r][c]);
+      }
+    }
+    if (!remain.length) return;
+    var row = [];
+    for (var i = 0; i < NM_COLS; i++) row.push(remain[i % remain.length]);
+    rows.push(row);
+    addsLeft -= 1;
+    combo = 0;
+    selected = null;
+    hintCells = {};
+    sfx.refill();
+    paint();
+    paintHud();
+    if (nmCollectPairs(rows, 1).length === 0) {
+      if (addsLeft > 0) {
+        status('새 줄을 추가했어요 · 아직 이을 숫자가 없으면 [줄 추가]를 한 번 더 눌러 보세요.');
+      } else {
+        status('새 줄을 추가했어요 · 기록을 저장합니다.');
+        finish('stuck');
+      }
+      return;
+    }
+    status('아래에 새 줄을 추가했어요 · 남은 줄 추가 ' + addsLeft + '회');
+  }
+
+  boardEl.addEventListener('click', onCell);
+  hintBtn.addEventListener('click', useHint);
+  addBtn.addEventListener('click', addRow);
+  quitBtn.addEventListener('click', function () {
+    if (finished) return;
+    sfx.tap();
+    finish('quit');
+  });
+
+  paint();
+  paintHud();
+  later(function () {
+    if (!finished) sfx.start();
+  }, 350);
+}
+
 /* ------------------------------------------------------------- 결과 저장 */
 function finishGame(playEl, key, meta, result, logs, refreshBoard, showHub, restart) {
   cancelActiveDrag();
@@ -2638,7 +3050,7 @@ export async function render(ctx) {
     '<header class="page-head">' +
       '<span class="page-eyebrow">' + icon('gamepad', 16) + ' BRAIN GAME</span>' +
       '<h1 class="page-title">오늘의 두뇌 워밍업</h1>' +
-      '<p class="page-desc">기억 · 집중 · 주의전환 · 조준 · 멀티태스킹 · 공간지각 · 논리 ' + BRAIN_GAMES.length + '종을 1~2분씩 가볍게. 매일 한 판이면 기록이 이어집니다.</p>' +
+      '<p class="page-desc">기억 · 집중 · 주의전환 · 조준 · 멀티태스킹 · 공간지각 · 논리 · 수리 ' + BRAIN_GAMES.length + '종을 1~2분씩 가볍게. 매일 한 판이면 기록이 이어집니다.</p>' +
     '</header>' +
 
     '<div id="bg-board" class="bg-board"></div>' +
@@ -2732,6 +3144,7 @@ function mountGames(el, logs) {
     else if (key === 'order_cooking') runCooking(playEl, done);
     else if (key === 'block_blast') runBlockBlast(playEl, done);
     else if (key === 'mini_sudoku') runMiniSudoku(playEl, done);
+    else if (key === 'num_match') runNumMatch(playEl, done);
   }
 
   el.addEventListener('pointerdown', function () { unlockSfx(); }, { once: true });

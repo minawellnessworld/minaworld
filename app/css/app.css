@@ -3371,6 +3371,59 @@ body.portal-mode .mode-banner { display: none; }
   .bg-sdk-notes { font-size: 7px; }
 }
 
+/* 8) 숫자 합 10 매치 */
+.bg-nm-board {
+  display: grid; grid-template-columns: repeat(9, 1fr); gap: 3px;
+  width: 100%; max-width: 340px; margin: 12px auto 0; padding: 6px;
+  border-radius: 16px; background: #E4E9F2;
+  box-shadow: inset 0 0 0 1px rgba(7, 13, 30, 0.08), var(--shadow-sm);
+  touch-action: manipulation;
+}
+.bg-nm-cell {
+  display: grid; place-items: center; aspect-ratio: 1 / 1; width: 100%;
+  min-width: 0; padding: 0; border: 0; border-radius: 7px;
+  background: var(--white); color: var(--navy);
+  font-family: inherit; font-size: 15px; font-weight: 800; line-height: 1;
+  font-variant-numeric: tabular-nums; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 1px 0 rgba(7, 13, 30, 0.07);
+  transition: background 0.12s ease, box-shadow 0.12s ease, transform 0.12s ease;
+}
+.bg-nm-cell:active { transform: scale(0.92); }
+.bg-nm-cell.is-empty { background: rgba(255, 255, 255, 0.28); box-shadow: none; cursor: default; }
+.bg-nm-cell.is-sel { background: var(--yellow); color: #241A02; box-shadow: inset 0 0 0 2px var(--yellow-dark); }
+.bg-nm-cell.is-hint { background: #DFF3EA; color: #1F7A5A; box-shadow: inset 0 0 0 2px #3E9E8A; animation: bgNmHint 0.9s ease-in-out infinite; }
+.bg-nm-cell.is-wrong { background: var(--red-soft); color: var(--red); box-shadow: inset 0 0 0 2px #E4B4AF; animation: bgShake 0.34s var(--ease); }
+.bg-nm-tools {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+  width: 100%; max-width: 340px; margin: 10px auto 0;
+}
+.bg-nm-tool {
+  display: inline-flex; align-items: center; justify-content: center; height: 38px;
+  border-radius: 11px; border: 1px solid var(--line); background: var(--box);
+  color: var(--navy); font-family: inherit; font-size: 12px; font-weight: 700;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
+}
+.bg-nm-tool:active { background: var(--yellow-soft); transform: scale(0.97); }
+.bg-nm-tool:disabled { opacity: 0.45; cursor: default; }
+
+@keyframes bgNmHint {
+  0%, 100% { box-shadow: inset 0 0 0 2px #3E9E8A; }
+  50% { box-shadow: inset 0 0 0 2px #3E9E8A, 0 0 0 3px rgba(62, 158, 138, 0.26); }
+}
+
+@media (max-width: 380px) {
+  .bg-nm-board { gap: 2px; padding: 5px; border-radius: 14px; }
+  .bg-nm-cell { font-size: 13px; border-radius: 6px; }
+  .bg-nm-tool { height: 36px; font-size: 11.5px; }
+}
+
+@media (max-width: 340px) {
+  .bg-nm-cell { font-size: 12px; border-radius: 5px; }
+  .bg-nm-tool { font-size: 11px; }
+}
+
 /* 결과 */
 .bg-result { display: flex; flex-direction: column; align-items: center; padding-top: 6px; text-align: center; }
 .bg-result.is-loading { flex-direction: row; justify-content: center; gap: 8px; padding: 46px 0; font-size: 12px; color: var(--muted); }
