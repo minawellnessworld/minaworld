@@ -113,9 +113,6 @@
     .card-glow {
       box-shadow: 0 10px 30px -10px rgba(11, 22, 51, 0.7);
     }
-    /* 프로그램 종류별 필터 탭 */
-    .program-tabs-scroll { -webkit-overflow-scrolling: touch; scrollbar-width: none; -ms-overflow-style: none; }
-    .program-tabs-scroll::-webkit-scrollbar { display: none; }
     .program-card-enter { animation: programCardIn .38s ease; }
     @keyframes programCardIn {
       from { opacity: 0; transform: translateY(10px); }
@@ -181,25 +178,23 @@
       </div>
 
       <!-- 프로그램 종류별 필터 탭 (커뮤니티 상단 탭과 동일 톤) -->
-      <div class="mb-10 md:mb-12">
-        <div class="program-tabs-scroll overflow-x-auto md:overflow-visible -mx-6 px-6 md:mx-0 md:px-0">
-          <div class="inline-flex md:flex md:flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-brand-card/90 border border-white/10 min-w-max md:min-w-0 md:w-fit md:mx-auto" role="tablist" aria-label="프로그램 종류 구분">
+      <div class="mb-10 md:mb-12 flex justify-center">
+        <div class="inline-flex flex-wrap justify-center items-center gap-2 p-1.5 rounded-2xl bg-brand-card/90 border border-white/10" role="tablist" aria-label="프로그램 종류 구분">
             <button type="button" role="tab" aria-selected="true" onclick="switchProgramTab('all')" data-program-tab="all" class="program-tab-btn px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-gradient-to-r from-brand-accent to-pink-500 text-white shadow-lg shadow-brand-accent/25 inline-flex items-center gap-1.5 whitespace-nowrap">
               <span aria-hidden="true">✨</span> 전체
             </button>
             <button type="button" role="tab" aria-selected="false" onclick="switchProgramTab('b2b')" data-program-tab="b2b" class="program-tab-btn px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/5 inline-flex items-center gap-1.5 whitespace-nowrap">
-              <span aria-hidden="true">🏢</span> 기업·단체 웰니스
+              <span aria-hidden="true">🏢</span> <span class="sm:hidden">기업·단체</span><span class="hidden sm:inline">기업·단체 웰니스</span>
             </button>
             <button type="button" role="tab" aria-selected="false" onclick="switchProgramTab('one')" data-program-tab="one" class="program-tab-btn px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/5 inline-flex items-center gap-1.5 whitespace-nowrap">
-              <span aria-hidden="true">🧬</span> 1:1 검사·코칭
+              <span aria-hidden="true">🧬</span> <span class="sm:hidden">1:1 코칭</span><span class="hidden sm:inline">1:1 검사·코칭</span>
             </button>
             <button type="button" role="tab" aria-selected="false" onclick="switchProgramTab('care')" data-program-tab="care" class="program-tab-btn px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/5 inline-flex items-center gap-1.5 whitespace-nowrap">
-              <span aria-hidden="true">🌿</span> 맞춤 두뇌 케어
+              <span aria-hidden="true">🌿</span> <span class="sm:hidden">맞춤 케어</span><span class="hidden sm:inline">맞춤 두뇌 케어</span>
             </button>
             <button type="button" role="tab" aria-selected="false" onclick="switchProgramTab('expert')" data-program-tab="expert" class="program-tab-btn px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/5 inline-flex items-center gap-1.5 whitespace-nowrap">
-              <span aria-hidden="true">🎓</span> 전문가 양성과정
+              <span aria-hidden="true">🎓</span> <span class="sm:hidden">전문가 과정</span><span class="hidden sm:inline">전문가 양성과정</span>
             </button>
-          </div>
         </div>
       </div>
 
@@ -280,55 +275,22 @@
           <div class="absolute -top-28 -right-24 w-80 h-80 bg-brand-gold/10 rounded-full blur-3xl pointer-events-none"></div>
           <div class="absolute -bottom-28 -left-24 w-80 h-80 bg-brand-accent/10 rounded-full blur-3xl pointer-events-none"></div>
 
-          <div class="relative grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-10">
-            <!-- 과정 안내 -->
-            <div class="lg:col-span-3">
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-gold/10 border border-brand-gold/40 text-brand-gold text-[11px] sm:text-xs font-bold tracking-wide mb-4">
-                <span aria-hidden="true">🎓</span> PROFESSIONAL COURSE · 전문가 양성과정
-              </span>
-              <h3 class="text-2xl md:text-3xl font-bold text-white leading-snug mb-3">뇌교육상담사 전문가과정</h3>
-              <p class="text-slate-300 text-sm md:text-base leading-relaxed mb-6">
-                뇌과학 기반 상담·교육 전문가로 새로운 커리어를 시작하고 싶은 분을 위한 40시간 전문가 양성과정입니다.
-                전문가 자격증 교육과 뇌파측정 장비·검사 코인이 함께 포함된 올인원 구성으로,
-                국제종합뇌과학 연구소 소속 뇌교육상담사가 직접 안내합니다.
-              </p>
-
-              <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-5 mb-5">
-                <p class="text-[11px] font-bold text-brand-gold uppercase tracking-wider mb-3">추천 대상</p>
-                <ul class="space-y-2.5 text-sm text-slate-300">
-                  <li class="flex items-start gap-2"><span class="text-brand-gold font-bold mt-0.5">✓</span><span>육아맘·경단녀 등 경력 단절 이후 새로운 전문 커리어를 시작하고 싶은 분</span></li>
-                  <li class="flex items-start gap-2"><span class="text-brand-gold font-bold mt-0.5">✓</span><span>보육·교육·상담·웰니스 분야로 전문성을 확장하고 싶은 분</span></li>
-                </ul>
+          <div class="relative">
+            <!-- 제목 · 핵심 요약 -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-10 items-start">
+              <div class="lg:col-span-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-gold/10 border border-brand-gold/40 text-brand-gold text-[11px] sm:text-xs font-bold tracking-wide mb-4">
+                  <span aria-hidden="true">🎓</span> PROFESSIONAL COURSE · 전문가 양성과정
+                </span>
+                <h3 class="text-2xl md:text-3xl font-bold text-white leading-snug mb-3">뇌교육상담사 전문가과정</h3>
+                <p class="text-slate-300 text-sm md:text-base leading-relaxed">
+                  뇌과학 기반 상담·교육 전문가로 새로운 커리어를 시작하고 싶은 분, 특히 육아맘·경단녀처럼 경력 단절 이후
+                  새로운 전문 직업을 준비하는 분을 위한 40시간 전문가 양성과정입니다. 전문가 자격증 교육과 뇌파측정 장비·검사
+                  코인이 함께 포함된 올인원 구성으로, 국제종합뇌과학 연구소 소속 뇌교육상담사가 직접 안내합니다.
+                </p>
               </div>
-
-              <dl class="space-y-3.5 text-sm">
-                <div class="grid grid-cols-1 sm:grid-cols-4 gap-0.5 sm:gap-3 border-t border-white/10 pt-3.5">
-                  <dt class="text-[11px] sm:text-xs font-bold text-brand-gold/90 tracking-wide sm:pt-0.5">이수 시간</dt>
-                  <dd class="sm:col-span-3 text-slate-300 leading-relaxed">총 <strong class="text-white font-semibold">40시간</strong> 이수 — 연구소와 협의 후 개인·육아 일정에 맞춰 유연하게 조율 가능</dd>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-4 gap-0.5 sm:gap-3 border-t border-white/10 pt-3.5">
-                  <dt class="text-[11px] sm:text-xs font-bold text-brand-gold/90 tracking-wide sm:pt-0.5">과정 구성</dt>
-                  <dd class="sm:col-span-3 text-slate-300 leading-relaxed">전문가 자격증 교육 + 뇌파측정 장비 및 검사 코인 포함 <strong class="text-white font-semibold">올인원 구성</strong></dd>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-4 gap-0.5 sm:gap-3 border-t border-white/10 pt-3.5">
-                  <dt class="text-[11px] sm:text-xs font-bold text-brand-gold/90 tracking-wide sm:pt-0.5">교육 장소</dt>
-                  <dd class="sm:col-span-3 text-slate-300 leading-relaxed">조은오산병원 내 국제종합뇌과학 연구소 또는 풀만 앰배서더 서울 이스트폴 호텔 내 국제종합뇌과학 연구소 <span class="text-slate-400">(일정에 따라 변경)</span></dd>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-4 gap-0.5 sm:gap-3 border-t border-white/10 pt-3.5">
-                  <dt class="text-[11px] sm:text-xs font-bold text-brand-gold/90 tracking-wide sm:pt-0.5">진행</dt>
-                  <dd class="sm:col-span-3 text-slate-300 leading-relaxed">국제종합뇌과학 연구소 소속 뇌교육상담사 직접 안내</dd>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-4 gap-0.5 sm:gap-3 border-t border-white/10 pt-3.5">
-                  <dt class="text-[11px] sm:text-xs font-bold text-brand-gold/90 tracking-wide sm:pt-0.5">비용·커리큘럼</dt>
-                  <dd class="sm:col-span-3 text-slate-300 leading-relaxed">비용과 세부 커리큘럼은 개별 상담 시 안내드립니다.</dd>
-                </div>
-              </dl>
-            </div>
-
-            <!-- 핵심 요약 · 문의 -->
-            <div class="lg:col-span-2">
-              <div class="rounded-2xl bg-brand-dark/60 border border-white/10 p-5 sm:p-6 h-full flex flex-col justify-between">
-                <div class="grid grid-cols-2 gap-3 mb-5">
+              <div class="lg:col-span-1 w-full">
+                <div class="grid grid-cols-2 gap-3">
                   <div class="rounded-xl bg-white/5 border border-white/10 p-4 text-center">
                     <p class="text-2xl font-bold text-brand-gold">40<span class="text-sm font-semibold text-slate-300">시간</span></p>
                     <p class="text-[11px] text-slate-400 mt-1">총 이수 시간</p>
@@ -346,13 +308,88 @@
                     <p class="text-[11px] text-slate-400 mt-1">개인 일정 조율</p>
                   </div>
                 </div>
-                <p class="text-xs text-slate-400 leading-relaxed mb-4">
-                  개인·육아 일정에 맞춘 시간 조율과 과정 안내를 함께 도와드립니다. 문의를 남겨 주시면 연구소 소속 뇌교육상담사가 직접 연락드립니다.
-                </p>
-                <a href="contact.html?type=expert" class="block text-center py-3.5 rounded-full bg-gradient-to-r from-brand-gold to-[#C9A45C] hover:from-[#F0CE8E] hover:to-brand-gold text-brand-dark font-bold text-sm shadow-lg shadow-brand-gold/20 transition">
-                  전문가과정 상담 문의하기
-                </a>
               </div>
+            </div>
+
+            <!-- 추천 대상 · 교육 내용 · 수료 후 -->
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-5">
+                <p class="text-xs font-bold text-brand-gold mb-3"><span aria-hidden="true">✔</span> 이런 분들께 추천합니다</p>
+                <ul class="space-y-2 text-[13px] text-slate-300 leading-relaxed">
+                  <li class="flex items-start gap-2"><span class="text-brand-gold/70 mt-0.5">·</span><span>학부모 및 육아 지도에 관심 있는 분</span></li>
+                  <li class="flex items-start gap-2"><span class="text-brand-gold/70 mt-0.5">·</span><span>학습코칭, 진로코칭 분야에서 활동하고 싶은 분</span></li>
+                  <li class="flex items-start gap-2"><span class="text-brand-gold/70 mt-0.5">·</span><span>강사, 상담사, 교사, 사회복지사</span></li>
+                  <li class="flex items-start gap-2"><span class="text-brand-gold/70 mt-0.5">·</span><span>시니어·청소년·아동 대상 프로그램 운영자</span></li>
+                  <li class="flex items-start gap-2"><span class="text-brand-gold/70 mt-0.5">·</span><span>새로운 전문 직업 및 부업을 찾는 분</span></li>
+                  <li class="flex items-start gap-2"><span class="text-brand-gold/70 mt-0.5">·</span><span>자기 성장과 가족의 행복을 원하는 분</span></li>
+                </ul>
+              </div>
+
+              <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-5">
+                <p class="text-xs font-bold text-brand-gold mb-3"><span aria-hidden="true">📚</span> 교육 내용</p>
+                <ul class="space-y-2 text-[13px] text-slate-300 leading-relaxed">
+                  <li class="flex items-start gap-2"><span class="text-brand-gold/70 mt-0.5">·</span><span>뇌의 구조와 기능 이해</span></li>
+                  <li class="flex items-start gap-2"><span class="text-brand-gold/70 mt-0.5">·</span><span>집중력·학습능력 분석</span></li>
+                  <li class="flex items-start gap-2"><span class="text-brand-gold/70 mt-0.5">·</span><span>감정 및 스트레스 관리</span></li>
+                  <li class="flex items-start gap-2"><span class="text-brand-gold/70 mt-0.5">·</span><span>뇌유형별 상담 기법</span></li>
+                  <li class="flex items-start gap-2"><span class="text-brand-gold/70 mt-0.5">·</span><span>상담 실습 및 사례 연구</span></li>
+                  <li class="flex items-start gap-2"><span class="text-brand-gold/70 mt-0.5">·</span><span>뇌교육 프로그램 활용법</span></li>
+                </ul>
+              </div>
+
+              <div class="rounded-2xl bg-brand-gold/[0.06] border border-brand-gold/25 p-5">
+                <p class="text-xs font-bold text-brand-gold mb-3"><span aria-hidden="true">🎓</span> 교육 수료 후</p>
+                <ul class="space-y-2 text-[13px] text-slate-300 leading-relaxed">
+                  <li class="flex items-start gap-2"><span class="text-brand-gold/70 mt-0.5">·</span><span>뇌교육상담전문가 자격증 취득</span></li>
+                  <li class="flex items-start gap-2"><span class="text-brand-gold/70 mt-0.5">·</span><span>개인 상담 및 코칭 활동 가능</span></li>
+                  <li class="flex items-start gap-2"><span class="text-brand-gold/70 mt-0.5">·</span><span>강의 및 교육 프로그램 운영 가능</span></li>
+                  <li class="flex items-start gap-2"><span class="text-brand-gold/70 mt-0.5">·</span><span>뇌파검사·뇌교육 관련 분야 연계 가능</span></li>
+                </ul>
+                <p class="mt-4 pt-3 border-t border-brand-gold/20 text-[11px] text-brand-gold/90 leading-relaxed">
+                  단순한 자격증 취득이 아닌, 실제 현장에서 활용할 수 있는 상담 역량을 키우는 과정입니다.
+                </p>
+              </div>
+            </div>
+
+            <!-- 과정 안내 -->
+            <div class="mt-6 rounded-2xl bg-white/[0.03] border border-white/10 p-5 sm:p-6">
+              <p class="text-[11px] font-bold text-brand-gold uppercase tracking-wider mb-4">과정 안내</p>
+              <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3.5 text-sm">
+                <div class="border-t border-white/10 pt-3.5">
+                  <dt class="text-[11px] font-bold text-brand-gold/90 tracking-wide mb-1">이수 시간</dt>
+                  <dd class="text-slate-300 leading-relaxed">총 <strong class="text-white font-semibold">40시간</strong> 이수</dd>
+                </div>
+                <div class="border-t border-white/10 pt-3.5">
+                  <dt class="text-[11px] font-bold text-brand-gold/90 tracking-wide mb-1">일정</dt>
+                  <dd class="text-slate-300 leading-relaxed">연구소와 협의 후 개인·육아 일정에 맞춰 유연하게 조율 가능</dd>
+                </div>
+                <div class="border-t border-white/10 pt-3.5">
+                  <dt class="text-[11px] font-bold text-brand-gold/90 tracking-wide mb-1">과정 구성</dt>
+                  <dd class="text-slate-300 leading-relaxed">전문가 자격증 교육 + 뇌파측정 장비 및 검사 코인 포함 <strong class="text-white font-semibold">올인원 구성</strong></dd>
+                </div>
+                <div class="border-t border-white/10 pt-3.5">
+                  <dt class="text-[11px] font-bold text-brand-gold/90 tracking-wide mb-1">진행</dt>
+                  <dd class="text-slate-300 leading-relaxed">국제종합뇌과학 연구소 소속 뇌교육상담사 직접 안내</dd>
+                </div>
+                <div class="border-t border-white/10 pt-3.5 sm:col-span-2">
+                  <dt class="text-[11px] font-bold text-brand-gold/90 tracking-wide mb-1">교육 장소</dt>
+                  <dd class="text-slate-300 leading-relaxed">조은오산병원 내 국제종합뇌과학 연구소 또는 풀만 앰배서더 서울 이스트폴 호텔 내 국제종합뇌과학 연구소 <span class="text-slate-400">(일정에 따라 변경)</span></dd>
+                </div>
+                <div class="border-t border-white/10 pt-3.5 sm:col-span-2">
+                  <dt class="text-[11px] font-bold text-brand-gold/90 tracking-wide mb-1">비용·커리큘럼</dt>
+                  <dd class="text-slate-300 leading-relaxed">비용과 세부 커리큘럼은 개별 상담 시 안내드립니다.</dd>
+                </div>
+              </dl>
+            </div>
+
+            <!-- 문의 -->
+            <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-brand-dark/60 border border-white/10 p-5">
+              <p class="text-xs text-slate-400 leading-relaxed sm:pr-6">
+                개인·육아 일정에 맞춘 시간 조율과 과정 안내를 함께 도와드립니다. 문의를 남겨 주시면 연구소 소속 뇌교육상담사가 직접 연락드립니다.
+              </p>
+              <a href="contact.html?type=expert" class="block text-center shrink-0 w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-brand-gold to-[#C9A45C] hover:from-[#F0CE8E] hover:to-brand-gold text-brand-dark font-bold text-sm shadow-lg shadow-brand-gold/20 transition">
+                전문가과정 상담 문의하기
+              </a>
             </div>
           </div>
         </div>
