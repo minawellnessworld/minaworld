@@ -6,17 +6,17 @@ import {
   listCoupons, validateCoupon, listNotifications, markNotificationRead, isStaff, isOrgWorker,
   getPointSettings, listPointTransactions,
   friendlyError, passwordIssue, isValidMobilePhone, formatPhone, isSyntheticPhoneEmail
-} from '../store.js?v=2.0.50';
-import { listMyMemberships, setShareBrainResults, requestOrgMembership, listOrganizationsFiltered } from '../store-org.js?v=2.0.50';
-import { CONSENT_ITEMS, CONSENT_LABELS, ROLES, PRIVACY_POLICY, privacyPolicyHtml, POINT_REASONS } from '../config.js?v=2.0.50';
+} from '../store.js?v=2.0.51';
+import { listMyMemberships, setShareBrainResults, requestOrgMembership, listOrganizationsFiltered } from '../store-org.js?v=2.0.51';
+import { CONSENT_ITEMS, CONSENT_LABELS, ROLES, PRIVACY_POLICY, privacyPolicyHtml, POINT_REASONS } from '../config.js?v=2.0.51';
 import {
   recordConsents, listMyConsents, changeMyPassword, withdrawMyAccount, logAudit
-} from '../store-security.js?v=2.0.50';
+} from '../store-security.js?v=2.0.51';
 import {
   icon, esc, fmtKRW, fmtDate, fmtDateTime, toast, emptyState, noticeBox, sectionHead,
   badge, openSheet, closeSheet, setBusy, go, timeAgo, paymentStatusTone, confirmDialog
-} from '../ui.js?v=2.0.50';
-import { bookingItemHtml, bindBookingActions } from '../booking.js?v=2.0.50';
+} from '../ui.js?v=2.0.51';
+import { bookingItemHtml, bindBookingActions } from '../booking.js?v=2.0.51';
 
 var GRADE_ORDER = ['Welcome', 'Mind', 'Neuro', 'Alignment'];
 var GRADE_DESC = {

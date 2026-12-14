@@ -43,7 +43,7 @@ export var CONFIG = {
   SUPABASE_SCHEMA: 'public',
   STORAGE_BUCKET: 'brain-results',
   GA_MEASUREMENT_ID: 'G-TTMVKBHNZM',
-  APP_VERSION: '2.0.50',
+  APP_VERSION: '2.0.51',
   SCHEMA_VERSION: 'v2',
   SITE_URL: 'https://www.minaworld.co.kr',
   CONTACT_EMAIL: 'minawellnessworld@gmail.com',
@@ -151,7 +151,7 @@ export var POINT_REASONS = {
 export var POINT_USE_CATEGORIES = ['brain_check', 'neuro_training'];
 
 /* =====================================================================
-   두뇌게임 8종 (BRAIN GAME)
+   두뇌게임 9종 (BRAIN GAME)
    - 매일 한 판씩 즐기는 웰니스 두뇌게임입니다. 포인트 적립과는 연결하지 않습니다.
    - 저장·표시하는 값은 본인이 실제로 플레이한 기록뿐입니다.
      (최고기록 · 최근기록 · 오늘 완료 · 연속 플레이 일수 / 타인 비교·뇌나이 없음)
@@ -253,6 +253,18 @@ export var BRAIN_GAMES = [
     unit: '점',
     ico: 'grid',
     tone: 'gold'
+  },
+  {
+    key: 'word_puzzle',
+    title: '한글 워드 퍼즐',
+    en: 'KOREAN WORD PUZZLE',
+    area: '측두엽 · 어휘/언어 유창성',
+    desc: '힌트와 음절 타일로 가로·세로 낱말을 맞춰 단어 완성하기',
+    howto: '가로·세로 낱말 힌트를 확인하고, 아래 음절 타일을 터치해 빈칸을 채워 단어를 완성하세요. 겹치는 글자를 활용하면 쉽게 풀립니다. [지우기]로 지우고, 막히면 [힌트](3회)를 쓸 수 있어요.',
+    direction: 'higher',
+    unit: '점',
+    ico: 'grid',
+    tone: 'navy'
   }
 ];
 

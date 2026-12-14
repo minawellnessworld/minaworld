@@ -1,4 +1,4 @@
-/* S11. BRAIN GAME — 두뇌게임 8종 + 최고기록·연속 출석(스트릭)
+/* S11. BRAIN GAME — 두뇌게임 9종 + 최고기록·연속 출석(스트릭)
    ---------------------------------------------------------------------
    · 저장·표시하는 값은 본인이 실제로 플레이한 기록뿐입니다.
      (최고기록 · 최근기록 · 오늘 완료 · 연속 플레이 일수 / 타인 비교·뇌나이 없음)
@@ -8,12 +8,12 @@
    · 게임 개수는 config.js 의 BRAIN_GAMES 길이를 그대로 따릅니다.
    · '오늘 챌린지' 완주 목표는 Math.min(4, 게임 수) — 게임이 늘어도 하루 부담은 4종.
    ===================================================================== */
-import { BRAIN_GAMES, brainGameMeta, brainGameScoreText } from '../config.js?v=2.0.50';
+import { BRAIN_GAMES, brainGameMeta, brainGameScoreText } from '../config.js?v=2.0.51';
 import {
   state, listBrainGameLogs, saveBrainGameLog, computeBrainGameStats, friendlyError
-} from '../store.js?v=2.0.50';
-import { icon, esc, toast, go, noticeBox } from '../ui.js?v=2.0.50';
-import { sfx, unlockSfx, sfxToggleHtml, bindSfxToggles } from '../game-sfx.js?v=2.0.50';
+} from '../store.js?v=2.0.51';
+import { icon, esc, toast, go, noticeBox } from '../ui.js?v=2.0.51';
+import { sfx, unlockSfx, sfxToggleHtml, bindSfxToggles } from '../game-sfx.js?v=2.0.51';
 
 var WEEK_SHORT = ['일', '월', '화', '수', '목', '금', '토'];
 
@@ -295,6 +295,24 @@ var GAME_PREVIEWS = {
       }
     }
     out += '<path d="M25 18.5 25 29" stroke="#C98A0B" stroke-width="1.2" stroke-dasharray="2.4 1.8" stroke-linecap="round"/>';
+    return out;
+  },
+  /* 9) 한글 워드 퍼즐 — 교차하는 음절 타일(마음결 · 웃음) */
+  word_puzzle: function () {
+    var tiles = [
+      [0, 1, '웃', 0], [1, 0, '마', 0], [1, 1, '음', 1], [1, 2, '결', 0], [2, 2, '실', 0]
+    ];
+    var out = '';
+    for (var i = 0; i < tiles.length; i++) {
+      var x = 11 + tiles[i][1] * 19;
+      var y = 7 + tiles[i][0] * 19;
+      var gold = tiles[i][3] === 1;
+      out += '<rect x="' + x + '" y="' + y + '" width="17" height="17" rx="4.5" fill="' +
+        (gold ? '#F5B82E' : 'rgba(255,255,255,.92)') + '"' +
+        (gold ? ' stroke="#C98A0B" stroke-width="1"' : '') + '/>' +
+        '<text x="' + (x + 8.5) + '" y="' + (y + 12.4) + '" text-anchor="middle" font-size="9.6" ' +
+        'font-weight="800" fill="' + (gold ? '#241A02' : '#2A3550') + '">' + tiles[i][2] + '</text>';
+    }
     return out;
   }
 };
@@ -3001,6 +3019,643 @@ function runNumMatch(playEl, done) {
   }, 350);
 }
 
+/* --------------------------------------- 9) 한글 워드 퍼즐 (word_puzzle)
+   · 가로·세로 힌트를 보고 아래 음절 타일을 빈칸에 놓아 미니 낱말판을 완성합니다.
+   · 스테이지 6종을 순서대로 돌아가며 내고, 겹치는 글자는 양쪽 낱말에 함께 쓰입니다.
+   · 점수 = 완성 낱말 ×25 + 남은 힌트 ×15 - [완성]에서 틀린 낱말 ×10 (최소 0점).
+   · 세로·가로 단어 배치는 표준 크로스워드 규칙(교차 칸 글자 일치, 같은 방향 맞닿음 없음)을
+     지킨 6개 판으로, 배치 검증 스크립트로 전수 확인했습니다. */
+var WP_STAGES = [
+  /* 숲의 아침 · 자연 · 산책 · 3×4 */
+  {
+    name: '숲의 아침',
+    theme: '자연 · 산책',
+    rows: 3, cols: 4,
+    words: [
+      { n: 1, dir: 'across', r: 0, c: 0, answer: '산책길', hint: '천천히 걸으며 마음을 쉬어 가는 길' },
+      { n: 1, dir: 'down', r: 0, c: 0, answer: '산소', hint: '숨을 쉬며 들이마시는 기체' },
+      { n: 2, dir: 'down', r: 0, c: 2, answer: '길잡이', hint: '가는 방향을 이끌어 주는 것' },
+      { n: 3, dir: 'across', r: 1, c: 2, answer: '잡초', hint: '길가에 저절로 자라는 풀' }
+    ]
+  },
+  /* 평온의 저녁 · 마음 · 일상 · 3×4 */
+  {
+    name: '평온의 저녁',
+    theme: '마음 · 일상',
+    rows: 3, cols: 4,
+    words: [
+      { n: 1, dir: 'across', r: 0, c: 0, answer: '평온', hint: '잔잔하고 고요한 마음 상태' },
+      { n: 2, dir: 'down', r: 0, c: 1, answer: '온기', hint: '손끝에 스며드는 따뜻함' },
+      { n: 3, dir: 'across', r: 1, c: 1, answer: '기대', hint: '좋은 일을 바라며 마음이 앞서는 것' },
+      { n: 4, dir: 'down', r: 1, c: 2, answer: '대화', hint: '말을 주고받으며 마음을 나누는 일' },
+      { n: 5, dir: 'across', r: 2, c: 2, answer: '화분', hint: '창가에 두고 식물을 키우는 그릇' }
+    ]
+  },
+  /* 회복의 시간 · 건강 · 회복 · 4×3 */
+  {
+    name: '회복의 시간',
+    theme: '건강 · 회복',
+    rows: 4, cols: 3,
+    words: [
+      { n: 1, dir: 'down', r: 0, c: 0, answer: '건강', hint: '몸과 마음이 탄탄한 상태' },
+      { n: 2, dir: 'across', r: 1, c: 0, answer: '강물', hint: '강을 따라 흐르는 물' },
+      { n: 3, dir: 'down', r: 1, c: 1, answer: '물결', hint: '수면이 일렁이는 모양' },
+      { n: 4, dir: 'across', r: 2, c: 1, answer: '결실', hint: '정성 들인 일이 맺는 열매' },
+      { n: 5, dir: 'down', r: 2, c: 2, answer: '실천', hint: '생각을 실제 행동으로 옮기는 일' }
+    ]
+  },
+  /* 마음의 결 · 마음 · 일상 · 3×3 */
+  {
+    name: '마음의 결',
+    theme: '마음 · 일상',
+    rows: 3, cols: 3,
+    words: [
+      { n: 1, dir: 'down', r: 0, c: 1, answer: '웃음', hint: '기분이 좋을 때 지어지는 표정' },
+      { n: 2, dir: 'across', r: 1, c: 0, answer: '마음결', hint: '한 사람의 마음 바탕과 결' },
+      { n: 2, dir: 'down', r: 1, c: 0, answer: '마루', hint: '집 안팎을 잇는 넓고 평평한 바닥' },
+      { n: 3, dir: 'down', r: 1, c: 2, answer: '결실', hint: '정성 들인 일이 맺는 열매' }
+    ]
+  },
+  /* 숲의 선물 · 자연 · 쉼 · 5×4 */
+  {
+    name: '숲의 선물',
+    theme: '자연 · 쉼',
+    rows: 5, cols: 4,
+    words: [
+      { n: 1, dir: 'across', r: 0, c: 2, answer: '정원', hint: '꽃과 나무를 가꾸는 뜰' },
+      { n: 1, dir: 'down', r: 0, c: 2, answer: '정리', hint: '어지러운 것을 가지런히 하는 일' },
+      { n: 2, dir: 'across', r: 1, c: 0, answer: '새소리', hint: '아침을 여는 새의 노래' },
+      { n: 3, dir: 'down', r: 1, c: 1, answer: '소나무', hint: '사철 푸른 잎을 지닌 늘푸른나무' },
+      { n: 4, dir: 'across', r: 3, c: 1, answer: '무지개', hint: '비가 그친 뒤 하늘에 뜨는 일곱 빛' },
+      { n: 5, dir: 'down', r: 3, c: 3, answer: '개울', hint: '작은 물이 흐르는 도랑' }
+    ]
+  },
+  /* 한 걸음 · 성장 · 다짐 · 3×4 */
+  {
+    name: '한 걸음',
+    theme: '성장 · 다짐',
+    rows: 3, cols: 4,
+    words: [
+      { n: 1, dir: 'across', r: 0, c: 0, answer: '한걸음', hint: '앞으로 내딛는 한 번의 걸음' },
+      { n: 1, dir: 'down', r: 0, c: 0, answer: '한숨', hint: '길게 내쉬는 한 번의 숨' },
+      { n: 2, dir: 'down', r: 0, c: 2, answer: '음악', hint: '소리로 마음을 움직이는 예술' },
+      { n: 3, dir: 'across', r: 1, c: 2, answer: '악수', hint: '서로 손을 마주 잡는 인사' },
+      { n: 4, dir: 'down', r: 1, c: 3, answer: '수면', hint: '잠들어 쉬는 시간' }
+    ]
+  }
+];
+
+var WP_HINTS = 3;
+var WP_WORD_POINTS = 25;
+var WP_HINT_BONUS = 15;
+var WP_MISS_PENALTY = 10;
+var WP_STAGE_KEY = 'mina_wp_stage_v1';
+
+function wpKey(r, c) {
+  return r + ':' + c;
+}
+
+/* 스테이지 순환 — 같은 판이 연달아 나오지 않도록 마지막 판 번호를 기억해 둡니다. */
+function wpNextStage() {
+  var last = -1;
+  try {
+    var raw = window.localStorage.getItem(WP_STAGE_KEY);
+    if (raw !== null && raw !== '') last = Number(raw);
+  } catch (err) { last = -1; }
+  if (!isFinite(last)) last = -1;
+  var idx = (Math.round(last) + 1) % WP_STAGES.length;
+  if (!(idx >= 0)) idx = 0;
+  try { window.localStorage.setItem(WP_STAGE_KEY, String(idx)); } catch (err) { /* 저장 실패는 무시 */ }
+  return idx;
+}
+
+function wpShuffle(arr) {
+  for (var i = arr.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = arr[i];
+    arr[i] = arr[j];
+    arr[j] = t;
+  }
+  return arr;
+}
+
+function wpClock(ms) {
+  var s = Math.max(0, Math.floor(ms / 1000));
+  var m = Math.floor(s / 60);
+  var rest = s % 60;
+  return m + ':' + (rest < 10 ? '0' : '') + rest;
+}
+
+function runWordPuzzle(playEl, done) {
+  var stageIdx = wpNextStage();
+  var stage = WP_STAGES[stageIdx];
+  var words = stage.words;
+  var cells = {};
+  var numbers = {};
+  var i, j, n, k;
+
+  for (i = 0; i < words.length; i++) {
+    var w = words[i];
+    var dr = w.dir === 'across' ? 0 : 1;
+    var dc = w.dir === 'across' ? 1 : 0;
+    for (j = 0; j < w.answer.length; j++) {
+      var r = w.r + dr * j;
+      var c = w.c + dc * j;
+      var key = wpKey(r, c);
+      if (!cells[key]) cells[key] = { r: r, c: c, ch: w.answer.charAt(j), words: [] };
+      cells[key].words.push(i);
+    }
+    if (!numbers[wpKey(w.r, w.c)] || w.n < numbers[wpKey(w.r, w.c)]) numbers[wpKey(w.r, w.c)] = w.n;
+  }
+
+  var cellKeys = Object.keys(cells);
+  var tray = [];
+  for (i = 0; i < cellKeys.length; i++) {
+    tray.push({ id: 't' + i, ch: cells[cellKeys[i]].ch, used: false });
+  }
+  wpShuffle(tray);
+
+  var filled = {};
+  var sel = null;
+  var active = 0;
+  var held = null;
+  var lastKey = null;
+  var mistakes = 0;
+  var hintsLeft = WP_HINTS;
+  var wrong = {};
+  var finished = false;
+  var startedAt = Date.now();
+  var elapsed = 0;
+
+  playEl.innerHTML =
+    '<div class="bg-hud">' +
+      '<span class="bg-hud-item">점수<strong id="bg-wp-score">0</strong>점</span>' +
+      '<span class="bg-hud-item">시간<strong id="bg-wp-time">0:00</strong></span>' +
+      '<span class="bg-hud-item">실수<strong id="bg-wp-miss">0</strong></span>' +
+      '<span class="bg-hud-item">힌트<strong id="bg-wp-hints">' + WP_HINTS + '</strong></span>' +
+    '</div>' +
+    '<div class="bg-wp-stage"><b>' + (stageIdx + 1) + '/' + WP_STAGES.length + '</b>' +
+      esc(stage.name) + ' · ' + esc(stage.theme) + '</div>' +
+    '<div class="bg-wp-clue">' +
+      '<span class="bg-wp-clue-badge" id="bg-wp-badge">가로 1</span>' +
+      '<span class="bg-wp-clue-body">' +
+        '<strong id="bg-wp-hint">낱말을 골라 주세요</strong>' +
+        '<span class="bg-wp-clue-meta" id="bg-wp-meta"></span>' +
+      '</span>' +
+    '</div>' +
+    '<div class="bg-wp-board" id="bg-wp-board" style="grid-template-columns:repeat(' + stage.cols + ',1fr)" role="group" aria-label="한글 워드 퍼즐 낱말판"></div>' +
+    '<div class="bg-wp-tray" id="bg-wp-tray" role="group" aria-label="음절 타일"></div>' +
+    '<div class="bg-wp-tools">' +
+      '<button type="button" class="bg-wp-tool" id="bg-wp-erase">지우기</button>' +
+      '<button type="button" class="bg-wp-tool" id="bg-wp-hintbtn">힌트</button>' +
+      '<button type="button" class="bg-wp-tool" id="bg-wp-submit">완성</button>' +
+    '</div>' +
+    '<div class="bg-wp-clues" id="bg-wp-clues"></div>' +
+    '<p class="bg-status" id="bg-status">빈칸을 누르고 아래 음절 타일을 누르면 글자가 들어갑니다. 타일을 먼저 눌러도 됩니다.</p>';
+
+  var boardEl = playEl.querySelector('#bg-wp-board');
+  var trayEl = playEl.querySelector('#bg-wp-tray');
+  var cluesEl = playEl.querySelector('#bg-wp-clues');
+  var scoreEl = playEl.querySelector('#bg-wp-score');
+  var timeEl = playEl.querySelector('#bg-wp-time');
+  var missEl = playEl.querySelector('#bg-wp-miss');
+  var hintCountEl = playEl.querySelector('#bg-wp-hints');
+  var badgeEl = playEl.querySelector('#bg-wp-badge');
+  var clueHintEl = playEl.querySelector('#bg-wp-hint');
+  var metaEl = playEl.querySelector('#bg-wp-meta');
+  var statusEl = playEl.querySelector('#bg-status');
+  var eraseBtn = playEl.querySelector('#bg-wp-erase');
+  var hintBtn = playEl.querySelector('#bg-wp-hintbtn');
+  var submitBtn = playEl.querySelector('#bg-wp-submit');
+
+  function status(msg) {
+    statusEl.textContent = msg;
+  }
+
+  function wordCells(wi) {
+    var out = [];
+    var ww = words[wi];
+    var wr = ww.dir === 'across' ? 0 : 1;
+    var wc = ww.dir === 'across' ? 1 : 0;
+    for (var step = 0; step < ww.answer.length; step++) {
+      out.push(wpKey(ww.r + wr * step, ww.c + wc * step));
+    }
+    return out;
+  }
+
+  function isSolved(wi) {
+    var ks = wordCells(wi);
+    for (var step = 0; step < ks.length; step++) {
+      var f = filled[ks[step]];
+      if (!f || f.ch !== cells[ks[step]].ch) return false;
+    }
+    return true;
+  }
+
+  function solvedCount() {
+    var total = 0;
+    for (var wi = 0; wi < words.length; wi++) if (isSolved(wi)) total += 1;
+    return total;
+  }
+
+  function scoreNow() {
+    var s = solvedCount() * WP_WORD_POINTS + hintsLeft * WP_HINT_BONUS - mistakes * WP_MISS_PENALTY;
+    return Math.max(0, s);
+  }
+
+  function filledCount() {
+    var total = 0;
+    for (var ck in filled) { if (filled[ck]) total += 1; }
+    return total;
+  }
+
+  function tileById(id) {
+    for (var step = 0; step < tray.length; step++) {
+      if (tray[step].id === id) return tray[step];
+    }
+    return null;
+  }
+
+  function firstEmptyOf(wi) {
+    var ks = wordCells(wi);
+    for (var step = 0; step < ks.length; step++) {
+      if (!filled[ks[step]]) return ks[step];
+    }
+    return null;
+  }
+
+  function firstOpenWord() {
+    for (var wi = 0; wi < words.length; wi++) {
+      if (firstEmptyOf(wi)) return wi;
+    }
+    return null;
+  }
+
+  function nextOpenWord(from) {
+    for (var step = 1; step <= words.length; step++) {
+      var wi = (from + step) % words.length;
+      if (firstEmptyOf(wi)) return wi;
+    }
+    return null;
+  }
+
+  function paintBoard() {
+    var html = '';
+    for (var row = 0; row < stage.rows; row++) {
+      for (var col = 0; col < stage.cols; col++) {
+        var key = wpKey(row, col);
+        var cell = cells[key];
+        if (!cell) { html += '<span class="bg-wp-void"></span>'; continue; }
+        var cls = 'bg-wp-cell';
+        if (active !== null && active !== undefined && cell.words.indexOf(active) >= 0) cls += ' is-word';
+        if (sel === key) cls += ' is-sel';
+        if (filled[key] && filled[key].hint) cls += ' is-hint';
+        if (wrong[key]) cls += ' is-wrong';
+        for (var wn = 0; wn < cell.words.length; wn++) {
+          if (isSolved(cell.words[wn])) { cls += ' is-done'; break; }
+        }
+        var num = numbers[key] ? '<i class="bg-wp-num">' + numbers[key] + '</i>' : '';
+        var ch = filled[key] ? esc(filled[key].ch) : '';
+        html += '<button type="button" class="' + cls + '" data-cell="' + key + '" aria-label="' +
+          (row + 1) + '행 ' + (col + 1) + '열 ' + (ch ? ch : '빈칸') + '">' +
+          num + '<span class="bg-wp-ch">' + ch + '</span></button>';
+      }
+    }
+    boardEl.innerHTML = html;
+  }
+
+  function paintTray() {
+    var html = '';
+    for (var step = 0; step < tray.length; step++) {
+      var t = tray[step];
+      var cls = 'bg-wp-tile';
+      if (t.used) cls += ' is-used';
+      if (held === t.id) cls += ' is-held';
+      html += '<button type="button" class="' + cls + '" data-tile="' + t.id + '"' +
+        (t.used ? ' disabled tabindex="-1"' : '') + ' aria-label="음절 ' + esc(t.ch) + '">' +
+        esc(t.ch) + '</button>';
+    }
+    trayEl.innerHTML = html;
+  }
+
+  function paintClue() {
+    if (active === null || active === undefined || !words[active]) {
+      badgeEl.textContent = '힌트';
+      clueHintEl.textContent = '아래 낱말 목록에서 힌트를 골라 주세요.';
+      metaEl.textContent = '';
+      return;
+    }
+    var w = words[active];
+    var ks = wordCells(active);
+    var done = 0;
+    for (var step = 0; step < ks.length; step++) if (filled[ks[step]]) done += 1;
+    badgeEl.textContent = (w.dir === 'across' ? '가로 ' : '세로 ') + w.n;
+    clueHintEl.textContent = w.hint;
+    metaEl.textContent = w.answer.length + '글자 · ' + done + '/' + ks.length;
+  }
+
+  function paintClues() {
+    var html = '';
+    var dirs = [{ dir: 'across', label: '가로' }, { dir: 'down', label: '세로' }];
+    for (var d = 0; d < dirs.length; d++) {
+      var items = [];
+      for (var wi = 0; wi < words.length; wi++) {
+        if (words[wi].dir === dirs[d].dir) items.push(wi);
+      }
+      if (!items.length) continue;
+      items.sort(function (a, b) { return words[a].n - words[b].n; });
+      html += '<span class="bg-wp-clue-head">' + dirs[d].label + '</span>';
+      for (var it = 0; it < items.length; it++) {
+        var idx = items[it];
+        var cls = 'bg-wp-clue-chip';
+        if (active === idx) cls += ' is-on';
+        if (isSolved(idx)) cls += ' is-done';
+        html += '<button type="button" class="' + cls + '" data-word="' + idx + '">' +
+          '<b>' + words[idx].n + '</b><span>' + esc(words[idx].hint) + '</span>' +
+          '<em>' + words[idx].answer.length + '글자</em></button>';
+      }
+    }
+    cluesEl.innerHTML = html;
+  }
+
+  function paintHud() {
+    scoreEl.textContent = String(scoreNow());
+    timeEl.textContent = wpClock(elapsed);
+    missEl.textContent = String(mistakes);
+    hintCountEl.textContent = String(hintsLeft);
+    hintBtn.disabled = finished || hintsLeft <= 0;
+    submitBtn.disabled = finished;
+  }
+
+  function paintAll() {
+    paintBoard();
+    paintTray();
+    paintClues();
+    paintClue();
+    paintHud();
+  }
+
+  function advanceFrom(key) {
+    if (active === null || !words[active]) return;
+    var ks = wordCells(active);
+    var at = ks.indexOf(key);
+    if (at < 0) return;
+    for (var step = 1; step <= ks.length; step++) {
+      var next = ks[(at + step) % ks.length];
+      if (!filled[next]) { sel = next; return; }
+    }
+    var nextWi = nextOpenWord(active);
+    if (nextWi !== null) {
+      active = nextWi;
+      sel = firstEmptyOf(nextWi);
+      return;
+    }
+    sel = key;
+  }
+
+  function finish(reason) {
+    if (finished) return;
+    finished = true;
+    clearAllTimers();
+    elapsed = Date.now() - startedAt;
+    var total = words.length;
+    var score = scoreNow();
+    var accuracy = Math.round((total / (total + mistakes)) * 100);
+    status((reason === 'clear' ? '완성! ' : '') + total + '낱말을 모두 맞췄어요 · ' + score + '점 · 실수 ' + mistakes + '회');
+    paintAll();
+    sfx.chime();
+    later(function () {
+      done({ game_key: 'word_puzzle', score: score, metric_ms: elapsed, accuracy: accuracy });
+    }, 700);
+  }
+
+  function placeAt(key, tileId) {
+    if (finished || !cells[key]) return;
+    if (filled[key] && filled[key].hint) {
+      sfx.nope();
+      status('힌트로 채운 칸은 바꿀 수 없어요.');
+      return;
+    }
+    var tile = tileById(tileId);
+    if (!tile || tile.used) return;
+    var before = solvedCount();
+    if (filled[key] && filled[key].tileId) {
+      var oldTile = tileById(filled[key].tileId);
+      if (oldTile) oldTile.used = false;
+    }
+    tile.used = true;
+    filled[key] = { ch: tile.ch, tileId: tile.id, hint: false };
+    lastKey = key;
+    held = null;
+    wrong = {};
+    var wordOfCell = active;
+    if (sel !== key) sel = key;
+    sfx.pop(1);
+    advanceFrom(key);
+    var after = solvedCount();
+    paintAll();
+    if (after > before) {
+      var doneWord = words[wordOfCell];
+      sfx.correct();
+      status(doneWord ? '“' + doneWord.answer + '” 낱말을 완성했어요!' : '낱말 하나를 완성했어요!');
+    } else {
+      var nextW = words[active];
+      status(nextW ? ((nextW.dir === 'across' ? '가로 ' : '세로 ') + nextW.n + ' · ' + nextW.hint) : '이어서 채워 보세요.');
+    }
+    if (after === words.length) later(function () { finish('clear'); }, 420);
+  }
+
+  function onBoard(ev) {
+    if (finished) return;
+    var btn = ev.target && ev.target.closest ? ev.target.closest('[data-cell]') : null;
+    if (!btn) return;
+    var key = btn.getAttribute('data-cell');
+    var cell = cells[key];
+    if (!cell) return;
+    sel = key;
+    if (active === null || cell.words.indexOf(active) < 0) active = cell.words[0];
+    if (held) { placeAt(key, held); return; }
+    wrong = {};
+    if (filled[key] && filled[key].hint) {
+      sfx.tap();
+      paintAll();
+      status('힌트로 채운 칸이에요 — 나머지 칸을 채워 보세요.');
+      return;
+    }
+    if (filled[key]) {
+      sfx.tap();
+      paintAll();
+      status('이미 놓은 글자예요 — [지우기]로 지우거나 다른 타일을 누르면 바뀝니다.');
+      return;
+    }
+    sfx.select();
+    paintAll();
+    var w = words[active];
+    status((w.dir === 'across' ? '가로 ' : '세로 ') + w.n + ' · ' + w.hint);
+  }
+
+  function onTray(ev) {
+    if (finished) return;
+    var btn = ev.target && ev.target.closest ? ev.target.closest('[data-tile]') : null;
+    if (!btn) return;
+    var id = btn.getAttribute('data-tile');
+    var tile = tileById(id);
+    if (!tile || tile.used) return;
+    if (held === id) {
+      held = null;
+      sfx.tap();
+      paintAll();
+      status('타일 선택을 풀었어요.');
+      return;
+    }
+    if (sel && cells[sel] && !(filled[sel] && filled[sel].hint)) {
+      placeAt(sel, id);
+      return;
+    }
+    held = id;
+    sfx.select();
+    paintAll();
+    status('“' + tile.ch + '” 타일을 들었어요 — 넣을 칸을 눌러 주세요.');
+  }
+
+  function onClueChip(ev) {
+    if (finished) return;
+    var btn = ev.target && ev.target.closest ? ev.target.closest('[data-word]') : null;
+    if (!btn) return;
+    var wi = Number(btn.getAttribute('data-word'));
+    if (!words[wi]) return;
+    active = wi;
+    var empty = firstEmptyOf(wi);
+    sel = empty || wpKey(words[wi].r, words[wi].c);
+    held = null;
+    sfx.select();
+    paintAll();
+    status((words[wi].dir === 'across' ? '가로 ' : '세로 ') + words[wi].n + ' · ' + words[wi].hint);
+  }
+
+  function erase() {
+    if (finished) return;
+    /* 방금 놓은 칸이 자동으로 다음 칸으로 넘어가므로, 고른 칸이 비어 있으면
+       마지막으로 놓은 칸을 되돌립니다. */
+    var target = sel;
+    if (!target || !filled[target]) {
+      target = (lastKey && filled[lastKey]) ? lastKey : null;
+    }
+    if (!target) {
+      sfx.nope();
+      status('지울 글자가 없어요 — 칸을 눌러 고르거나 타일을 놓아 보세요.');
+      return;
+    }
+    if (filled[target].hint) {
+      sfx.nope();
+      sel = target;
+      paintAll();
+      status('힌트로 채운 칸은 지울 수 없어요.');
+      return;
+    }
+    var tile = filled[target].tileId ? tileById(filled[target].tileId) : null;
+    if (tile) tile.used = false;
+    delete filled[target];
+    if (lastKey === target) lastKey = null;
+    sel = target;
+    wrong = {};
+    held = null;
+    sfx.tap();
+    paintAll();
+    status('글자를 트레이로 되돌렸어요.');
+  }
+
+  function useHint() {
+    if (finished) return;
+    if (hintsLeft <= 0) {
+      sfx.nope();
+      status('힌트를 모두 썼어요 — 타일을 바꿔 보세요.');
+      return;
+    }
+    var wi = (active === null || active === undefined || !words[active]) ? firstOpenWord() : active;
+    if (wi === null) {
+      sfx.nope();
+      status('모든 낱말이 이미 완성됐어요.');
+      return;
+    }
+    var key = firstEmptyOf(wi);
+    if (!key) {
+      var alt = nextOpenWord(wi);
+      if (alt === null) {
+        sfx.nope();
+        status('모든 낱말이 이미 완성됐어요.');
+        return;
+      }
+      wi = alt;
+      active = wi;
+      key = firstEmptyOf(wi);
+    }
+    var need = cells[key].ch;
+    var picked = null;
+    for (n = 0; n < tray.length; n++) {
+      if (!tray[n].used && tray[n].ch === need) { picked = tray[n]; break; }
+    }
+    if (picked) picked.used = true;
+    var before = solvedCount();
+    filled[key] = { ch: need, tileId: picked ? picked.id : null, hint: true };
+    lastKey = key;
+    hintsLeft -= 1;
+    sel = key;
+    active = wi;
+    wrong = {};
+    sfx.hint();
+    var after = solvedCount();
+    paintAll();
+    status('힌트로 “' + need + '” 글자를 채웠어요 · 남은 힌트 ' + hintsLeft + '회');
+    if (after > before) sfx.correct();
+    if (after === words.length) later(function () { finish('clear'); }, 420);
+  }
+
+  function submit() {
+    if (finished) return;
+    var empty = cellKeys.length - filledCount();
+    if (empty > 0) {
+      sfx.nope();
+      status('아직 ' + empty + '칸이 비어 있어요 — 타일을 놓아 모두 채운 뒤 [완성]을 눌러 주세요.');
+      return;
+    }
+    var bad = [];
+    for (var wi = 0; wi < words.length; wi++) {
+      if (isSolved(wi)) continue;
+      bad.push(wi);
+      var ks = wordCells(wi);
+      for (var step = 0; step < ks.length; step++) wrong[ks[step]] = true;
+    }
+    if (!bad.length) { finish('clear'); return; }
+    mistakes += bad.length;
+    sfx.wrong();
+    paintAll();
+    status(bad.length + '개 낱말이 아직 맞지 않아요 — 빨간 칸을 다시 살펴보세요.');
+    later(function () {
+      wrong = {};
+      if (!finished) paintAll();
+    }, 1500);
+  }
+
+  boardEl.addEventListener('click', onBoard);
+  trayEl.addEventListener('click', onTray);
+  cluesEl.addEventListener('click', onClueChip);
+  eraseBtn.addEventListener('click', erase);
+  hintBtn.addEventListener('click', useHint);
+  submitBtn.addEventListener('click', submit);
+
+  every(function () {
+    if (finished) return;
+    elapsed = Date.now() - startedAt;
+    timeEl.textContent = wpClock(elapsed);
+  }, 500);
+
+  paintAll();
+  later(function () {
+    if (!finished) sfx.start();
+  }, 350);
+}
+
 /* ------------------------------------------------------------- 결과 저장 */
 function finishGame(playEl, key, meta, result, logs, refreshBoard, showHub, restart) {
   cancelActiveDrag();
@@ -3050,7 +3705,7 @@ export async function render(ctx) {
     '<header class="page-head">' +
       '<span class="page-eyebrow">' + icon('gamepad', 16) + ' BRAIN GAME</span>' +
       '<h1 class="page-title">오늘의 두뇌 워밍업</h1>' +
-      '<p class="page-desc">기억 · 집중 · 주의전환 · 조준 · 멀티태스킹 · 공간지각 · 논리 · 수리 ' + BRAIN_GAMES.length + '종을 1~2분씩 가볍게. 매일 한 판이면 기록이 이어집니다.</p>' +
+      '<p class="page-desc">기억 · 집중 · 주의전환 · 조준 · 멀티태스킹 · 공간지각 · 논리 · 수리 · 어휘 ' + BRAIN_GAMES.length + '종을 1~2분씩 가볍게. 매일 한 판이면 기록이 이어집니다.</p>' +
     '</header>' +
 
     '<div id="bg-board" class="bg-board"></div>' +
@@ -3145,6 +3800,7 @@ function mountGames(el, logs) {
     else if (key === 'block_blast') runBlockBlast(playEl, done);
     else if (key === 'mini_sudoku') runMiniSudoku(playEl, done);
     else if (key === 'num_match') runNumMatch(playEl, done);
+    else if (key === 'word_puzzle') runWordPuzzle(playEl, done);
   }
 
   el.addEventListener('pointerdown', function () { unlockSfx(); }, { once: true });

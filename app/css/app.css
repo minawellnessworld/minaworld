@@ -3424,6 +3424,133 @@ body.portal-mode .mode-banner { display: none; }
   .bg-nm-tool { font-size: 11px; }
 }
 
+/* 9) 한글 워드 퍼즐 */
+.bg-wp-stage {
+  width: 100%; max-width: 340px; margin: 12px auto 0;
+  font-size: 11px; font-weight: 800; letter-spacing: 0.02em; color: var(--gold-dark);
+}
+.bg-wp-stage b {
+  display: inline-block; margin-right: 5px; padding: 2px 6px; border-radius: 6px;
+  background: #F0E1BE; color: #7A5B12; font-size: 9.5px; font-variant-numeric: tabular-nums;
+}
+.bg-wp-clue {
+  display: flex; align-items: flex-start; gap: 8px;
+  width: 100%; max-width: 340px; margin: 6px auto 0; padding: 9px 11px;
+  border-radius: 14px; background: var(--yellow-soft); border: 1px solid #F0E1BE;
+}
+.bg-wp-clue-badge {
+  flex: 0 0 auto; padding: 3px 8px; border-radius: 999px;
+  background: var(--yellow); color: #241A02; font-size: 10px; font-weight: 800; white-space: nowrap;
+}
+.bg-wp-clue-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.bg-wp-clue-body strong { font-size: 12px; font-weight: 700; line-height: 1.4; color: #6B5320; }
+.bg-wp-clue-meta { font-size: 10px; font-weight: 600; color: #A0843F; font-variant-numeric: tabular-nums; }
+.bg-wp-board {
+  display: grid; gap: 3px;
+  width: 100%; max-width: 340px; margin: 10px auto 0; padding: 7px;
+  border-radius: 16px; background: #E4E9F2;
+  box-shadow: inset 0 0 0 1px rgba(7, 13, 30, 0.08), var(--shadow-sm);
+  touch-action: manipulation;
+}
+.bg-wp-void { display: block; aspect-ratio: 1 / 1; }
+.bg-wp-cell {
+  position: relative; display: grid; place-items: center; aspect-ratio: 1 / 1; width: 100%;
+  min-width: 0; padding: 0; border: 0; border-radius: 8px;
+  background: var(--white); color: var(--navy);
+  font-family: inherit; font-size: 22px; font-weight: 800; line-height: 1;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 1px 0 rgba(7, 13, 30, 0.08);
+  transition: background 0.12s ease, box-shadow 0.12s ease, transform 0.12s ease;
+}
+.bg-wp-cell:active { transform: scale(0.94); }
+.bg-wp-num {
+  position: absolute; top: 2px; left: 3px; font-size: 8px; font-weight: 800; font-style: normal;
+  line-height: 1; color: var(--gold-dark);
+}
+.bg-wp-ch { position: relative; z-index: 1; }
+.bg-wp-cell.is-word { background: #FDF6E3; }
+.bg-wp-cell.is-sel { background: var(--yellow); color: #241A02; box-shadow: inset 0 0 0 2px var(--yellow-dark); }
+.bg-wp-cell.is-done { background: #EAF6F1; color: #1F7A5A; }
+.bg-wp-cell.is-hint .bg-wp-ch { color: #1F7A5A; }
+.bg-wp-cell.is-wrong { background: var(--red-soft); color: var(--red); box-shadow: inset 0 0 0 2px #E4B4AF; animation: bgShake 0.34s var(--ease); }
+.bg-wp-cell.is-done.is-sel { background: var(--yellow); color: #241A02; }
+.bg-wp-tray {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px;
+  width: 100%; max-width: 340px; margin: 12px auto 0;
+}
+.bg-wp-tile {
+  display: grid; place-items: center; height: 46px; padding: 0;
+  border-radius: 12px; border: 1px solid var(--line-strong); background: var(--white);
+  color: var(--navy); font-family: inherit; font-size: 20px; font-weight: 800;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 2px 0 rgba(7, 13, 30, 0.06);
+  transition: transform 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+}
+.bg-wp-tile:active { transform: translateY(1px) scale(0.97); }
+.bg-wp-tile.is-held {
+  background: var(--yellow); border-color: var(--yellow-dark); color: #241A02;
+  box-shadow: 0 0 0 2px rgba(245, 184, 46, 0.32);
+}
+.bg-wp-tile.is-used {
+  background: rgba(255, 255, 255, 0.4); border-color: rgba(7, 13, 30, 0.07);
+  border-style: dashed; color: rgba(7, 13, 30, 0.2); box-shadow: none; cursor: default;
+}
+.bg-wp-tools {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+  width: 100%; max-width: 340px; margin: 10px auto 0;
+}
+.bg-wp-tool {
+  display: inline-flex; align-items: center; justify-content: center; height: 38px;
+  border-radius: 11px; border: 1px solid var(--line); background: var(--box);
+  color: var(--navy); font-family: inherit; font-size: 12px; font-weight: 700;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
+}
+.bg-wp-tool:active { background: var(--yellow-soft); transform: scale(0.97); }
+.bg-wp-tool:disabled { opacity: 0.45; cursor: default; }
+.bg-wp-clues { width: 100%; max-width: 340px; margin: 14px auto 0; }
+.bg-wp-clue-head {
+  display: block; margin: 8px 0 5px; font-size: 10px; font-weight: 800;
+  letter-spacing: 0.08em; color: var(--gold-dark);
+}
+.bg-wp-clue-chip {
+  display: flex; align-items: flex-start; gap: 7px; width: 100%;
+  margin-bottom: 4px; padding: 7px 9px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--box);
+  color: var(--navy); font-family: inherit; font-size: 11.5px; font-weight: 600;
+  line-height: 1.35; text-align: left; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+.bg-wp-clue-chip b {
+  flex: 0 0 auto; display: grid; place-items: center; width: 18px; height: 18px;
+  border-radius: 6px; background: #E4E9F2; color: #4A5568; font-size: 10px; font-weight: 800;
+}
+.bg-wp-clue-chip span { flex: 1 1 auto; min-width: 0; }
+.bg-wp-clue-chip em {
+  flex: 0 0 auto; margin-left: auto; font-style: normal; font-size: 10px; color: var(--muted-2);
+  font-variant-numeric: tabular-nums;
+}
+.bg-wp-clue-chip.is-on { border-color: var(--yellow-dark); background: var(--yellow-soft); }
+.bg-wp-clue-chip.is-done { background: #EAF6F1; border-color: #CBE8DD; color: #1F6B57; }
+.bg-wp-clue-chip.is-done b { background: #3E9E8A; color: #ffffff; }
+
+@media (max-width: 380px) {
+  .bg-wp-cell { font-size: 20px; border-radius: 7px; }
+  .bg-wp-tile { height: 42px; font-size: 18px; border-radius: 11px; }
+  .bg-wp-tool { height: 36px; font-size: 11.5px; }
+  .bg-wp-clue-body strong { font-size: 11.5px; }
+  .bg-wp-clue-chip { font-size: 11px; }
+}
+
+@media (max-width: 340px) {
+  .bg-wp-board { gap: 2px; padding: 5px; border-radius: 14px; }
+  .bg-wp-cell { font-size: 18px; border-radius: 6px; }
+  .bg-wp-tile { height: 38px; font-size: 17px; border-radius: 10px; }
+  .bg-wp-tool { font-size: 11px; }
+  .bg-wp-clue-chip { font-size: 10.5px; padding: 6px 8px; }
+}
+
 /* 결과 */
 .bg-result { display: flex; flex-direction: column; align-items: center; padding-top: 6px; text-align: center; }
 .bg-result.is-loading { flex-direction: row; justify-content: center; gap: 8px; padding: 46px 0; font-size: 12px; color: var(--muted); }
