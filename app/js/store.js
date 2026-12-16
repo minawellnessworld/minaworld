@@ -6,9 +6,9 @@
      · 프로그램·기수·쿠폰·기본 게시글만 시드로 보관
      · 개인 측정 데이터는 절대 임의 생성하지 않음 (빈 상태 표시)
    ===================================================================== */
-import { CONFIG, POINT_DEFAULTS, BRAIN_GAMES, brainGameMeta } from './config.js?v=2.0.51';
-import { ensureClient, clientSync, signedResultUrl } from './supabase.js?v=2.0.51';
-import { FALLBACK_PROGRAMS, FALLBACK_COHORTS, FALLBACK_COUPONS, FALLBACK_POSTS } from './catalog.js?v=2.0.51';
+import { CONFIG, POINT_DEFAULTS, BRAIN_GAMES, brainGameMeta } from './config.js?v=2.0.52';
+import { ensureClient, clientSync, signedResultUrl } from './supabase.js?v=2.0.52';
+import { FALLBACK_PROGRAMS, FALLBACK_COHORTS, FALLBACK_COUPONS, FALLBACK_POSTS } from './catalog.js?v=2.0.52';
 
 export var state = {
   mode: 'local',
@@ -1059,11 +1059,13 @@ function localPointSettings() {
   var row = rows && rows.length ? rows[0] : {};
   var krw = Number(row.krw_per_point);
   var reward = Number(row.checkin_reward_points);
+  var gameReward = Number(row.brain_game_reward_points);
   var minUse = Number(row.min_use_points);
   return {
     id: 1,
     krw_per_point: isFinite(krw) && krw >= 1 ? krw : POINT_DEFAULTS.krw_per_point,
     checkin_reward_points: isFinite(reward) && reward >= 0 ? reward : POINT_DEFAULTS.checkin_reward_points,
+    brain_game_reward_points: isFinite(gameReward) && gameReward >= 0 ? gameReward : POINT_DEFAULTS.brain_game_reward_points,
     min_use_points: isFinite(minUse) && minUse >= 0 ? minUse : POINT_DEFAULTS.min_use_points,
     updated_at: row.updated_at || nowIso()
   };
@@ -1101,7 +1103,7 @@ export async function getPointSettings() {
     try {
       var res = await clientSync().from('point_settings').select('*').eq('id', 1).maybeSingle();
       if (res.error || !res.data) return Object.assign({ id: 1 }, POINT_DEFAULTS);
-      return res.data;
+      return Object.assign({ id: 1 }, POINT_DEFAULTS, res.data);
     } catch (err) {
       console.warn('[MINA] 포인트 설정 조회 실패', err);
       return Object.assign({ id: 1 }, POINT_DEFAULTS);
@@ -1141,6 +1143,9 @@ export async function adminUpdatePointSettings(patch) {
     min_use_points: Math.max(0, Math.round(Number(patch.min_use_points || 0))),
     updated_at: nowIso()
   };
+  if (patch.brain_game_reward_points !== undefined) {
+    payload.brain_game_reward_points = Math.max(0, Math.round(Number(patch.brain_game_reward_points || 0)));
+  }
   if (state.mode === 'live') {
     var res = await clientSync().from('point_settings').update(payload).eq('id', 1).select().maybeSingle();
     if (res.error) throw new Error(friendlyError(res.error));
@@ -1269,9 +1274,10 @@ export async function deleteWellness(id) {
 
 /* ------------------------------------------------------------ 두뇌게임
    로그인 회원은 public.brain_game_logs 에 저장합니다.
-   비로그인 방문자도 4종 게임을 바로 체험할 수 있도록
+   비로그인 방문자도 9종 게임을 바로 체험할 수 있도록
    이 기기의 localStorage(mina_brain_game_guest_v1)에만 기록합니다.
-   두뇌게임은 포인트 적립과 연결하지 않습니다. */
+   로그인 회원은 KST 하루 최초 1판에 한해 두뇌게임 출석 포인트(+5P)가
+   서버 트리거로 적립됩니다. 게스트는 포인트 미적립. */
 var BRAIN_GAME_GUEST_KEY = 'mina_brain_game_guest_v1';
 
 function readGuestBrainGameLogs() {
@@ -1345,7 +1351,10 @@ export async function listBrainGameLogs(userId, limit) {
   return rows.slice(0, max);
 }
 
-/* 한 판 기록 저장 — 로그인 회원은 DB, 비로그인은 이 기기 */
+/* 한 판 기록 저장 — 로그인 회원은 DB, 비로그인은 이 기기
+   서버(brain_game_logs AFTER INSERT 트리거)가 KST 하루 최초 1판에만
+   두뇌게임 출석 포인트를 적립합니다.
+   반환: { row, awardedPoints, pointsBalance } — 이번 판으로 실제 적립된 P 와 현재 잔액 */
 export async function saveBrainGameLog(entry) {
   var row = {
     game_key: String(entry.game_key || ''),
@@ -1358,12 +1367,42 @@ export async function saveBrainGameLog(entry) {
 
   if (state.session) {
     row.user_id = state.session.user.id;
+    var beforeBalance = state.profile && state.profile.points_balance !== undefined && state.profile.points_balance !== null
+      ? Number(state.profile.points_balance) : null;
+    var awardedPoints = 0;
+    var savedRow = null;
+
     if (state.mode === 'live') {
       var res = await clientSync().from('brain_game_logs').insert(row).select().maybeSingle();
       if (res.error) throw new Error(friendlyError(res.error));
-      return res.data || row;
+      savedRow = res.data || row;
+      try {
+        await refreshProfile();
+        var afterBalance = state.profile && state.profile.points_balance !== undefined && state.profile.points_balance !== null
+          ? Number(state.profile.points_balance) : null;
+        if (beforeBalance !== null && afterBalance !== null) awardedPoints = Math.max(0, afterBalance - beforeBalance);
+      } catch (err) {
+        console.warn('[MINA] 두뇌게임 출석 포인트 확인 실패', err);
+      }
+    } else {
+      savedRow = localInsert('brain_game_logs', row);
+      var settings = localPointSettings();
+      var reward = Math.max(0, Number(settings.brain_game_reward_points || 0));
+      var today = todayStr();
+      var already = localPointTransactionsOf(row.user_id).filter(function (tx) {
+        return tx.reason === 'brain_game' && String(tx.ref_date) === String(today);
+      });
+      if (reward > 0 && !already.length) {
+        localAddPointsLog(row.user_id, reward, 'brain_game', '오늘의 두뇌게임 출석 적립', { ref_date: today });
+        awardedPoints = reward;
+      }
+      state.profile = findProfile(row.user_id);
+      emit();
     }
-    return localInsert('brain_game_logs', row);
+
+    var pointsBalance = state.profile && state.profile.points_balance !== undefined && state.profile.points_balance !== null
+      ? Number(state.profile.points_balance) : 0;
+    return { row: savedRow, awardedPoints: awardedPoints, pointsBalance: pointsBalance };
   }
 
   var saved = Object.assign({ id: guestBrainGameId(), created_at: nowIso() }, row);
@@ -1371,7 +1410,35 @@ export async function saveBrainGameLog(entry) {
   guest.push(saved);
   if (guest.length > 300) guest = guest.slice(guest.length - 300);
   writeGuestBrainGameLogs(guest);
-  return saved;
+  return { row: saved, awardedPoints: 0, pointsBalance: 0 };
+}
+
+/* 오늘(KST) 두뇌게임 출석 포인트 적립 상태 — 두뇌게임 허브·오늘 챌린지 표시용 */
+export async function getBrainGameAttendanceToday(userId) {
+  var uidValue = userId || (state.session && state.session.user ? state.session.user.id : '');
+  if (!uidValue) return { awarded: false, reward: POINT_DEFAULTS.brain_game_reward_points };
+  var today = todayStr();
+  var settings = await getPointSettings();
+  var reward = Math.max(0, Number(settings.brain_game_reward_points !== undefined ? settings.brain_game_reward_points : POINT_DEFAULTS.brain_game_reward_points));
+  if (state.mode === 'live') {
+    try {
+      var res = await clientSync().from('point_transactions')
+        .select('id,delta,ref_date,created_at')
+        .eq('user_id', uidValue)
+        .eq('reason', 'brain_game')
+        .eq('ref_date', today)
+        .limit(1);
+      if (res.error) throw res.error;
+      return { awarded: !!(res.data && res.data.length), reward: reward };
+    } catch (err) {
+      console.warn('[MINA] 두뇌게임 출석 포인트 조회 실패', err);
+      return { awarded: false, reward: reward };
+    }
+  }
+  var awarded = localPointTransactionsOf(uidValue).filter(function (tx) {
+    return tx.reason === 'brain_game' && String(tx.ref_date) === String(today);
+  }).length > 0;
+  return { awarded: awarded, reward: reward };
 }
 
 /* 요약 통계 — 스트릭 · 오늘 완료 · 누적 · 최근 7일 · 게임별 최고/최근 기록

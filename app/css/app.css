@@ -2761,6 +2761,21 @@ body.portal-mode .mode-banner { display: none; }
 .bg-guest > span { flex: 1; }
 .bg-guest .btn { flex: 0 0 auto; }
 
+/* 두뇌게임 출석 포인트 (하루 최초 1판 +5P) */
+.bg-attend { display: flex; align-items: center; gap: 6px; margin-top: 10px; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--box); border: 1px solid var(--line); font-size: 11px; font-weight: 700; line-height: 1.4; color: var(--muted); }
+.bg-attend > svg { flex: 0 0 auto; color: var(--gold-dark); }
+.bg-attend > span { flex: 1; min-width: 0; }
+.bg-attend.is-done { background: var(--yellow-soft); border-color: #F3E4BB; color: #7A5B12; }
+.bg-attend.is-done > svg { color: #B07A0B; }
+.bg-attend-hub { margin-top: 0; margin-bottom: 12px; }
+.bg-attend-note { flex: 0 0 auto !important; font-size: 10px; font-weight: 700; color: var(--gold-dark); opacity: 0.85; }
+.bg-attend-result { width: 100%; margin-top: 12px; text-align: left; }
+.bg-award { display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--yellow-soft); border: 1px solid #F3E4BB; color: #7A5B12; text-align: left; }
+.bg-award > svg { flex: 0 0 auto; color: #B07A0B; }
+.bg-award-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.bg-award-body strong { font-size: 13px; font-weight: 800; line-height: 1.35; color: #241A02; }
+.bg-award-body span { font-size: 11px; color: #7A5B12; }
+
 /* 게임 선택 카드 — 예시 그림(미니 프리뷰) + 제목/설명/기록 */
 .bg-games { display: flex; flex-direction: column; gap: 10px; }
 .bg-game-card {

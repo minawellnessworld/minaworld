@@ -4,7 +4,7 @@
 import {
   CHECK_TYPES, BOOKING_STATUS, BOOKING_PAYMENT_STATUS, PAYMENT_STATUS, ROLES, GRADES,
   COMMUNITY_CATEGORIES, ENROLLMENT_STATUS, categoryLabel, POINT_REASONS
-} from '../config.js?v=2.0.51';
+} from '../config.js?v=2.0.52';
 import {
   state, isAdmin, isStaff, listProfiles, listPackages, adminSavePackage, adminUpdatePackage, adminDeletePackage,
   listSessions, adminSaveSession, listAllPrograms, adminUpdateProgram,
@@ -12,22 +12,22 @@ import {
   listMaterials, adminCreateMaterial, listCoupons, adminCreateCoupon, adminUpdateCoupon,
   listNotes, adminCreateNote, listPayments, adminSetPaymentStatus, friendlyError, todayStr,
   getPointSettings, adminUpdatePointSettings, adminAdjustPoints, listAllPointTransactions
-} from '../store.js?v=2.0.51';
+} from '../store.js?v=2.0.52';
 import {
   icon, esc, fmtKRW, fmtDate, fmtDateTime, toast, emptyState, noticeBox, badge,
   openSheet, closeSheet, confirmDialog, setBusy, go
-} from '../ui.js?v=2.0.51';
-import { logAudit } from '../store-security.js?v=2.0.51';
-import * as OverviewTab from './admin/overview.js?v=2.0.51';
-import * as BookingsTab from './admin/bookings.js?v=2.0.51';
-import * as MembersTab from './admin/members.js?v=2.0.51';
-import * as ResultsTab from './admin/results.js?v=2.0.51';
-import * as ContentTab from './admin/content.js?v=2.0.51';
-import * as OrgsTab from './admin/orgs.js?v=2.0.51';
-import * as SettlementsTab from './admin/settlements.js?v=2.0.51';
-import * as AuditTab from './admin/audit.js?v=2.0.51';
-import * as SecurityTab from './admin/security.js?v=2.0.51';
-import { captureSectionHtml, bindNeuroCapture } from './admin/neuro-capture.js?v=2.0.51';
+} from '../ui.js?v=2.0.52';
+import { logAudit } from '../store-security.js?v=2.0.52';
+import * as OverviewTab from './admin/overview.js?v=2.0.52';
+import * as BookingsTab from './admin/bookings.js?v=2.0.52';
+import * as MembersTab from './admin/members.js?v=2.0.52';
+import * as ResultsTab from './admin/results.js?v=2.0.52';
+import * as ContentTab from './admin/content.js?v=2.0.52';
+import * as OrgsTab from './admin/orgs.js?v=2.0.52';
+import * as SettlementsTab from './admin/settlements.js?v=2.0.52';
+import * as AuditTab from './admin/audit.js?v=2.0.52';
+import * as SecurityTab from './admin/security.js?v=2.0.52';
+import { captureSectionHtml, bindNeuroCapture } from './admin/neuro-capture.js?v=2.0.52';
 
 var TABS = [
   { id: 'overview', label: '운영 요약', ico: 'chart' },
@@ -763,6 +763,8 @@ async function buildCoupons(ctx) {
 
   var krw = pointSettings ? Math.max(1, Number(pointSettings.krw_per_point || 10)) : 10;
   var reward = pointSettings ? Math.max(0, Number(pointSettings.checkin_reward_points || 0)) : 5;
+  var gameReward = pointSettings && pointSettings.brain_game_reward_points !== undefined && pointSettings.brain_game_reward_points !== null
+    ? Math.max(0, Number(pointSettings.brain_game_reward_points)) : 5;
   var minUse = pointSettings ? Math.max(0, Number(pointSettings.min_use_points || 0)) : 0;
   var pointsSum = profiles.reduce(function (sum, p) { return sum + Number(p.points_balance || 0); }, 0);
 
@@ -817,13 +819,14 @@ async function buildCoupons(ctx) {
       '<h2 class="admin-h2">포인트 정책</h2>' +
       (writable
         ? '<div class="admin-form">' +
-            '<div class="form-grid form-grid-3">' +
+            '<div class="form-grid form-grid-4">' +
               '<label class="field"><span class="field-label">1P당 할인 금액 (원)</span><input type="number" id="pt-krw" min="1" value="' + krw + '"></label>' +
               '<label class="field"><span class="field-label">체크인 적립 (P)</span><input type="number" id="pt-reward" min="0" value="' + reward + '"></label>' +
+              '<label class="field"><span class="field-label">두뇌게임 출석 적립 (P)</span><input type="number" id="pt-game-reward" min="0" value="' + gameReward + '"></label>' +
               '<label class="field"><span class="field-label">최소 사용 (P)</span><input type="number" id="pt-min" min="0" value="' + minUse + '"></label>' +
             '</div>' +
             '<button type="button" class="btn btn-primary" id="pt-save">정책 저장</button>' +
-            '<p class="field-hint">현재: 1P = ' + fmtKRW(krw) + ' · 체크인 ' + reward + 'P(' + fmtKRW(reward * krw) + ' 상당) · 최소 사용 ' + (minUse > 0 ? minUse + 'P' : '제한 없음') + '. 저장 즉시 앱 화면·예약 계산에 반영됩니다.</p>' +
+            '<p class="field-hint">현재: 1P = ' + fmtKRW(krw) + ' · 체크인 ' + reward + 'P(' + fmtKRW(reward * krw) + ' 상당) · 두뇌게임 출석 ' + gameReward + 'P(하루 1회) · 최소 사용 ' + (minUse > 0 ? minUse + 'P' : '제한 없음') + '. 저장 즉시 앱 화면·예약 계산에 반영됩니다.</p>' +
           '</div>'
         : adminReadOnlyNotice()) +
       '<div class="stat-grid">' +
@@ -904,6 +907,7 @@ async function buildCoupons(ctx) {
           var patch = {
             krw_per_point: Number(el.querySelector('#pt-krw').value),
             checkin_reward_points: Number(el.querySelector('#pt-reward').value),
+            brain_game_reward_points: Number(el.querySelector('#pt-game-reward').value),
             min_use_points: Number(el.querySelector('#pt-min').value)
           };
           if (!patch.krw_per_point || patch.krw_per_point < 1) { toast('1P당 할인 금액을 1원 이상으로 입력해 주세요.'); return; }

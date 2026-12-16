@@ -6,17 +6,17 @@ import {
   listCoupons, validateCoupon, listNotifications, markNotificationRead, isStaff, isOrgWorker,
   getPointSettings, listPointTransactions,
   friendlyError, passwordIssue, isValidMobilePhone, formatPhone, isSyntheticPhoneEmail
-} from '../store.js?v=2.0.51';
-import { listMyMemberships, setShareBrainResults, requestOrgMembership, listOrganizationsFiltered } from '../store-org.js?v=2.0.51';
-import { CONSENT_ITEMS, CONSENT_LABELS, ROLES, PRIVACY_POLICY, privacyPolicyHtml, POINT_REASONS } from '../config.js?v=2.0.51';
+} from '../store.js?v=2.0.52';
+import { listMyMemberships, setShareBrainResults, requestOrgMembership, listOrganizationsFiltered } from '../store-org.js?v=2.0.52';
+import { CONSENT_ITEMS, CONSENT_LABELS, ROLES, PRIVACY_POLICY, privacyPolicyHtml, POINT_REASONS } from '../config.js?v=2.0.52';
 import {
   recordConsents, listMyConsents, changeMyPassword, withdrawMyAccount, logAudit
-} from '../store-security.js?v=2.0.51';
+} from '../store-security.js?v=2.0.52';
 import {
   icon, esc, fmtKRW, fmtDate, fmtDateTime, toast, emptyState, noticeBox, sectionHead,
   badge, openSheet, closeSheet, setBusy, go, timeAgo, paymentStatusTone, confirmDialog
-} from '../ui.js?v=2.0.51';
-import { bookingItemHtml, bindBookingActions } from '../booking.js?v=2.0.51';
+} from '../ui.js?v=2.0.52';
+import { bookingItemHtml, bindBookingActions } from '../booking.js?v=2.0.52';
 
 var GRADE_ORDER = ['Welcome', 'Mind', 'Neuro', 'Alignment'];
 var GRADE_DESC = {
@@ -282,6 +282,8 @@ export async function render(ctx) {
 
   var krwPerPoint = pointSettings ? Math.max(1, Number(pointSettings.krw_per_point || 10)) : 10;
   var checkinReward = pointSettings ? Math.max(0, Number(pointSettings.checkin_reward_points || 0)) : 5;
+  var gameReward = pointSettings && pointSettings.brain_game_reward_points !== undefined && pointSettings.brain_game_reward_points !== null
+    ? Math.max(0, Number(pointSettings.brain_game_reward_points)) : 5;
   var minUsePoints = pointSettings ? Math.max(0, Number(pointSettings.min_use_points || 0)) : 0;
   var myPoints = profile.points_balance !== undefined && profile.points_balance !== null ? Number(profile.points_balance) : 0;
 
@@ -297,7 +299,7 @@ export async function render(ctx) {
             '<span class="muted small">잔액 ' + Number(tx.balance_after || 0) + 'P</span></div>' +
         '</div>';
       }).join('')
-    : '<p class="muted small point-empty">아직 포인트 내역이 없습니다. 홈에서 오늘의 뇌 컨디션을 저장하면 +' + checkinReward + 'P가 적립됩니다.</p>';
+    : '<p class="muted small point-empty">아직 포인트 내역이 없습니다. 홈에서 오늘의 뇌 컨디션을 저장하거나 두뇌게임을 1판 완료하면 포인트가 적립됩니다.</p>';
 
   var pointSection =
     '<section class="section" id="points-section">' +
@@ -310,6 +312,7 @@ export async function render(ctx) {
         '</div>' +
         '<ul class="point-guide">' +
           '<li>홈 <strong>오늘의 뇌 컨디션</strong> 체크인 저장 시 하루 1회 <strong>+' + checkinReward + 'P</strong></li>' +
+          '<li><strong>두뇌게임</strong> 1판 완료 시 하루 1회 <strong>+' + gameReward + 'P</strong> 출석 적립</li>' +
           '<li>뇌파검사 · 뉴로피드백 예약 시 <strong>1P = ' + fmtKRW(krwPerPoint) + '</strong>로 사용</li>' +
           '<li>최소 사용 ' + (minUsePoints > 0 ? minUsePoints + 'P' : '제한 없음') + ' · 결제 금액을 넘겨 사용할 수 없습니다</li>' +
         '</ul>' +

@@ -2,18 +2,19 @@
    ---------------------------------------------------------------------
    · 저장·표시하는 값은 본인이 실제로 플레이한 기록뿐입니다.
      (최고기록 · 최근기록 · 오늘 완료 · 연속 플레이 일수 / 타인 비교·뇌나이 없음)
-   · 포인트 적립과 연결하지 않습니다. (체크인 하루 +5P 정책만 유지)
+   · 로그인 회원이 KST 하루에 게임을 1판 이상 완료하면 그날 최초 1회만
+     두뇌게임 출석 포인트(+5P)가 서버 트리거로 적립됩니다. (2판째부터는 미적립 · 게스트 미적립)
    · 타이머(setTimeout/setInterval)와 애니메이션(requestAnimationFrame)은
      게임 종료·다른 화면 이동(destroy) 시 모두 정리합니다.
    · 게임 개수는 config.js 의 BRAIN_GAMES 길이를 그대로 따릅니다.
    · '오늘 챌린지' 완주 목표는 Math.min(4, 게임 수) — 게임이 늘어도 하루 부담은 4종.
    ===================================================================== */
-import { BRAIN_GAMES, brainGameMeta, brainGameScoreText } from '../config.js?v=2.0.51';
+import { BRAIN_GAMES, brainGameMeta, brainGameScoreText } from '../config.js?v=2.0.52';
 import {
-  state, listBrainGameLogs, saveBrainGameLog, computeBrainGameStats, friendlyError
-} from '../store.js?v=2.0.51';
-import { icon, esc, toast, go, noticeBox } from '../ui.js?v=2.0.51';
-import { sfx, unlockSfx, sfxToggleHtml, bindSfxToggles } from '../game-sfx.js?v=2.0.51';
+  state, listBrainGameLogs, saveBrainGameLog, computeBrainGameStats, friendlyError, getBrainGameAttendanceToday
+} from '../store.js?v=2.0.52';
+import { icon, esc, toast, go, noticeBox } from '../ui.js?v=2.0.52';
+import { sfx, unlockSfx, sfxToggleHtml, bindSfxToggles } from '../game-sfx.js?v=2.0.52';
 
 var WEEK_SHORT = ['일', '월', '화', '수', '목', '금', '토'];
 
@@ -91,12 +92,27 @@ function weekHtml(stats) {
   }).join('');
 }
 
-function boardHtml(stats) {
+/* 두뇌게임 출석 포인트 상태 문구 — 허브 상단 · 오늘 챌린지 카드 공용 */
+function attendRewardOf(attendance) {
+  var n = attendance && attendance.reward !== undefined && attendance.reward !== null ? Number(attendance.reward) : 5;
+  return isFinite(n) && n >= 0 ? n : 5;
+}
+
+function attendText(attendance, loggedIn) {
+  var reward = attendRewardOf(attendance);
+  if (!loggedIn) return '로그인하면 하루 첫 두뇌게임에 +' + reward + 'P 출석 적립';
+  if (attendance && attendance.awarded) return '오늘 게임 출석 +' + reward + 'P 적립 완료';
+  return '1판만 완료하면 +' + reward + 'P 출석 적립';
+}
+
+function boardHtml(stats, attendance) {
   var total = stats.gameCount || BRAIN_GAMES.length;
   var goal = stats.todayGoal || Math.min(4, total);
   var done = Math.min(stats.todayCount, goal);
   var pct = goal ? Math.round((done / goal) * 100) : 0;
   var complete = stats.todayCount >= goal;
+  var loggedIn = !!state.session;
+  var awarded = loggedIn && !!(attendance && attendance.awarded);
   return '<div class="bg-board-inner">' +
     '<div class="bg-streak">' +
       '<span class="bg-streak-ico">' + icon('flame', 22) + '</span>' +
@@ -110,6 +126,10 @@ function boardHtml(stats) {
       '<div class="bg-today-head"><strong>오늘 챌린지</strong><span>' + done + '/' + goal + ' 완료</span></div>' +
       '<div class="bg-progress"><span class="bg-progress-bar" style="width:' + pct + '%"></span></div>' +
       '<div class="bg-week" aria-label="최근 7일 플레이 기록">' + weekHtml(stats) + '</div>' +
+      '<div class="bg-attend' + (awarded ? ' is-done' : '') + '">' +
+        icon(awarded ? 'check' : 'coin', 14) +
+        '<span>' + esc(attendText(attendance, loggedIn)) + '</span>' +
+      '</div>' +
     '</div>' +
     (complete
       ? '<div class="bg-complete">' + icon('trophy', 18) +
@@ -330,9 +350,11 @@ function gamePreviewHtml(key) {
   );
 }
 
-function hubHtml(stats) {
+function hubHtml(stats, attendance) {
   var total = BRAIN_GAMES.length;
   var goal = stats.todayGoal || Math.min(4, total);
+  var loggedIn = !!state.session;
+  var awarded = loggedIn && !!(attendance && attendance.awarded);
   var cards = BRAIN_GAMES.map(function (g) {
     var best = stats.bestByGame[g.key];
     var latest = stats.latestByGame[g.key];
@@ -357,11 +379,16 @@ function hubHtml(stats) {
   return '<div class="section-head"><h2 class="section-title">' + total + '종 두뇌게임</h2>' +
       '<div class="section-action bg-hub-tools"><span class="muted small">자유롭게 · 몇 번이든</span>' +
         sfxToggleHtml('bg-sfx-hub') + '</div></div>' +
+    '<div class="bg-attend bg-attend-hub' + (awarded ? ' is-done' : '') + '">' +
+      icon(awarded ? 'check' : 'coin', 15) +
+      '<span>' + esc(attendText(attendance, loggedIn)) + '</span>' +
+      '<span class="bg-attend-note">하루 1회</span>' +
+    '</div>' +
     '<div class="bg-games">' + cards + '</div>' +
     '<p class="bg-guide">게임은 골라서 몇 번이든 즐길 수 있어요. 아무 게임이나 ' + goal + '종을 하면 오늘 챌린지가 완성됩니다.</p>';
 }
 
-function resultHtml(key, meta, result, isRecord, stats, saveFailed) {
+function resultHtml(key, meta, result, isRecord, stats, saveFailed, award) {
   var best = stats.bestByGame[key];
   var latest = stats.latestByGame[key];
   var total = stats.gameCount || BRAIN_GAMES.length;
@@ -370,6 +397,32 @@ function resultHtml(key, meta, result, isRecord, stats, saveFailed) {
   var note = saveFailed
     ? '기록 저장에 실패했습니다. 잠시 후 다시 시도해 주세요.'
     : (state.session ? '기록이 내 계정에 저장되었습니다.' : '게스트 기록으로 이 기기에 저장되었습니다 · 로그인하면 계정에 남습니다.');
+  award = award || {};
+  var reward = award.reward !== undefined && award.reward !== null ? Number(award.reward) : 5;
+  if (!isFinite(reward) || reward < 0) reward = 5;
+  var balance = award.pointsBalance !== undefined && award.pointsBalance !== null ? Number(award.pointsBalance) : null;
+  var awardHtml = '';
+  if (!saveFailed && state.session) {
+    if (Number(award.awardedPoints) > 0) {
+      awardHtml =
+        '<div class="bg-award">' + icon('coin', 18) +
+          '<span class="bg-award-body">' +
+            '<strong>+' + Number(award.awardedPoints) + 'P 두뇌게임 출석 포인트가 적립되었어요!</strong>' +
+            '<span>오늘 첫 두뇌게임 완료' + (balance !== null ? ' · 보유 ' + balance + 'P' : '') + '</span>' +
+          '</span>' +
+        '</div>';
+    } else if (award.awardedToday) {
+      awardHtml =
+        '<div class="bg-attend bg-attend-result is-done">' + icon('check', 14) +
+          '<span>오늘 게임 출석 포인트는 이미 적립되었어요 (하루 1회' + (balance !== null ? ' · 보유 ' + balance + 'P' : '') + ')</span>' +
+        '</div>';
+    }
+  } else if (!saveFailed && !state.session) {
+    awardHtml =
+      '<div class="bg-attend bg-attend-result">' + icon('coin', 14) +
+        '<span>로그인하면 하루 첫 두뇌게임에 +' + reward + 'P 출석 적립</span>' +
+      '</div>';
+  }
   return '<div class="bg-result">' +
     '<span class="bg-result-tag">' + esc(meta.area) + '</span>' +
     '<strong class="bg-result-title">' + esc(meta.title) + '</strong>' +
@@ -386,6 +439,7 @@ function resultHtml(key, meta, result, isRecord, stats, saveFailed) {
       '<div class="bg-result-row"><span>오늘 챌린지</span><strong>' + Math.min(stats.todayCount, goal) + '/' + goal + ' 완료</strong></div>' +
       '<div class="bg-result-row"><span>연속 플레이</span><strong>' + stats.streakDays + '일</strong></div>' +
     '</div>' +
+    awardHtml +
     '<p class="bg-save-note">' + esc(note) + '</p>' +
     '<div class="bg-result-actions">' +
       '<button type="button" class="btn btn-primary btn-block" data-again="1">다시 하기</button>' +
@@ -3657,7 +3711,7 @@ function runWordPuzzle(playEl, done) {
 }
 
 /* ------------------------------------------------------------- 결과 저장 */
-function finishGame(playEl, key, meta, result, logs, refreshBoard, showHub, restart) {
+function finishGame(playEl, key, meta, result, logs, refreshBoard, showHub, restart, attendanceState) {
   cancelActiveDrag();
   var before = computeBrainGameStats(logs);
   var prevBest = before.bestByGame[key];
@@ -3665,12 +3719,31 @@ function finishGame(playEl, key, meta, result, logs, refreshBoard, showHub, rest
   var isRecord = prevScore === null
     ? Number(result.score) > 0
     : (meta.direction === 'lower' ? Number(result.score) < prevScore : Number(result.score) > prevScore);
+  var lastAward = {
+    awardedPoints: 0,
+    pointsBalance: null,
+    awardedToday: !!(attendanceState && attendanceState.awarded),
+    reward: attendRewardOf(attendanceState)
+  };
 
   clearAllTimers();
   playEl.innerHTML = '<div class="bg-result is-loading"><span class="spinner"></span><span>기록을 저장하는 중…</span></div>';
 
-  saveBrainGameLog(result).then(function (row) {
+  saveBrainGameLog(result).then(function (res) {
+    var row = res && res.row ? res.row : res;
     if (row) logs.push(row);
+    if (res && Number(res.awardedPoints) > 0) {
+      lastAward.awardedPoints = Number(res.awardedPoints);
+      if (attendanceState) attendanceState.awarded = true;
+    }
+    if (res && res.pointsBalance !== undefined && res.pointsBalance !== null) {
+      lastAward.pointsBalance = Number(res.pointsBalance);
+      if (attendanceState) attendanceState.balance = Number(res.pointsBalance);
+    }
+    if (attendanceState) {
+      lastAward.awardedToday = !!attendanceState.awarded;
+      lastAward.reward = attendRewardOf(attendanceState);
+    }
     refreshBoard();
     showResult(false);
   }).catch(function (err) {
@@ -3681,7 +3754,7 @@ function finishGame(playEl, key, meta, result, logs, refreshBoard, showHub, rest
 
   function showResult(saveFailed) {
     var stats = computeBrainGameStats(logs);
-    playEl.innerHTML = resultHtml(key, meta, result, isRecord, stats, saveFailed);
+    playEl.innerHTML = resultHtml(key, meta, result, isRecord, stats, saveFailed, lastAward);
     sfx.finish();
     if (isRecord) later(function () { sfx.record(); }, 560);
     var again = playEl.querySelector('[data-again]');
@@ -3699,6 +3772,15 @@ export async function render(ctx) {
   } catch (err) {
     console.warn('[MINA] 두뇌게임 기록 조회 실패', err);
     logs = [];
+  }
+  var attendance = { awarded: false, reward: 5 };
+  if (state.session) {
+    try {
+      attendance = await getBrainGameAttendanceToday(state.session.user.id);
+    } catch (err) {
+      console.warn('[MINA] 두뇌게임 출석 포인트 상태 조회 실패', err);
+      attendance = { awarded: false, reward: 5 };
+    }
   }
 
   var html =
@@ -3725,19 +3807,20 @@ export async function render(ctx) {
   return {
     title: '두뇌게임',
     html: html,
-    mount: function (el) { mountGames(el, logs); },
+    mount: function (el) { mountGames(el, logs, attendance); },
     destroy: function () { clearAllTimers(); }
   };
 }
 
-function mountGames(el, logs) {
+function mountGames(el, logs, attendance) {
   var boardEl = el.querySelector('#bg-board');
   var hubEl = el.querySelector('#bg-hub');
   var stageEl = el.querySelector('#bg-stage');
+  attendance = attendance || { awarded: false, reward: 5 };
 
   function refreshBoard() {
     var stats = computeBrainGameStats(logs);
-    boardEl.innerHTML = boardHtml(stats);
+    boardEl.innerHTML = boardHtml(stats, attendance);
     var login = boardEl.querySelector('#bg-login');
     if (login) login.addEventListener('click', function () { go('/account'); });
     return stats;
@@ -3745,7 +3828,7 @@ function mountGames(el, logs) {
 
   function renderHub() {
     var stats = refreshBoard();
-    hubEl.innerHTML = hubHtml(stats);
+    hubEl.innerHTML = hubHtml(stats, attendance);
     var cards = hubEl.querySelectorAll('[data-game]');
     for (var i = 0; i < cards.length; i++) {
       cards[i].addEventListener('click', function () {
@@ -3790,7 +3873,7 @@ function mountGames(el, logs) {
 
     var playEl = stageEl.querySelector('#bg-play');
     function done(result) {
-      finishGame(playEl, key, meta, result, logs, refreshBoard, showHub, startGame);
+      finishGame(playEl, key, meta, result, logs, refreshBoard, showHub, startGame, attendance);
     }
     if (key === 'memory_seq') runMemory(playEl, done);
     else if (key === 'stroop_color') runStroop(playEl, done);

@@ -43,7 +43,7 @@ export var CONFIG = {
   SUPABASE_SCHEMA: 'public',
   STORAGE_BUCKET: 'brain-results',
   GA_MEASUREMENT_ID: 'G-TTMVKBHNZM',
-  APP_VERSION: '2.0.51',
+  APP_VERSION: '2.0.52',
   SCHEMA_VERSION: 'v2',
   SITE_URL: 'https://www.minaworld.co.kr',
   CONTACT_EMAIL: 'minawellnessworld@gmail.com',
@@ -137,11 +137,13 @@ export var MINA_MEANING = [
 export var POINT_DEFAULTS = {
   krw_per_point: 10,
   checkin_reward_points: 5,
+  brain_game_reward_points: 5,
   min_use_points: 0
 };
 
 export var POINT_REASONS = {
   wellness_checkin: '뇌 컨디션 체크인',
+  brain_game: '두뇌게임 출석',
   booking_use: '예약 포인트 사용',
   booking_refund: '예약 취소·환불 복구',
   admin_adjust: '관리자 조정'
@@ -152,7 +154,10 @@ export var POINT_USE_CATEGORIES = ['brain_check', 'neuro_training'];
 
 /* =====================================================================
    두뇌게임 9종 (BRAIN GAME)
-   - 매일 한 판씩 즐기는 웰니스 두뇌게임입니다. 포인트 적립과는 연결하지 않습니다.
+   - 매일 한 판씩 즐기는 웰니스 두뇌게임입니다.
+   - 로그인 회원이 KST 하루에 게임을 1판 이상 완료하면 그날 최초 1회만
+     두뇌게임 출석 포인트(+5P, point_settings.brain_game_reward_points)를 적립합니다.
+     (같은 날 2판째부터는 추가 적립 없음 · 게스트는 미적립)
    - 저장·표시하는 값은 본인이 실제로 플레이한 기록뿐입니다.
      (최고기록 · 최근기록 · 오늘 완료 · 연속 플레이 일수 / 타인 비교·뇌나이 없음)
    - direction: 'higher' = 클수록 좋은 기록, 'lower' = 작을수록 좋은 기록(ms)
