@@ -260,6 +260,13 @@
       to { opacity: 1; transform: none; }
     }
     .program-group--solo { margin-top: 2.5rem !important; padding-top: 0 !important; border-top-width: 0 !important; }
+    /* 기업·단체 탭: '상세 안내'가 먼저, 'B2B 제안서 요청' 카드가 뒤 — DOM 순서는 그대로 두고 플렉스 order 로만 바꾼다 */
+    [data-program-flow].program-flow--corporate { display: flex; flex-direction: column; }
+    .program-flow--corporate > * { order: 6; }
+    .program-flow--corporate > .program-flow__head { order: 1; }
+    .program-flow--corporate > .program-flow__tabs { order: 2; }
+    .program-flow--corporate > [data-program-group="corporate"] { order: 3; margin-top: 0 !important; }
+    .program-flow--corporate > [data-program-group="main"] { order: 4; margin-top: 2rem; }
     @media (min-width: 768px) {
       .program-grid-single { grid-template-columns: minmax(0, 1fr) !important; max-width: 26rem; margin-left: auto; margin-right: auto; }
       .program-grid-two { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
@@ -309,8 +316,8 @@
   <main>
     <!-- 3. 프로그램 안내 섹션 -->
   <section id="programs" class="pt-36 pb-24 md:pt-36 md:pb-32 bg-brand-navy/40">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="text-center max-w-3xl mx-auto mb-16">
+    <div class="max-w-7xl mx-auto px-6" data-program-flow>
+      <div class="text-center max-w-3xl mx-auto mb-16 program-flow__head">
         <div class="inline-block px-3 py-1 rounded-full bg-brand-blue/10 text-brand-blue text-xs font-semibold mb-3">PROGRAMS & WORKSHOPS</div>
         <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">맞춤형 뉴로웰니스 프로그램</h2>
         <p class="text-slate-300 text-sm md:text-base leading-relaxed">
@@ -319,7 +326,7 @@
       </div>
 
       <!-- 프로그램 종류별 필터 탭 (커뮤니티 상단 탭과 동일 톤) -->
-      <div class="mb-10 md:mb-12 flex justify-center">
+      <div class="mb-10 md:mb-12 flex justify-center program-flow__tabs">
         <div class="inline-flex flex-wrap justify-center items-center gap-2 p-1.5 rounded-2xl bg-brand-card/90 border border-white/10" role="tablist" aria-label="프로그램 종류 구분">
             <button type="button" role="tab" aria-selected="true" onclick="switchProgramTab('all')" data-program-tab="all" class="program-tab-btn px-3.5 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-gradient-to-r from-brand-accent to-pink-500 text-white shadow-lg shadow-brand-accent/25 inline-flex items-center gap-1.5 whitespace-nowrap">
               <span aria-hidden="true">✨</span> 전체
@@ -1223,6 +1230,10 @@
         if (tabName === 'b2b') tabName = 'corporate';  // 기존 ?tab=b2b 링크 호환
         var target = TABS.indexOf(tabName) >= 0 ? tabName : 'all';
         var anyAbove = false;
+
+        // 기업·단체 탭에서만 '상세 안내 → B2B 요청 카드' 순서로 (다른 탭 레이아웃은 그대로)
+        var flow = document.querySelector('[data-program-flow]');
+        if (flow) flow.classList.toggle('program-flow--corporate', target === 'corporate');
 
         Array.prototype.slice.call(document.querySelectorAll('[data-program-group]')).forEach(function (group) {
           var cards = Array.prototype.slice.call(group.querySelectorAll('[data-program-card]'));
