@@ -334,9 +334,6 @@
             <button type="button" role="tab" aria-selected="false" onclick="switchProgramTab('corporate')" data-program-tab="corporate" class="program-tab-btn px-3.5 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/5 inline-flex items-center gap-1.5 whitespace-nowrap">
               <span aria-hidden="true">🏢</span> <span class="sm:hidden">기업·단체</span><span class="hidden sm:inline">기업·단체 웰니스</span>
             </button>
-            <button type="button" role="tab" aria-selected="false" onclick="switchProgramTab('one')" data-program-tab="one" class="program-tab-btn px-3.5 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/5 inline-flex items-center gap-1.5 whitespace-nowrap">
-              <span aria-hidden="true">🧬</span> <span class="sm:hidden">1:1 코칭</span><span class="hidden sm:inline">1:1 검사·코칭</span>
-            </button>
             <button type="button" role="tab" aria-selected="false" onclick="switchProgramTab('artist')" data-program-tab="artist" class="program-tab-btn px-3.5 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/5 inline-flex items-center gap-1.5 whitespace-nowrap">
               <span aria-hidden="true">🎭</span> <span class="sm:hidden">아티스트</span><span class="hidden sm:inline">아티스트 케어</span>
             </button>
@@ -345,6 +342,9 @@
             </button>
             <button type="button" role="tab" aria-selected="false" onclick="switchProgramTab('care')" data-program-tab="care" class="program-tab-btn px-3.5 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/5 inline-flex items-center gap-1.5 whitespace-nowrap">
               <span aria-hidden="true">🌿</span> <span class="sm:hidden">맞춤 케어</span><span class="hidden sm:inline">맞춤 두뇌 케어</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" onclick="switchProgramTab('one')" data-program-tab="one" class="program-tab-btn px-3.5 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/5 inline-flex items-center gap-1.5 whitespace-nowrap">
+              <span aria-hidden="true">🧬</span> <span class="sm:hidden">1:1 코칭</span><span class="hidden sm:inline">1:1 검사·코칭</span>
             </button>
             <button type="button" role="tab" aria-selected="false" onclick="switchProgramTab('expert')" data-program-tab="expert" class="program-tab-btn px-3.5 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/5 inline-flex items-center gap-1.5 whitespace-nowrap">
               <span aria-hidden="true">🎓</span> <span class="sm:hidden">전문가 과정</span><span class="hidden sm:inline">전문가 양성과정</span>
@@ -471,7 +471,7 @@
                   </div>
                   <div class="group w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.75rem)] rounded-2xl overflow-hidden bg-white/[0.04] border border-brand-blue/25">
                     <div class="relative aspect-[4/3] overflow-hidden bg-brand-navy">
-                      <img src="assets/corp-scene-03.jpg?v=20261216b" alt="기업강의 현장 — 현장 안내 배너 앞에서 교육을 진행하는 모습" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" loading="lazy" decoding="async">
+                      <img src="assets/corp-scene-03.jpg?v=20261216c" alt="기업강의 현장 — 현장 안내 배너 앞에서 교육을 진행하는 모습" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" loading="lazy" decoding="async">
                       <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/35 to-transparent pointer-events-none"></div>
                       <span class="absolute top-3 left-3 inline-flex items-center justify-center w-7 h-7 rounded-full bg-brand-dark/70 backdrop-blur-sm border border-white/15 text-[11px] font-serif font-bold text-brand-blue">03</span>
                     </div>
@@ -1222,7 +1222,7 @@
   <script>
     // 프로그램 종류별 필터 탭 (커뮤니티 상단 탭과 동일 톤)
     (function () {
-      var TABS = ['all', 'corporate', 'one', 'artist', 'neurosports', 'care', 'expert'];
+      var TABS = ['all', 'corporate', 'artist', 'neurosports', 'care', 'one', 'expert'];
       var ACTIVE_CLASS = 'program-tab-btn px-3.5 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-gradient-to-r from-brand-accent to-pink-500 text-white shadow-lg shadow-brand-accent/25 inline-flex items-center gap-1.5 whitespace-nowrap';
       var IDLE_CLASS = 'program-tab-btn px-3.5 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/5 inline-flex items-center gap-1.5 whitespace-nowrap';
 
