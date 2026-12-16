@@ -136,7 +136,7 @@
             <div class="inline-block px-3 py-1 rounded-full bg-brand-accent/10 border border-brand-accent/30 text-brand-accent text-xs font-semibold mb-3">MINA COMMUNITY</div>
             <h1 class="text-3xl md:text-4xl font-bold text-white">커뮤니티</h1>
           </div>
-          <p class="text-slate-400 text-xs sm:text-sm">진행 중인 이벤트, 인사이트, 공지사항을 탭으로 나누어 편하게 확인하세요.</p>
+          <p class="text-slate-400 text-xs sm:text-sm">진행 중인 이벤트, 인사이트, 공지사항과 네이버 예약 후기를 탭으로 나누어 편하게 확인하세요.</p>
         </div>
 
         <div class="inline-flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-brand-card/90 border border-white/10" role="tablist" aria-label="커뮤니티 목록 구분">
@@ -149,6 +149,9 @@
           </button>
           <button type="button" role="tab" aria-selected="false" onclick="switchCommunityTab('notices')" data-community-tab="notices" class="community-tab-btn px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/5 inline-flex items-center gap-1.5">
             📢 공지사항
+          </button>
+          <button type="button" role="tab" aria-selected="false" onclick="switchCommunityTab('reviews')" data-community-tab="reviews" class="community-tab-btn px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/5 inline-flex items-center gap-1.5">
+            💬 리뷰
           </button>
         </div>
       </div>
@@ -1223,6 +1226,147 @@
       </div>
     </section>
 
+    <!-- 💬 네이버 플레이스 방문자 리뷰 -->
+    <section id="reviews" data-community-panel="reviews" class="hidden pt-4 pb-24 md:pb-32 relative">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="mb-8">
+          <div class="inline-block px-3 py-1 rounded-full bg-brand-gold/10 text-brand-gold text-xs font-semibold mb-3">REVIEWS</div>
+          <h2 class="text-3xl md:text-4xl font-bold text-white mb-2">고객 후기</h2>
+          <p class="text-slate-400 text-sm">네이버 플레이스에 남겨주신 방문자 리뷰를 그대로 모았습니다.</p>
+        </div>
+
+        <!-- 리뷰 요약 -->
+        <div class="relative overflow-hidden rounded-3xl bg-brand-navy border border-brand-gold/25 p-6 md:p-8 mb-8">
+          <div class="absolute -top-16 -right-10 w-56 h-56 rounded-full bg-brand-gold/10 blur-3xl pointer-events-none"></div>
+          <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div>
+              <div class="flex items-center gap-2.5 mb-2">
+                <span class="text-brand-gold text-lg tracking-[0.2em]" aria-label="평균 별점 5.0점">★★★★★</span>
+                <span class="text-white font-bold text-xl" id="reviews-rating">5.0</span>
+              </div>
+              <h3 class="text-white font-bold text-lg md:text-xl mb-2">네이버 플레이스 방문자 리뷰 <span class="text-brand-gold" id="reviews-count">4</span>건</h3>
+              <p class="text-slate-400 text-xs sm:text-sm leading-relaxed max-w-2xl" style="word-break: keep-all;">무료상담 · 뇌파측정 · 뉴로피드백을 경험하신 분들이 네이버 예약 후 남겨주신 실제 후기입니다. 아이 발달, 마음·스트레스, 시니어 인지까지 궁금해하시는 순서대로 모았어요.</p>
+            </div>
+            <a href="https://naver.me/xhPGBxC0" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-brand-gold text-brand-dark text-sm font-bold hover:brightness-110 transition shrink-0">네이버 플레이스에서 보기 →</a>
+          </div>
+        </div>
+
+        <!-- 카테고리 필터 -->
+        <div class="flex flex-wrap items-center gap-2 mb-8" role="tablist" aria-label="리뷰 카테고리">
+          <button type="button" role="tab" aria-selected="true" onclick="filterReviews('all')" data-review-filter="all" class="review-filter-btn px-4 py-2 rounded-full bg-brand-gold text-brand-dark text-xs font-bold transition shadow-md shadow-brand-gold/20 inline-flex items-center gap-1.5">전체 <span class="text-[10px] opacity-80" data-review-count="all">4</span></button>
+          <button type="button" role="tab" aria-selected="false" onclick="filterReviews('아동·발달')" data-review-filter="아동·발달" class="review-filter-btn px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-medium transition inline-flex items-center gap-1.5">아동·발달 <span class="text-[10px] opacity-80" data-review-count="아동·발달">1</span></button>
+          <button type="button" role="tab" aria-selected="false" onclick="filterReviews('마음·스트레스')" data-review-filter="마음·스트레스" class="review-filter-btn px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-medium transition inline-flex items-center gap-1.5">마음·스트레스 <span class="text-[10px] opacity-80" data-review-count="마음·스트레스">2</span></button>
+          <button type="button" role="tab" aria-selected="false" onclick="filterReviews('시니어·인지')" data-review-filter="시니어·인지" class="review-filter-btn px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-medium transition inline-flex items-center gap-1.5">시니어·인지 <span class="text-[10px] opacity-80" data-review-count="시니어·인지">1</span></button>
+        </div>
+
+        <div id="reviews-list" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <article class="review-card p-6 rounded-2xl bg-brand-card/90 border border-white/10 hover:border-brand-gold/50 transition-all flex flex-col" data-review-category="아동·발달">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-brand-gold text-sm tracking-[0.15em]" aria-label="별점 5점">★★★★★</span>
+            <span class="text-[11px] text-slate-500">2026.05.18</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="text-xs font-semibold text-slate-300">you****</span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-brand-mint/10 border border-brand-mint/30 text-brand-mint text-[11px] font-semibold">✓ 네이버 예약</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 mb-3">
+            <span class="px-2 py-0.5 rounded-md bg-brand-gold/10 text-brand-gold text-[11px] font-medium">#무료상담</span>
+            <span class="px-2 py-0.5 rounded-md bg-brand-gold/10 text-brand-gold text-[11px] font-medium">#아동·발달</span>
+          </div>
+          <h3 class="text-base md:text-lg font-bold text-white mb-3 leading-snug" style="word-break: keep-all;">낯선 환경이 어려운 아이도, 원하는 장소에서 편안하게 검사받았어요</h3>
+          <p class="text-slate-300 text-sm leading-relaxed flex-1" style="word-break: keep-all;">아이 발달이 또래에 비해 잘 이루어지고 있는지 궁금해 검사를 받게 되었어요. 낯선 환경을 어려워하는 아이라 걱정했는데 원하는 장소로 직접 방문해주셔서 아이도 편안하게 검사받을 수 있었습니다. 무엇보다 검사 후 아이의 강점과 부족한 부분, 앞으로의 케어 방향까지 정말 세심하게 설명해주셔서 큰 도움이 되었어요. 막연했던 걱정이 전문가 상담으로 많이 정리된 느낌입니다. 아이 발달이나 기질 때문에 고민하는 부모님들께 추천드려요.</p>
+        </article>
+
+        <article class="review-card p-6 rounded-2xl bg-brand-card/90 border border-white/10 hover:border-brand-gold/50 transition-all flex flex-col" data-review-category="마음·스트레스">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-brand-gold text-sm tracking-[0.15em]" aria-label="별점 5점">★★★★★</span>
+            <span class="text-[11px] text-slate-500">2026.05.18</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="text-xs font-semibold text-slate-300">ald****</span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-brand-mint/10 border border-brand-mint/30 text-brand-mint text-[11px] font-semibold">✓ 네이버 예약</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 mb-3">
+            <span class="px-2 py-0.5 rounded-md bg-brand-gold/10 text-brand-gold text-[11px] font-medium">#뇌파검사</span>
+            <span class="px-2 py-0.5 rounded-md bg-brand-gold/10 text-brand-gold text-[11px] font-medium">#마음·스트레스</span>
+          </div>
+          <h3 class="text-base md:text-lg font-bold text-white mb-3 leading-snug" style="word-break: keep-all;">산후우울로 힘든 마음, 편하게 이야기하고 뉴로피드백으로 함께 관리하기로 했어요</h3>
+          <p class="text-slate-300 text-sm leading-relaxed flex-1" style="word-break: keep-all;">출산 후 산후우울증이 너무 심하게 와서 상담을 받게 되었는데 사장님께서 전직 보육교사 출신이라 그런지 심리상담 받는 느낌으로 너무 편하게 이야기할 수 있었고 제 마음을 진심으로 공감해주셔서 큰 위로가 됐어요. 뇌파검사 후 우울 수치가 높게 나와서 뉴로피드백 프로그램을 진행하기로 했고 딸과 함께 같이 관리해보기로 했어요. 벌써부터 우울했던 마음이 조금은 괜찮아진 기분이라 앞으로의 변화가 더 기대됩니다.</p>
+          <div class="mt-4 p-4 rounded-xl bg-brand-dark/70 border-l-2 border-brand-accent">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-[11px] font-bold text-brand-accent">MINA WORLD 답변</span>
+              <span class="text-[10px] text-slate-500">2026.05.18</span>
+            </div>
+            <p class="text-slate-300 text-xs leading-relaxed" style="word-break: keep-all;">소중한 리뷰 진심으로 감사합니다. 출산 후 몸과 마음이 모두 지쳐있는 시기에 큰 용기 내어 방문해주셨다는 것만으로도 정말 감사한 마음이에요! 편안하게 이야기 나누실 수 있었다고 해주시니 저희도 너무 뿌듯하고 무엇보다 마음의 위로가 되셨다니 정말 다행입니다. 따님과 함께 건강한 마음과 컨디션을 만들어갈 수 있도록 앞으로도 진심으로 함께 케어해드리겠습니다 :)</p>
+          </div>
+        </article>
+
+        <article class="review-card p-6 rounded-2xl bg-brand-card/90 border border-white/10 hover:border-brand-gold/50 transition-all flex flex-col" data-review-category="시니어·인지">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-brand-gold text-sm tracking-[0.15em]" aria-label="별점 5점">★★★★★</span>
+            <span class="text-[11px] text-slate-500">2026.05.15</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="text-xs font-semibold text-slate-300">땡땡6795</span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-brand-mint/10 border border-brand-mint/30 text-brand-mint text-[11px] font-semibold">✓ 네이버 예약</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 mb-3">
+            <span class="px-2 py-0.5 rounded-md bg-brand-gold/10 text-brand-gold text-[11px] font-medium">#무료상담</span>
+            <span class="px-2 py-0.5 rounded-md bg-brand-gold/10 text-brand-gold text-[11px] font-medium">#시니어·인지</span>
+          </div>
+          <h3 class="text-base md:text-lg font-bold text-white mb-3 leading-snug" style="word-break: keep-all;">부모님 건망증이 걱정될 때, 보호자 입장에서 이해하기 쉽게 설명해 주셨어요</h3>
+          <p class="text-slate-300 text-sm leading-relaxed flex-1" style="word-break: keep-all;">엄마가 요즘 들어 자주 깜빡깜빡하는 게 걱정이 되어 미리 예약하고 방문했는데, 단순 건망증이 아니라 경도인지장애 초기 수치라는 설명과 함께 아직 초기 단계라 뉴로피드백으로도 충분히 관리할 수 있다고 자세히 설명해주셔서 큰 위로가 되었어요. 단순 검사만이 아니라 보호자 입장에서 이해하기 쉽게 상담해주신 점이 정말 감사했습니다. 부모님 기억력이나 인지 변화가 걱정된다면 꼭 한 번 상담 받아보시길 추천드려요.</p>
+        </article>
+
+        <article class="review-card p-6 rounded-2xl bg-brand-card/90 border border-white/10 hover:border-brand-gold/50 transition-all flex flex-col" data-review-category="마음·스트레스">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-brand-gold text-sm tracking-[0.15em]" aria-label="별점 5점">★★★★★</span>
+            <span class="text-[11px] text-slate-500">2026.05.15</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="text-xs font-semibold text-slate-300">mang912</span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-brand-mint/10 border border-brand-mint/30 text-brand-mint text-[11px] font-semibold">✓ 네이버 예약</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 mb-3">
+            <span class="px-2 py-0.5 rounded-md bg-brand-gold/10 text-brand-gold text-[11px] font-medium">#무료상담</span>
+            <span class="px-2 py-0.5 rounded-md bg-brand-gold/10 text-brand-gold text-[11px] font-medium">#스트레스·집중력</span>
+          </div>
+          <h3 class="text-base md:text-lg font-bold text-white mb-3 leading-snug" style="word-break: keep-all;">건강에 자신 있던 제가 뇌파 결과를 보고 스스로를 돌아보게 됐어요</h3>
+          <p class="text-slate-300 text-sm leading-relaxed flex-1" style="word-break: keep-all;">건강에는 늘 자신 있었는데 이번 뇌파측정 결과를 보고 정말 놀랐어요! 사업 스트레스와 피로, 감정 상태까지 뇌파로 그대로 나타난다는 게 신기하면서도 스스로를 돌아보게 되더라고요. 단순 검사 느낌이 아니라 마음까지 케어받는 상담이라 더 만족스러웠고, 집중력이 중요한 운동 선수들도 뉴로피드백을 활용한다는 이야기가 특히 인상 깊었습니다!</p>
+          <div class="mt-4 p-4 rounded-xl bg-brand-dark/70 border-l-2 border-brand-accent">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-[11px] font-bold text-brand-accent">MINA WORLD 답변</span>
+              <span class="text-[10px] text-slate-500">2026.05.15</span>
+            </div>
+            <p class="text-slate-300 text-xs leading-relaxed" style="word-break: keep-all;">소중한 리뷰 감사합니다 :) 몸의 건강뿐 아니라 마음과 뇌 컨디션까지 함께 돌아보는 시간이 되셨다니 앞으로도 더 건강한 컨디션과 집중력을 위해 함께하겠습니다.</p>
+          </div>
+        </article>
+
+        </div>
+
+        <!-- CTA -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-12">
+          <a href="diagnostic.html" class="group p-6 rounded-2xl bg-brand-card/90 border border-brand-blue/40 hover:border-brand-blue transition-all block">
+            <span class="text-[11px] font-bold text-brand-blue block mb-1.5">CHECK · 1분</span>
+            <span class="text-lg font-bold text-white block mb-1.5 group-hover:text-brand-blue transition">1분 자가진단 받아보기</span>
+            <span class="text-xs text-slate-400 leading-relaxed block">지금 내 두뇌 컨디션과 스트레스 신호를 5문항으로 가볍게 확인해 보세요.</span>
+          </a>
+          <a href="contact.html" class="group p-6 rounded-2xl bg-brand-card/90 border border-brand-accent/40 hover:border-brand-accent transition-all block">
+            <span class="text-[11px] font-bold text-brand-accent block mb-1.5">CONTACT · 상담 신청</span>
+            <span class="text-lg font-bold text-white block mb-1.5 group-hover:text-brand-accent transition">상담·예약 신청하기</span>
+            <span class="text-xs text-slate-400 leading-relaxed block">아이 발달, 마음·스트레스, 부모님 인지 — 궁금한 점을 남겨주시면 안내드립니다.</span>
+          </a>
+        </div>
+
+        <!-- 비의료 고지 -->
+        <div class="p-5 rounded-2xl bg-white/5 border border-white/10 mt-6">
+          <p class="text-xs text-slate-300 leading-relaxed" style="word-break: keep-all;">
+            <strong class="text-white">비의료 고지:</strong> 미나월드의 뇌파측정·뉴로피드백은 의료기관의 진단·치료를 대체하지 않는 <strong class="text-white">비의료 두뇌 훈련·뇌 컨디션 관리 서비스</strong>입니다. 위 후기는 네이버 플레이스에 작성된 방문자 리뷰 원문으로, 개인의 경험을 담은 글이라 모든 분께 같은 결과를 의미하지 않습니다. 질환이 의심되는 증상이 있으시면 먼저 의료기관에서 진료를 받으시길 권합니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="py-14 border-t border-white/10 text-xs text-slate-400 bg-brand-dark/95">
@@ -1302,7 +1446,7 @@
   <script>
     // 커뮤니티 상단 탭 전환 (이벤트 · 인사이트 · 공지사항)
     function switchCommunityTab(tabName) {
-      var valid = { insights: true, events: true, notices: true };
+      var valid = { insights: true, events: true, notices: true, reviews: true };
       var target = valid[tabName] ? tabName : 'events';
 
       document.querySelectorAll('[data-community-panel]').forEach(function (panel) {
@@ -1332,6 +1476,8 @@
         switchCommunityTab('insights');
       } else if (qTab === 'notices' || hash === '#notices') {
         switchCommunityTab('notices');
+      } else if (qTab === 'reviews' || hash === '#reviews') {
+        switchCommunityTab('reviews');
       } else {
         switchCommunityTab('events');
       }
@@ -1339,6 +1485,7 @@
         if (window.location.hash === '#event-heroes') switchCommunityTab('events');
         else if (window.location.hash === '#articles') switchCommunityTab('insights');
         else if (window.location.hash === '#notices') switchCommunityTab('notices');
+        else if (window.location.hash === '#reviews') switchCommunityTab('reviews');
       });
     })();
 
@@ -1366,6 +1513,106 @@
     }
   </script>
 
+
+  <script>
+    // 💬 네이버 플레이스 리뷰 탭 — data/reviews.json 만 갱신하면 자동 반영
+    (function () {
+      var list = document.getElementById('reviews-list');
+      if (!list) return;
+
+      var FILTER_ON = 'review-filter-btn px-4 py-2 rounded-full bg-brand-gold text-brand-dark text-xs font-bold transition shadow-md shadow-brand-gold/20 inline-flex items-center gap-1.5';
+      var FILTER_OFF = 'review-filter-btn px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-medium transition inline-flex items-center gap-1.5';
+
+      function esc(v) {
+        return String(v == null ? '' : v)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+      function fmtDate(v) {
+        var m = String(v || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+        return m ? m[1] + '.' + m[2] + '.' + m[3] : (v || '');
+      }
+      function tagsOf(r) {
+        var t = r.tag;
+        if (!t) return [];
+        return Array.isArray(t) ? t : [String(t)];
+      }
+
+      function buildCard(r) {
+        var el = document.createElement('article');
+        el.className = 'review-card p-6 rounded-2xl bg-brand-card/90 border border-white/10 hover:border-brand-gold/50 transition-all flex flex-col';
+        el.setAttribute('data-review-category', r.category || '');
+        var rating = Math.max(0, Math.min(5, parseInt(r.rating, 10) || 5));
+        var stars = new Array(rating + 1).join('★') + new Array(5 - rating + 1).join('☆');
+        var tags = tagsOf(r).map(function (t) {
+          return '<span class="px-2 py-0.5 rounded-md bg-brand-gold/10 text-brand-gold text-[11px] font-medium">#' + esc(t) + '</span>';
+        }).join('');
+        var reply = '';
+        if (r.reply && r.reply.content) {
+          reply = '<div class="mt-4 p-4 rounded-xl bg-brand-dark/70 border-l-2 border-brand-accent">' +
+            '<div class="flex items-center justify-between gap-2 mb-1.5">' +
+              '<span class="text-[11px] font-bold text-brand-accent">MINA WORLD 답변</span>' +
+              '<span class="text-[10px] text-slate-500">' + esc(fmtDate(r.reply.date)) + '</span>' +
+            '</div>' +
+            '<p class="text-slate-300 text-xs leading-relaxed" style="word-break: keep-all;">' + esc(r.reply.content) + '</p>' +
+          '</div>';
+        }
+        el.innerHTML =
+          '<div class="flex items-center justify-between gap-2 mb-3">' +
+            '<span class="text-brand-gold text-sm tracking-[0.15em]" aria-label="별점 ' + rating + '점">' + stars + '</span>' +
+            '<span class="text-[11px] text-slate-500">' + esc(fmtDate(r.date)) + '</span>' +
+          '</div>' +
+          '<div class="flex flex-wrap items-center gap-2 mb-3">' +
+            '<span class="text-xs font-semibold text-slate-300">' + esc(r.author) + '</span>' +
+            '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-brand-mint/10 border border-brand-mint/30 text-brand-mint text-[11px] font-semibold">✓ ' + esc(r.auth_type || '네이버 예약') + '</span>' +
+          '</div>' +
+          '<div class="flex flex-wrap gap-1.5 mb-3">' + tags + '</div>' +
+          '<h3 class="text-base md:text-lg font-bold text-white mb-3 leading-snug" style="word-break: keep-all;">' + esc(r.headline) + '</h3>' +
+          '<p class="text-slate-300 text-sm leading-relaxed flex-1" style="word-break: keep-all;">' + esc(r.content) + '</p>' +
+          reply;
+        return el;
+      }
+
+      window.filterReviews = function (cat) {
+        var target = cat || 'all';
+        list.querySelectorAll('.review-card').forEach(function (card) {
+          var show = target === 'all' || card.getAttribute('data-review-category') === target;
+          card.style.display = show ? 'flex' : 'none';
+        });
+        document.querySelectorAll('[data-review-filter]').forEach(function (btn) {
+          var on = btn.getAttribute('data-review-filter') === target;
+          btn.setAttribute('aria-selected', on ? 'true' : 'false');
+          btn.className = on ? FILTER_ON : FILTER_OFF;
+        });
+      };
+
+      fetch('data/reviews.json?v=' + Date.now(), { cache: 'no-store' })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (data) {
+          var rows = Array.isArray(data) ? data : (data && Array.isArray(data.reviews) ? data.reviews : null);
+          if (!rows || !rows.length) return;  // 실패 시 정적 카드 유지
+          rows = rows.slice().sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+          list.innerHTML = '';
+          rows.forEach(function (r) {
+            if (!r || !r.content) return;
+            list.appendChild(buildCard(r));
+          });
+          var cnt = document.getElementById('reviews-count');
+          if (cnt) cnt.textContent = rows.length;
+          var rt = document.getElementById('reviews-rating');
+          if (rt) {
+            var sum = rows.reduce(function (s, r) { return s + (parseFloat(r.rating) || 5); }, 0);
+            rt.textContent = (sum / rows.length).toFixed(1);
+          }
+          document.querySelectorAll('[data-review-count]').forEach(function (sp) {
+            var k = sp.getAttribute('data-review-count');
+            sp.textContent = k === 'all' ? rows.length : rows.filter(function (r) { return r.category === k; }).length;
+          });
+          window.filterReviews('all');
+        })
+        .catch(function () { /* 목록 로딩 실패 시 정적 카드 유지 */ });
+    })();
+  </script>
 
   <!-- 미나 님이 관리자(/admin.html)에서 직접 올린 글을 불러와 목록에 합칩니다 -->
   <script>
