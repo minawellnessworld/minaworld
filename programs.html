@@ -260,13 +260,13 @@
       to { opacity: 1; transform: none; }
     }
     .program-group--solo { margin-top: 2.5rem !important; padding-top: 0 !important; border-top-width: 0 !important; }
-    /* 기업·단체 탭: '상세 안내'가 먼저, 'B2B 제안서 요청' 카드가 뒤 — DOM 순서는 그대로 두고 플렉스 order 로만 바꾼다 */
-    [data-program-flow].program-flow--corporate { display: flex; flex-direction: column; }
-    .program-flow--corporate > * { order: 6; }
-    .program-flow--corporate > .program-flow__head { order: 1; }
-    .program-flow--corporate > .program-flow__tabs { order: 2; }
-    .program-flow--corporate > [data-program-group="corporate"] { order: 3; margin-top: 0 !important; }
-    .program-flow--corporate > [data-program-group="main"] { order: 4; margin-top: 2rem; }
+    /* 개별 탭: '상세 안내'가 먼저, 요약·신청 카드가 뒤 — DOM 순서는 그대로 두고 플렉스 order 로만 바꾼다 */
+    [data-program-flow].program-flow--detail-first { display: flex; flex-direction: column; }
+    .program-flow--detail-first > * { order: 6; }
+    .program-flow--detail-first > .program-flow__head { order: 1; }
+    .program-flow--detail-first > .program-flow__tabs { order: 2; }
+    .program-flow--detail-first > [data-program-group]:not([data-program-group="main"]) { order: 3; margin-top: 0 !important; }
+    .program-flow--detail-first > [data-program-group="main"] { order: 4; margin-top: 2rem; }
     @media (min-width: 768px) {
       .program-grid-single { grid-template-columns: minmax(0, 1fr) !important; max-width: 26rem; margin-left: auto; margin-right: auto; }
       .program-grid-two { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
@@ -1231,10 +1231,6 @@
         var target = TABS.indexOf(tabName) >= 0 ? tabName : 'all';
         var anyAbove = false;
 
-        // 기업·단체 탭에서만 '상세 안내 → B2B 요청 카드' 순서로 (다른 탭 레이아웃은 그대로)
-        var flow = document.querySelector('[data-program-flow]');
-        if (flow) flow.classList.toggle('program-flow--corporate', target === 'corporate');
-
         Array.prototype.slice.call(document.querySelectorAll('[data-program-group]')).forEach(function (group) {
           var cards = Array.prototype.slice.call(group.querySelectorAll('[data-program-card]'));
           var shown = 0;
@@ -1269,6 +1265,18 @@
 
           if (groupVisible) anyAbove = true;
         });
+
+        // 개별 탭: 상세 안내를 먼저, 요약·신청(요청) 카드를 뒤로.
+        // 요약 카드 그리드와 상세 섹션이 함께 보이는 탭에서만 켜고, '전체' 탭은 기존 순서 그대로 둔다.
+        var flow = document.querySelector('[data-program-flow]');
+        if (flow) {
+          var mainGroup = document.querySelector('[data-program-group="main"]');
+          var mainShown = !!mainGroup && !mainGroup.classList.contains('hidden');
+          var detailShown = Array.prototype.slice.call(document.querySelectorAll('[data-program-group]')).some(function (group) {
+            return group !== mainGroup && !group.classList.contains('hidden');
+          });
+          flow.classList.toggle('program-flow--detail-first', target !== 'all' && mainShown && detailShown);
+        }
 
         document.querySelectorAll('[data-program-tab]').forEach(function (btn) {
           var isActive = btn.getAttribute('data-program-tab') === target;
