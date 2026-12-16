@@ -1,8 +1,8 @@
 /* 관리자 → 운영 요약: 기간 필터 + 10대 실제 집계 + 월별 매출 차트 */
-import { BOOKING_STATUS, ROLES } from '../../config.js?v=2.0.52';
-import { state, friendlyError, todayStr } from '../../store.js?v=2.0.52';
-import { getPeriodMetrics, fetchMetricSource, monthlyRevenue, rangeFor } from '../../store-security.js?v=2.0.52';
-import { icon, esc, fmtKRW, fmtDate, badge, chartBaseOptions, noticeBox } from '../../ui.js?v=2.0.52';
+import { BOOKING_STATUS, ROLES } from '../../config.js?v=2.0.53';
+import { state, friendlyError, todayStr, formatBirthDate } from '../../store.js?v=2.0.53';
+import { getPeriodMetrics, fetchMetricSource, monthlyRevenue, rangeFor } from '../../store-security.js?v=2.0.53';
+import { icon, esc, fmtKRW, fmtDate, badge, chartBaseOptions, noticeBox } from '../../ui.js?v=2.0.53';
 
 function statCard(label, value, sub, tone) {
   return '<div class="stat-card tone-' + (tone || 'ivory') + '">' +
@@ -72,11 +72,13 @@ export async function build(ctx) {
   var recentMembers = (source.profiles || []).slice(0, 6);
   var memberRows = recentMembers.length
     ? recentMembers.map(function (p) {
-        return '<tr><td>' + esc(p.full_name || '-') + '</td><td class="muted small">' + esc(p.email || '') + '</td>' +
+        return '<tr><td>' + esc(p.full_name || '-') + '</td>' +
+          '<td class="muted small">' + esc(formatBirthDate(p.birth_date) || '-') + '</td>' +
+          '<td class="muted small">' + esc(p.phone || '-') + '</td>' +
           '<td>' + esc(ROLES[p.role] || p.role || '') + '</td><td>' + esc(p.member_grade || '') + '</td>' +
           '<td class="muted small">' + fmtDate(p.created_at) + '</td></tr>';
       }).join('')
-    : emptyRow(5, '회원이 없습니다.');
+    : emptyRow(6, '회원이 없습니다.');
 
   var html =
     '<section class="admin-section">' +
@@ -115,7 +117,7 @@ export async function build(ctx) {
 
     '<section class="admin-section">' +
       '<h2 class="admin-h2">최근 가입 회원</h2>' +
-      table(['이름', '이메일', '권한', '등급', '가입일'], memberRows) +
+      table(['이름', '생년월일', '휴대폰번호', '권한', '등급', '가입일'], memberRows) +
     '</section>';
 
   return {

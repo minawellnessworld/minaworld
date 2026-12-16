@@ -4,30 +4,31 @@
 import {
   CHECK_TYPES, BOOKING_STATUS, BOOKING_PAYMENT_STATUS, PAYMENT_STATUS, ROLES, GRADES,
   COMMUNITY_CATEGORIES, ENROLLMENT_STATUS, categoryLabel, POINT_REASONS
-} from '../config.js?v=2.0.52';
+} from '../config.js?v=2.0.53';
 import {
   state, isAdmin, isStaff, listProfiles, listPackages, adminSavePackage, adminUpdatePackage, adminDeletePackage,
   listSessions, adminSaveSession, listAllPrograms, adminUpdateProgram,
   listCohorts, adminCreateCohort, adminUpdateCohort, listEnrollments, adminUpdateEnrollment,
   listMaterials, adminCreateMaterial, listCoupons, adminCreateCoupon, adminUpdateCoupon,
   listNotes, adminCreateNote, listPayments, adminSetPaymentStatus, friendlyError, todayStr,
-  getPointSettings, adminUpdatePointSettings, adminAdjustPoints, listAllPointTransactions
-} from '../store.js?v=2.0.52';
+  getPointSettings, adminUpdatePointSettings, adminAdjustPoints, listAllPointTransactions,
+  formatBirthDate
+} from '../store.js?v=2.0.53';
 import {
   icon, esc, fmtKRW, fmtDate, fmtDateTime, toast, emptyState, noticeBox, badge,
   openSheet, closeSheet, confirmDialog, setBusy, go
-} from '../ui.js?v=2.0.52';
-import { logAudit } from '../store-security.js?v=2.0.52';
-import * as OverviewTab from './admin/overview.js?v=2.0.52';
-import * as BookingsTab from './admin/bookings.js?v=2.0.52';
-import * as MembersTab from './admin/members.js?v=2.0.52';
-import * as ResultsTab from './admin/results.js?v=2.0.52';
-import * as ContentTab from './admin/content.js?v=2.0.52';
-import * as OrgsTab from './admin/orgs.js?v=2.0.52';
-import * as SettlementsTab from './admin/settlements.js?v=2.0.52';
-import * as AuditTab from './admin/audit.js?v=2.0.52';
-import * as SecurityTab from './admin/security.js?v=2.0.52';
-import { captureSectionHtml, bindNeuroCapture } from './admin/neuro-capture.js?v=2.0.52';
+} from '../ui.js?v=2.0.53';
+import { logAudit } from '../store-security.js?v=2.0.53';
+import * as OverviewTab from './admin/overview.js?v=2.0.53';
+import * as BookingsTab from './admin/bookings.js?v=2.0.53';
+import * as MembersTab from './admin/members.js?v=2.0.53';
+import * as ResultsTab from './admin/results.js?v=2.0.53';
+import * as ContentTab from './admin/content.js?v=2.0.53';
+import * as OrgsTab from './admin/orgs.js?v=2.0.53';
+import * as SettlementsTab from './admin/settlements.js?v=2.0.53';
+import * as AuditTab from './admin/audit.js?v=2.0.53';
+import * as SecurityTab from './admin/security.js?v=2.0.53';
+import { captureSectionHtml, bindNeuroCapture } from './admin/neuro-capture.js?v=2.0.53';
 
 var TABS = [
   { id: 'overview', label: '운영 요약', ico: 'chart' },
@@ -51,18 +52,32 @@ function opt(value, label, selected) {
   return '<option value="' + esc(value) + '"' + (selected === value ? ' selected' : '') + '>' + esc(label) + '</option>';
 }
 
+/* 관리자 화면 회원 인적사항 표시는 이름 · 생년월일 · 휴대폰 번호 3가지만 사용합니다 (v2.0.53). */
+function memberInfoLabel(p) {
+  if (!p) return '';
+  var birth = formatBirthDate(p.birth_date) || '-';
+  var phone = p.phone || '-';
+  return (p.full_name || '(이름 없음)') + ' · ' + birth + ' · ' + phone;
+}
+
+function memberShortName(profiles, userId) {
+  for (var i = 0; i < profiles.length; i++) {
+    if (String(profiles[i].id) === String(userId)) return (profiles[i].full_name || '');
+  }
+  return '알 수 없음';
+}
+
 function memberSelect(profiles, id, placeholder) {
   var rows = '<option value="">' + esc(placeholder || '회원 선택') + '</option>';
   rows += profiles.map(function (p) {
-    var label = (p.full_name || '(이름 없음)') + ' · ' + (p.email || '');
-    return opt(p.id, label);
+    return opt(p.id, memberInfoLabel(p));
   }).join('');
   return '<select id="' + id + '">' + rows + '</select>';
 }
 
 function memberName(profiles, userId) {
   for (var i = 0; i < profiles.length; i++) {
-    if (String(profiles[i].id) === String(userId)) return (profiles[i].full_name || '') + ' (' + (profiles[i].email || '') + ')';
+    if (String(profiles[i].id) === String(userId)) return memberInfoLabel(profiles[i]);
   }
   return '알 수 없음';
 }
@@ -603,7 +618,7 @@ async function buildAcademy(ctx) {
     return '<tr>' +
       '<td class="muted small">' + esc(cohort ? cohort.title : '-') + '</td>' +
       '<td><strong>' + esc(e.applicant_name) + '</strong><br><span class="muted small">' + esc(e.applicant_phone) + '</span></td>' +
-      '<td>' + esc(memberName(profiles, e.user_id)).split(' (')[0] + '</td>' +
+      '<td>' + esc(memberShortName(profiles, e.user_id)) + '</td>' +
       '<td>' + (writable
         ? '<select data-enr-status="' + esc(e.id) + '">' + Object.keys(ENROLLMENT_STATUS).map(function (s) { return opt(s, ENROLLMENT_STATUS[s], e.status); }).join('') + '</select>'
         : badge(ENROLLMENT_STATUS[e.status] || e.status, 'neutral')) + '</td>' +

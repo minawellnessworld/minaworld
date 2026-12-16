@@ -6,9 +6,9 @@
      · 프로그램·기수·쿠폰·기본 게시글만 시드로 보관
      · 개인 측정 데이터는 절대 임의 생성하지 않음 (빈 상태 표시)
    ===================================================================== */
-import { CONFIG, POINT_DEFAULTS, BRAIN_GAMES, brainGameMeta } from './config.js?v=2.0.52';
-import { ensureClient, clientSync, signedResultUrl } from './supabase.js?v=2.0.52';
-import { FALLBACK_PROGRAMS, FALLBACK_COHORTS, FALLBACK_COUPONS, FALLBACK_POSTS } from './catalog.js?v=2.0.52';
+import { CONFIG, POINT_DEFAULTS, BRAIN_GAMES, brainGameMeta } from './config.js?v=2.0.53';
+import { ensureClient, clientSync, signedResultUrl } from './supabase.js?v=2.0.53';
+import { FALLBACK_PROGRAMS, FALLBACK_COHORTS, FALLBACK_COUPONS, FALLBACK_POSTS } from './catalog.js?v=2.0.53';
 
 export var state = {
   mode: 'local',
@@ -113,6 +113,46 @@ export function phoneToAuthEmail(raw) {
 
 export function isSyntheticPhoneEmail(email) {
   return /@phone\.minaworld\.co\.kr$/i.test(String(email || '').trim());
+}
+
+/* ------------------------------------------------- 생년월일 (v2.0.53)
+   입력: 8자리 숫자(19910807) 또는 YYYY-MM-DD / YYYY.MM.DD
+   저장: profiles.birth_date (date) → 'YYYY-MM-DD' */
+export function normalizeBirthDate(raw) {
+  var digits = String(raw || '').replace(/[^0-9]/g, '');
+  if (digits.length !== 8) return '';
+  var y = Number(digits.slice(0, 4));
+  var m = Number(digits.slice(4, 6));
+  var d = Number(digits.slice(6, 8));
+  if (y < 1900 || m < 1 || m > 12 || d < 1 || d > 31) return '';
+  var dt = new Date(Date.UTC(y, m - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return '';
+  return digits.slice(0, 4) + '-' + digits.slice(4, 6) + '-' + digits.slice(6, 8);
+}
+
+export function birthDateIssue(raw) {
+  var value = String(raw || '').trim();
+  if (!value) return '생년월일을 입력해 주세요.';
+  var iso = normalizeBirthDate(value);
+  if (!iso) return '생년월일을 8자리 숫자로 정확히 입력해 주세요. (예: 19910807)';
+  var y = Number(iso.slice(0, 4));
+  var m = Number(iso.slice(5, 7));
+  var d = Number(iso.slice(8, 10));
+  var now = new Date();
+  var todayY = now.getFullYear();
+  var todayM = now.getMonth() + 1;
+  var todayD = now.getDate();
+  if (y > todayY || (y === todayY && (m > todayM || (m === todayM && d > todayD)))) {
+    return '생년월일이 오늘 이후입니다. 다시 확인해 주세요.';
+  }
+  var age = todayY - y - ((todayM < m || (todayM === m && todayD < d)) ? 1 : 0);
+  if (age < 14) return '만 14세 미만은 회원가입할 수 없습니다.';
+  return '';
+}
+
+export function formatBirthDate(raw) {
+  var iso = normalizeBirthDate(raw);
+  return iso ? iso.replace(/-/g, '.') : '';
 }
 
 /* ---------------------------------------------------------------- utils */
@@ -443,7 +483,13 @@ export async function signUp(payload) {
   var password = String(payload.password || '');
   var mail = rawEmail;
   var phoneFormatted = rawPhone ? formatPhone(rawPhone) : '';
-  var fullName = String(payload.fullName || '').trim();
+  var fullName = String(payload.fullName || payload.name || '').trim();
+  var rawBirth = payload.birthDate !== undefined ? payload.birthDate : payload.birth_date;
+  var birthDate = normalizeBirthDate(rawBirth);
+  if (String(rawBirth || '').trim()) {
+    var bIssue = birthDateIssue(rawBirth);
+    if (bIssue) throw new Error(bIssue);
+  }
 
   if (!mail) {
     if (!isValidMobilePhone(rawPhone)) {
@@ -464,7 +510,7 @@ export async function signUp(payload) {
     var res = await clientSync().auth.signUp({
       email: mail,
       password: password,
-      options: { data: { full_name: fullName, phone: phoneFormatted } }
+      options: { data: { full_name: fullName, phone: phoneFormatted, birth_date: birthDate || null } }
     });
     if (res.error) throw new Error(friendlyError(res.error));
     if (!res.data.session) {
@@ -487,6 +533,7 @@ export async function signUp(payload) {
     email: mail,
     full_name: fullName,
     phone: phoneFormatted,
+    birth_date: birthDate || null,
     role: isOwner ? 'admin' : 'member',
     member_grade: isOwner ? 'Alignment' : 'Welcome',
     goals: [],

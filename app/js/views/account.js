@@ -5,18 +5,19 @@ import {
   state, signIn, signUp, signOut, updateProfile, listBookings, listPayments,
   listCoupons, validateCoupon, listNotifications, markNotificationRead, isStaff, isOrgWorker,
   getPointSettings, listPointTransactions,
-  friendlyError, passwordIssue, isValidMobilePhone, formatPhone, isSyntheticPhoneEmail
-} from '../store.js?v=2.0.52';
-import { listMyMemberships, setShareBrainResults, requestOrgMembership, listOrganizationsFiltered } from '../store-org.js?v=2.0.52';
-import { CONSENT_ITEMS, CONSENT_LABELS, ROLES, PRIVACY_POLICY, privacyPolicyHtml, POINT_REASONS } from '../config.js?v=2.0.52';
+  friendlyError, passwordIssue, isValidMobilePhone, formatPhone, isSyntheticPhoneEmail,
+  normalizeBirthDate, birthDateIssue, formatBirthDate
+} from '../store.js?v=2.0.53';
+import { listMyMemberships, setShareBrainResults, requestOrgMembership, listOrganizationsFiltered } from '../store-org.js?v=2.0.53';
+import { CONSENT_ITEMS, CONSENT_LABELS, ROLES, PRIVACY_POLICY, privacyPolicyHtml, POINT_REASONS } from '../config.js?v=2.0.53';
 import {
   recordConsents, listMyConsents, changeMyPassword, withdrawMyAccount, logAudit
-} from '../store-security.js?v=2.0.52';
+} from '../store-security.js?v=2.0.53';
 import {
   icon, esc, fmtKRW, fmtDate, fmtDateTime, toast, emptyState, noticeBox, sectionHead,
   badge, openSheet, closeSheet, setBusy, go, timeAgo, paymentStatusTone, confirmDialog
-} from '../ui.js?v=2.0.52';
-import { bookingItemHtml, bindBookingActions } from '../booking.js?v=2.0.52';
+} from '../ui.js?v=2.0.53';
+import { bookingItemHtml, bindBookingActions } from '../booking.js?v=2.0.53';
 
 var GRADE_ORDER = ['Welcome', 'Mind', 'Neuro', 'Alignment'];
 var GRADE_DESC = {
@@ -57,13 +58,13 @@ function authView(ctx) {
       '<header class="page-head">' +
         '<span class="page-eyebrow">' + icon('user', 16) + ' MY ACCOUNT</span>' +
         '<h1 class="page-title">MINA WORLD<br>시작하기</h1>' +
-        '<p class="page-desc">휴대폰 번호와 비밀번호만으로 간편하게 시작하세요. (기존 회원은 이메일 로그인 가능)</p>' +
+        '<p class="page-desc">이름, 생년월일, 휴대폰 번호, 비밀번호만 입력하고 바로 시작하세요. (기존 회원은 이메일 로그인 가능)</p>' +
       '</header>' +
 
       '<section class="section">' +
         '<div class="tab-strip" role="tablist">' +
           '<button type="button" class="tab-btn is-on" data-auth-tab="login">로그인</button>' +
-          '<button type="button" class="tab-btn" data-auth-tab="signup">간편 회원가입</button>' +
+          '<button type="button" class="tab-btn" data-auth-tab="signup">회원가입</button>' +
         '</div>' +
 
         '<form class="auth-card" id="login-form" data-auth-panel="login" autocomplete="on">' +
@@ -76,6 +77,10 @@ function authView(ctx) {
         '</form>' +
 
         '<form class="auth-card is-hidden" id="signup-form" data-auth-panel="signup">' +
+          '<label class="field"><span class="field-label">이름</span>' +
+            '<input type="text" id="signup-name" autocomplete="name" placeholder="이름" required></label>' +
+          '<label class="field"><span class="field-label">생년월일 (8자리)</span>' +
+            '<input type="text" id="signup-birth" inputmode="numeric" autocomplete="bday" maxlength="8" placeholder="예: 19910807" required></label>' +
           '<label class="field"><span class="field-label">휴대폰 번호</span>' +
             '<input type="tel" id="signup-phone" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required></label>' +
           '<label class="field"><span class="field-label">비밀번호 (8자 이상 · 영문+숫자 포함)</span>' +
@@ -88,15 +93,15 @@ function authView(ctx) {
             consentCheckboxes('signup') +
           '</div>' +
           '<button type="button" class="btn btn-ghost btn-block btn-sm" id="signup-privacy">개인정보 처리방침 전문 보기</button>' +
-          '<p class="field-hint">휴대폰 번호와 비밀번호만 입력하면 즉시 가입·로그인됩니다. 이름 등 추가 정보는 마이페이지에서 언제든 등록할 수 있어요.</p>' +
-          '<button type="submit" class="btn btn-primary btn-block" id="signup-submit">간편 가입하고 시작하기</button>' +
+          '<p class="field-hint">이름 · 생년월일 · 휴대폰 번호 · 비밀번호만 입력하면 즉시 가입·로그인됩니다. 생년월일은 숫자 8자리(예: 19910807)로 입력해 주세요.</p>' +
+          '<button type="submit" class="btn btn-primary btn-block" id="signup-submit">가입하고 시작하기</button>' +
         '</form>' +
 
         '<div class="auth-divider"><span>또는</span></div>' +
         '<button type="button" class="btn btn-kakao btn-block" id="kakao-login">' +
           icon('chat', 18) + '카카오 로그인</button>' +
         '<p class="field-hint center">외부 연동 필요 — 카카오 디벨로퍼스 앱 키 등록 후 활성화 (현재 휴대폰·이메일 로그인 이용)</p>' +
-        '<p class="field-hint center">별도 문자(SMS) 인증 없이 휴대폰 번호만으로 바로 가입할 수 있습니다.</p>' +
+        '<p class="field-hint center">별도 문자(SMS) 인증 없이 이름·생년월일·휴대폰 번호만으로 바로 가입할 수 있습니다.</p>' +
       '</section>' +
 
       '<section class="section">' +
@@ -160,10 +165,29 @@ function authView(ctx) {
         });
       }
 
+      var signupBirth = el.querySelector('#signup-birth');
+      if (signupBirth) {
+        signupBirth.addEventListener('input', function () {
+          var digits = this.value.replace(/[^0-9]/g, '').slice(0, 8);
+          if (digits !== this.value) this.value = digits;
+        });
+      }
+
       var signupForm = el.querySelector('#signup-form');
       signupForm.addEventListener('submit', async function (event) {
         event.preventDefault();
         var btn = el.querySelector('#signup-submit');
+        var signupName = el.querySelector('#signup-name').value.trim();
+        if (!signupName) {
+          toast('이름을 입력해 주세요.', 'error');
+          return;
+        }
+        var signupBirthValue = el.querySelector('#signup-birth').value;
+        var signupBirthIssue = birthDateIssue(signupBirthValue);
+        if (signupBirthIssue) {
+          toast(signupBirthIssue, 'error');
+          return;
+        }
         var signupPhone = el.querySelector('#signup-phone').value;
         if (!isValidMobilePhone(signupPhone)) {
           toast('올바른 휴대폰 번호(예: 010-0000-0000)를 입력해 주세요.', 'error');
@@ -189,6 +213,8 @@ function authView(ctx) {
         setBusy(btn, true, '가입 중');
         try {
           var result = await signUp({
+            fullName: signupName,
+            birthDate: normalizeBirthDate(signupBirthValue),
             phone: signupPhone,
             password: signupPassword
           });
@@ -407,7 +433,8 @@ export async function render(ctx) {
       '<div class="profile-avatar">' + esc((profile.full_name || 'M').slice(0, 1)) + '</div>' +
       '<div class="profile-info">' +
         '<h1>' + esc(profile.full_name || '회원') + ' 님</h1>' +
-        '<p class="muted small">' + esc(isSyntheticPhoneEmail(profile.email) ? (profile.phone ? formatPhone(profile.phone) : '휴대폰 간편가입 회원') : (profile.email || '')) + '</p>' +
+        '<p class="muted small">' + esc(isSyntheticPhoneEmail(profile.email) ? (profile.phone ? formatPhone(profile.phone) : '휴대폰 간편가입 회원') : (profile.phone ? formatPhone(profile.phone) : (profile.email || ''))) +
+          (profile.birth_date ? ' · 생년월일 ' + esc(formatBirthDate(profile.birth_date)) : '') + '</p>' +
         '<div class="grade-row">' + badge(profile.member_grade || 'Welcome', 'navy') +
           (isStaff() || isOrgWorker() ? badge(ROLES[profile.role] || '', 'yellow') : badge('일반 회원', 'neutral')) +
         '</div>' +
@@ -483,7 +510,8 @@ export async function render(ctx) {
       sectionHead('회원 정보 수정', '') +
       '<div class="card form-card">' +
         '<label class="field"><span class="field-label">이름</span><input type="text" id="profile-name" value="' + esc(profile.full_name || '') + '"></label>' +
-        '<label class="field"><span class="field-label">연락처</span><input type="tel" id="profile-phone" value="' + esc(profile.phone || '') + '" placeholder="010-0000-0000"></label>' +
+        '<label class="field"><span class="field-label">생년월일 (8자리)</span><input type="text" id="profile-birth" inputmode="numeric" autocomplete="bday" maxlength="8" value="' + esc(profile.birth_date ? String(profile.birth_date).replace(/[^0-9]/g, '').slice(0, 8) : '') + '" placeholder="예: 19910807"></label>' +
+        '<label class="field"><span class="field-label">휴대폰 번호</span><input type="tel" id="profile-phone" value="' + esc(profile.phone || '') + '" placeholder="010-0000-0000"></label>' +
         '<button type="button" class="btn btn-ghost btn-block btn-sm" id="profile-save">정보 저장</button>' +
       '</div>' +
     '</section>' +
@@ -586,10 +614,17 @@ export async function render(ctx) {
         saveBtn.addEventListener('click', async function () {
           var name = el.querySelector('#profile-name').value.trim();
           var phone = el.querySelector('#profile-phone').value.trim();
+          var birthInput = el.querySelector('#profile-birth') ? el.querySelector('#profile-birth').value.trim() : '';
           if (!name) { toast('이름을 입력해 주세요.'); return; }
+          var birthIso = null;
+          if (birthInput) {
+            var birthIssue = birthDateIssue(birthInput);
+            if (birthIssue) { toast(birthIssue, 'error'); return; }
+            birthIso = normalizeBirthDate(birthInput);
+          }
           setBusy(saveBtn, true, '저장 중');
           try {
-            await updateProfile({ full_name: name, phone: phone });
+            await updateProfile({ full_name: name, phone: phone, birth_date: birthIso });
             toast('회원 정보가 저장되었습니다.', 'success');
             setBusy(saveBtn, false);
           } catch (err) {

@@ -1,14 +1,15 @@
 /* 관리자 → 회원 관리: 통합 상세 뷰(가입·프로그램·예약·결제·검사·훈련·상담) + 상태 관리 */
-import { ROLES, GRADES, PROFILE_STATUS, CHECK_TYPES, BOOKING_STATUS, POINT_REASONS } from '../../config.js?v=2.0.52';
+import { ROLES, GRADES, PROFILE_STATUS, CHECK_TYPES, BOOKING_STATUS, POINT_REASONS } from '../../config.js?v=2.0.53';
 import {
   state, listProfiles, adminUpdateProfile, listBookings, listResults, listSessions,
-  listPayments, listNotes, listPackages, listOrganizations, friendlyError, getPointSettings, listPointTransactions
-} from '../../store.js?v=2.0.52';
-import { listMembershipsForUser } from '../../store-org.js?v=2.0.52';
-import { logAudit } from '../../store-security.js?v=2.0.52';
+  listPayments, listNotes, listPackages, listOrganizations, friendlyError, getPointSettings, listPointTransactions,
+  formatBirthDate
+} from '../../store.js?v=2.0.53';
+import { listMembershipsForUser } from '../../store-org.js?v=2.0.53';
+import { logAudit } from '../../store-security.js?v=2.0.53';
 import {
   icon, esc, fmtKRW, fmtDate, fmtDateTime, toast, badge, openSheet, closeSheet, noticeBox, loadingBlock
-} from '../../ui.js?v=2.0.52';
+} from '../../ui.js?v=2.0.53';
 
 function opt(value, label, selected) {
   return '<option value="' + esc(value) + '"' + (selected === value ? ' selected' : '') + '>' + esc(label) + '</option>';
@@ -68,9 +69,9 @@ export async function build(ctx) {
     var sessionCount = sessions.filter(function (s) { return String(s.user_id) === String(p.id); }).length;
     var isWithdrawn = p.status === 'withdrawn';
     return '<tr data-member-row="' + esc(p.id) + '"' + (isWithdrawn ? ' class="is-dim"' : '') + '>' +
-      '<td><strong>' + esc(p.full_name || '-') + '</strong><br><span class="muted small">' + esc(p.email || '') + '</span>' +
-        '<br><span class="muted small">' + esc(p.phone || '') + '</span>' +
-        (p.org_id ? '<br><span class="pill pill-gold">' + esc(orgName(p.org_id) || '기관') + '</span>' : '') + '</td>' +
+      '<td><strong>' + esc(p.full_name || '-') + '</strong>' +
+        '<br><span class="muted small">생년월일 ' + esc(formatBirthDate(p.birth_date) || '-') + '</span>' +
+        '<br><span class="muted small">' + esc(p.phone || '-') + '</span></td>' +
       '<td>' + (writable
         ? '<select data-role="' + esc(p.id) + '">' + Object.keys(ROLES).map(function (role) { return opt(role, ROLES[role], p.role); }).join('') + '</select>'
         : esc(ROLES[p.role] || p.role || '')) +
@@ -101,7 +102,7 @@ export async function build(ctx) {
     '</div>' +
     '<section class="admin-section">' +
       '<div class="admin-toolbar">' +
-        '<input type="search" id="member-search" placeholder="이름 · 이메일 · 연락처 검색">' +
+        '<input type="search" id="member-search" placeholder="이름 · 생년월일 · 휴대폰번호 검색">' +
         '<span class="muted small">총 ' + profiles.length + '명</span>' +
       '</div>' +
       table(['회원', '권한', '등급', '상태', '이용 이력', '가입일', ''], rows || emptyRow(7, '회원이 없습니다.')) +
@@ -171,7 +172,7 @@ export async function build(ctx) {
 async function openMemberDetail(userId, profile, orgs) {
   openSheet({
     title: profile ? (profile.full_name || '회원') : '회원 상세',
-    subtitle: profile ? (profile.email || '') : '',
+    subtitle: profile ? (formatBirthDate(profile.birth_date) || '생년월일 미입력') + ' · ' + (profile.phone || '휴대폰번호 미입력') : '',
     wide: true,
     content: '<div id="md-body">' + loadingBlock('통합 이력을 불러오는 중') + '</div>',
     footer: '<button type="button" class="btn btn-primary" data-close>닫기</button>',
@@ -210,15 +211,16 @@ async function openMemberDetail(userId, profile, orgs) {
 
         body.innerHTML =
           '<div class="detail-grid">' +
+            '<div class="detail-cell"><span>이름</span><strong>' + esc(profile ? (profile.full_name || '-') : '-') + '</strong></div>' +
+            '<div class="detail-cell"><span>생년월일</span><strong>' + esc(profile ? (formatBirthDate(profile.birth_date) || '-') : '-') + '</strong></div>' +
+            '<div class="detail-cell"><span>휴대폰번호</span><strong>' + esc(profile ? (profile.phone || '-') : '-') + '</strong></div>' +
             '<div class="detail-cell"><span>가입일</span><strong>' + fmtDate(profile ? profile.created_at : '') + '</strong></div>' +
             '<div class="detail-cell"><span>권한</span><strong>' + esc(ROLES[profile ? profile.role : ''] || '') + '</strong></div>' +
             '<div class="detail-cell"><span>등급</span><strong>' + esc(profile ? profile.member_grade : '') + '</strong></div>' +
             '<div class="detail-cell"><span>상태</span><strong>' + esc(PROFILE_STATUS[profile ? (profile.status || 'active') : 'active']) + '</strong></div>' +
-            '<div class="detail-cell"><span>연락처</span><strong>' + esc(profile ? profile.phone || '-' : '-') + '</strong></div>' +
             '<div class="detail-cell"><span>소속 기관</span><strong>' + esc(orgName || '없음') + '</strong></div>' +
             '<div class="detail-cell"><span>누적 결제</span><strong>' + fmtKRW(paidTotal) + '</strong></div>' +
             '<div class="detail-cell"><span>보유 포인트</span><strong>' + myPoints + 'P</strong><span class="muted small">' + fmtKRW(myPoints * krw) + ' 상당</span></div>' +
-            '<div class="detail-cell"><span>목표</span><strong>' + esc(profile && profile.goals && profile.goals.length ? profile.goals.join(', ') : '-') + '</strong></div>' +
           '</div>' +
 
           '<h4 class="admin-h4">이용 프로그램 ' + packages.length + '개</h4>' +
