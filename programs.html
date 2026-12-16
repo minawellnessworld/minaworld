@@ -268,9 +268,46 @@
     .program-flow--detail-first > [data-program-group]:not([data-program-group="main"]) { order: 3; margin-top: 0 !important; }
     .program-flow--detail-first > [data-program-group="main"] { order: 4; margin-top: 2rem; }
     @media (min-width: 768px) {
-      .program-grid-single { grid-template-columns: minmax(0, 1fr) !important; max-width: 26rem; margin-left: auto; margin-right: auto; }
+      /* 개별 탭에서 카드 1장만 남을 때: 위아래 박스와 같은 전체 컨테이너 폭을 쓰고,
+         세로 카드를 좌우로만 늘리지 않고 와이드 카드(좌: 아이콘·분류·제목·설명 / 우: 체크리스트·CTA)로 배치한다. */
+      .program-grid-single { grid-template-columns: minmax(0, 1fr) !important; }
+      /* :not(.hidden) — 숨겨진 카드까지 display 를 되살리지 않도록 반드시 붙인다 */
+      .program-grid-single > [data-program-card]:not(.hidden) {
+        display: grid;
+        grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+        column-gap: 2.25rem;
+        align-items: center;
+        padding: 2.25rem;
+      }
+      .program-grid-single > [data-program-card]:not(.hidden) > .program-card__intro { grid-column: 1; grid-row: 1; min-width: 0; }
+      .program-grid-single > [data-program-card]:not(.hidden) > .program-card__aside {
+        grid-column: 2; grid-row: 1; min-width: 0;
+        display: flex; flex-direction: column; gap: 1rem;
+      }
+      .program-grid-single .program-card__intro > p { margin-bottom: 0 !important; }
+      .program-grid-single .program-card__aside > ul {
+        margin-bottom: 0;
+        padding: 1.25rem 1.4rem;
+        border-radius: 1rem;
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+      }
+      .program-grid-single .program-card__aside > a { width: 100%; }
+      /* 'Most Popular' 배지는 좁은 카드에서만 위쪽 중앙에 띄우고, 와이드 카드에서는 아이콘 위 인라인으로 */
+      .program-grid-single .program-card-badge {
+        position: static !important;
+        transform: none !important;
+        display: inline-flex !important;
+        align-items: center;
+        width: max-content;
+        margin: 0 0 1.1rem 0 !important;
+      }
       .program-grid-two { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
       .program-grid-three { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+    }
+    @media (min-width: 1024px) {
+      .program-grid-single > [data-program-card]:not(.hidden) { column-gap: 3.5rem; padding: 2.75rem 3rem; }
+      .program-flow--detail-first > [data-program-group="main"] { margin-top: 2.5rem; }
     }
   </style>
 </head>
@@ -355,7 +392,7 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8" data-program-group="main" data-program-grid="main">
         <!-- 기업 맞춤 마인드 & 뇌 피로 관리 워크숍 -->
         <div data-program-card="corporate" class="bg-brand-card/70 border border-white/10 rounded-3xl p-8 hover:border-brand-blue/50 transition-all duration-300 hover:-translate-y-1 card-glow flex flex-col justify-between">
-          <div>
+          <div class="program-card__intro">
             <div class="w-12 h-12 rounded-2xl bg-brand-blue/20 text-brand-blue flex items-center justify-center text-2xl mb-6">
               🏢
             </div>
@@ -364,23 +401,25 @@
             <p class="text-slate-300 text-sm leading-relaxed mb-6">
               업무 몰입 저하와 번아웃을 겪는 임직원을 위한 뇌과학 기반 스트레스 관리 프로그램입니다. 현장 뇌파 측정과 실시간 이완 피드백을 통해 자신의 뇌 컨디션을 이해하고 건강한 업무 환경을 만들어갑니다.
             </p>
+          </div>
+          <div class="program-card__aside">
             <ul class="text-xs text-slate-400 space-y-2.5 mb-8">
               <li class="flex items-center gap-2 text-slate-300"><span class="text-brand-blue font-bold">✓</span> 뇌파 측정 리포트 분석 및 결과 해석</li>
               <li class="flex items-center gap-2 text-slate-300"><span class="text-brand-blue font-bold">✓</span> 스트레스 관리 및 뇌 이완 체험 프로그램</li>
               <li class="flex items-center gap-2 text-slate-300"><span class="text-brand-blue font-bold">✓</span> 근로자건강센터 및 복지관 연계 모듈</li>
             </ul>
+            <a href="contact.html" class="block text-center py-3 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white font-medium text-xs transition">
+              B2B 제안서 요청하기
+            </a>
           </div>
-          <a href="contact.html" class="block text-center py-3 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white font-medium text-xs transition">
-            B2B 제안서 요청하기
-          </a>
         </div>
 
         <!-- 1:1 뉴로웰니스 & 뇌파 코칭 -->
         <div data-program-card="one" class="bg-brand-card/70 border-2 border-brand-accent/60 rounded-3xl p-8 relative transition-all duration-300 hover:-translate-y-1 shadow-xl shadow-brand-accent/10 flex flex-col justify-between">
-          <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-brand-accent to-pink-500 text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-            Most Popular
-          </div>
-          <div>
+          <div class="program-card__intro">
+            <div class="program-card-badge absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-brand-accent to-pink-500 text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+              Most Popular
+            </div>
             <div class="w-12 h-12 rounded-2xl bg-brand-accent/20 text-brand-accent flex items-center justify-center text-2xl mb-6 mt-1">
               🧬
             </div>
@@ -389,20 +428,22 @@
             <p class="text-slate-300 text-sm leading-relaxed mb-6">
               뇌파 측정 데이터를 바탕으로 개인의 뇌 컨디션과 주의집중, 긴장 및 이완 상태 등을 살펴보고 맞춤형 뉴로피드백 훈련을 진행합니다.
             </p>
+          </div>
+          <div class="program-card__aside">
             <ul class="text-xs text-slate-400 space-y-2.5 mb-8">
               <li class="flex items-center gap-2 text-slate-300"><span class="text-brand-accent font-bold">✓</span> 무선 정밀 뇌파 패턴 측정</li>
               <li class="flex items-center gap-2 text-slate-300"><span class="text-brand-accent font-bold">✓</span> 개인 맞춤형 뉴로피드백 훈련 루틴</li>
               <li class="flex items-center gap-2 text-slate-300"><span class="text-brand-accent font-bold">✓</span> 4주 단위 뇌 컨디션 변화 추적 및 관리</li>
             </ul>
+            <a href="contact.html" class="block text-center py-3 rounded-full bg-brand-accent hover:bg-brand-accentHover text-white font-semibold text-xs shadow-md transition">
+              1:1 프로그램 신청하기
+            </a>
           </div>
-          <a href="contact.html" class="block text-center py-3 rounded-full bg-brand-accent hover:bg-brand-accentHover text-white font-semibold text-xs shadow-md transition">
-            1:1 프로그램 신청하기
-          </a>
         </div>
 
         <!-- 뉴로스포츠 & 브레인 퍼포먼스 프로그램 -->
         <div data-program-card="neurosports" class="bg-brand-card/70 border border-white/10 rounded-3xl p-8 hover:border-brand-gold/50 transition-all duration-300 hover:-translate-y-1 card-glow flex flex-col justify-between">
-          <div>
+          <div class="program-card__intro">
             <div class="w-12 h-12 rounded-2xl bg-brand-gold/20 text-brand-gold flex items-center justify-center text-2xl mb-6">
               ⚡
             </div>
@@ -411,15 +452,17 @@
             <p class="text-slate-300 text-sm leading-relaxed mb-6">
               운동 능력은 신체에서만 결정되지 않습니다. 집중력, 반응속도, 자기조절 능력 등 뇌의 기능과 신체 움직임을 연결하는 뇌과학 기반 스포츠 웰니스 프로그램입니다. 뇌파 분석과 다양한 신체 활동을 결합하여 개인의 브레인 퍼포먼스 향상을 지원합니다.
             </p>
+          </div>
+          <div class="program-card__aside">
             <ul class="text-xs text-slate-400 space-y-2.5 mb-8">
               <li class="flex items-center gap-2 text-slate-300"><span class="text-brand-gold font-bold">✓</span> 뇌파 기반 집중력 및 긴장 상태 분석</li>
               <li class="flex items-center gap-2 text-slate-300"><span class="text-brand-gold font-bold">✓</span> 반응속도 및 주의집중력 향상 훈련</li>
               <li class="flex items-center gap-2 text-slate-300"><span class="text-brand-gold font-bold">✓</span> 운동과 뉴로피드백을 결합한 브레인 트레이닝</li>
             </ul>
+            <a href="contact.html" class="block text-center py-3 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white font-medium text-xs transition">
+              프로그램 안내받기
+            </a>
           </div>
-          <a href="contact.html" class="block text-center py-3 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white font-medium text-xs transition">
-            프로그램 안내받기
-          </a>
         </div>
       </div>
 
@@ -579,7 +622,7 @@
       </div>
 
       <!-- 🎓 뇌교육상담사 전문가과정 (전문가 양성과정) -->
-      <div class="mt-10" data-program-group="expert" id="expert-course">
+      <div class="mt-8 md:mt-10" data-program-group="expert" id="expert-course">
         <div data-program-card="expert" class="relative overflow-hidden rounded-3xl border border-brand-gold/30 bg-gradient-to-br from-brand-card via-brand-navy to-brand-dark p-6 sm:p-8 md:p-10 card-glow">
           <div class="absolute -top-28 -right-24 w-80 h-80 bg-brand-gold/10 rounded-full blur-3xl pointer-events-none"></div>
           <div class="absolute -bottom-28 -left-24 w-80 h-80 bg-brand-accent/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -1048,7 +1091,7 @@
     </div>
   </section>
   <!-- 자주 묻는 질문 & 프로그램 안내 (FAQ) -->
-  <section id="faq" class="max-w-7xl mx-auto px-4 sm:px-6 pb-20 md:pb-28">
+  <section id="faq" class="max-w-7xl mx-auto px-6 pb-20 md:pb-28">
     <div class="rounded-3xl bg-brand-navy/60 border border-white/10 p-6 md:p-10">
       <div class="text-center max-w-3xl mx-auto mb-8">
         <div class="inline-block px-3 py-1 rounded-full bg-brand-gold/10 text-brand-gold text-[11px] font-bold tracking-[0.14em] mb-3">FAQ &amp; GUIDE</div>
