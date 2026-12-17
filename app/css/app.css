@@ -1038,6 +1038,19 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 .detail-cell span { display: block; font-size: 10px; color: var(--muted-2); }
 .detail-cell strong { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 700; line-height: 1.45; word-break: keep-all; }
 .detail-cell.is-wide { grid-column: 1 / -1; }
+/* 통합 보기 질병·복용약 수정 탭 (v2.0.55) */
+.md-pane { margin-top: 0; }
+.md-tabs { display: flex; gap: 4px; margin: 6px 0 0; padding: 4px; border-radius: 12px; background: var(--box); }
+.md-tab { flex: 1 1 0; min-height: 34px; padding: 0 10px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.md-tab.is-active { background: var(--white); color: var(--navy); box-shadow: 0 2px 8px rgba(7, 13, 30, 0.08); }
+.md-tab:focus-visible { outline: 2px solid var(--yellow); outline-offset: 1px; }
+.md-health-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.md-health-edit-btn { flex: 0 0 auto; padding: 2px 8px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--white); color: var(--navy); font-family: inherit; font-size: 10.5px; font-weight: 700; line-height: 1.5; cursor: pointer; }
+.md-health-edit-btn:hover { border-color: var(--yellow); }
+.md-health-form { margin-top: 12px; }
+.md-health-actions { display: flex; gap: 8px; margin-top: 16px; }
+.md-health-actions .btn { flex: 1 1 0; }
+.md-health-note { margin-top: 12px; }
 
 /* --------------------------------------------------------------- academy */
 .overview-card {
@@ -1411,7 +1424,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   box-shadow: 0 0 0 3px rgba(245, 184, 46, 0.18);
 }
 .field-hint { margin-top: 6px; font-size: 10.5px; color: var(--muted-2); line-height: 1.5; }
-/* 상담용 건강정보(질병·복용약) — '있음'일 때 나타나는 내용 입력칸 (v2.0.54) */
+/* 상담용 건강정보(질병·복용약) — '있음'일 때 나타나는 내용 입력칸 (v2.0.55) */
 .field .health-detail { margin-top: 8px; }
 /* 그리드 자식의 min-width:auto 때문에 iOS 에서 날짜 입력칸이 카드 밖으로 삐져나오던 문제 */
 .form-grid > * { min-width: 0; }
@@ -1889,7 +1902,7 @@ body.admin-mode #app-header { display: none; }
   color: var(--muted);
 }
 .data-table td strong { color: var(--navy); }
-/* 회원 목록 '상담 정보' 칸 — 질병·복용약 배지 + 요약 (v2.0.54) */
+/* 회원 목록 '상담 정보' 칸 — 질병·복용약 배지 + 요약 (v2.0.55) */
 .data-table td.health-cell { min-width: 128px; line-height: 1.75; }
 
 @media (max-width: 560px) {

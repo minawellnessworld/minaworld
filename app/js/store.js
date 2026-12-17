@@ -6,9 +6,9 @@
      · 프로그램·기수·쿠폰·기본 게시글만 시드로 보관
      · 개인 측정 데이터는 절대 임의 생성하지 않음 (빈 상태 표시)
    ===================================================================== */
-import { CONFIG, POINT_DEFAULTS, BRAIN_GAMES, brainGameMeta } from './config.js?v=2.0.54';
-import { ensureClient, clientSync, signedResultUrl } from './supabase.js?v=2.0.54';
-import { FALLBACK_PROGRAMS, FALLBACK_COHORTS, FALLBACK_COUPONS, FALLBACK_POSTS } from './catalog.js?v=2.0.54';
+import { CONFIG, POINT_DEFAULTS, BRAIN_GAMES, brainGameMeta } from './config.js?v=2.0.55';
+import { ensureClient, clientSync, signedResultUrl } from './supabase.js?v=2.0.55';
+import { FALLBACK_PROGRAMS, FALLBACK_COHORTS, FALLBACK_COUPONS, FALLBACK_POSTS } from './catalog.js?v=2.0.55';
 
 export var state = {
   mode: 'local',
@@ -115,7 +115,7 @@ export function isSyntheticPhoneEmail(email) {
   return /@phone\.minaworld\.co\.kr$/i.test(String(email || '').trim());
 }
 
-/* ------------------------------------------------- 생년월일 (v2.0.54)
+/* ------------------------------------------------- 생년월일 (v2.0.55)
    입력: 8자리 숫자(19910807) 또는 YYYY-MM-DD / YYYY.MM.DD
    저장: profiles.birth_date (date) → 'YYYY-MM-DD' */
 export function normalizeBirthDate(raw) {
@@ -155,7 +155,7 @@ export function formatBirthDate(raw) {
   return iso ? iso.replace(/-/g, '.') : '';
 }
 
-/* ------------------------------------ 상담용 건강정보 (v2.0.54)
+/* ------------------------------------ 상담용 건강정보 (v2.0.55)
    질병 유무·내용 / 복용 중인 약 유무·내용
    저장: profiles.has_disease (boolean, null = 미입력) · disease_detail (text)
          profiles.has_medication (boolean, null = 미입력) · medication_detail (text) */

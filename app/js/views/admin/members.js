@@ -1,15 +1,15 @@
 /* 관리자 → 회원 관리: 통합 상세 뷰(가입·프로그램·예약·결제·검사·훈련·상담) + 상태 관리 */
-import { ROLES, GRADES, PROFILE_STATUS, CHECK_TYPES, BOOKING_STATUS, POINT_REASONS } from '../../config.js?v=2.0.54';
+import { ROLES, GRADES, PROFILE_STATUS, CHECK_TYPES, BOOKING_STATUS, POINT_REASONS } from '../../config.js?v=2.0.55';
 import {
   state, listProfiles, adminUpdateProfile, listBookings, listResults, listSessions,
   listPayments, listNotes, listPackages, listOrganizations, friendlyError, getPointSettings, listPointTransactions,
-  formatBirthDate, healthSummary
-} from '../../store.js?v=2.0.54';
-import { listMembershipsForUser } from '../../store-org.js?v=2.0.54';
-import { logAudit } from '../../store-security.js?v=2.0.54';
+  formatBirthDate, healthSummary, parseHealthFlag, cleanHealthDetail, HEALTH_DETAIL_MAX
+} from '../../store.js?v=2.0.55';
+import { listMembershipsForUser } from '../../store-org.js?v=2.0.55';
+import { logAudit } from '../../store-security.js?v=2.0.55';
 import {
-  icon, esc, fmtKRW, fmtDate, fmtDateTime, toast, badge, openSheet, closeSheet, noticeBox, loadingBlock
-} from '../../ui.js?v=2.0.54';
+  icon, esc, fmtKRW, fmtDate, fmtDateTime, toast, badge, openSheet, closeSheet, noticeBox, loadingBlock, setBusy
+} from '../../ui.js?v=2.0.55';
 
 function opt(value, label, selected) {
   return '<option value="' + esc(value) + '"' + (selected === value ? ' selected' : '') + '>' + esc(label) + '</option>';
@@ -31,7 +31,7 @@ function emptyRow(cols, text) {
   return '<tr><td colspan="' + cols + '" class="table-empty">' + esc(text) + '</td></tr>';
 }
 
-/* ------------------------------------------------- 상담용 건강정보 (v2.0.54)
+/* ------------------------------------------------- 상담용 건강정보 (v2.0.55)
    관리자 목록·상세에서 질병·복용약을 배지 + 요약으로 보여 줍니다. */
 function healthBadge(summary) {
   if (summary === '-') return '<span class="muted small">미입력</span>';
@@ -45,6 +45,165 @@ function healthLine(label, has, detail) {
   var shortText = text.length > 24 ? text.slice(0, 24) + '…' : text;
   return '<span class="muted small">' + esc(label) + '</span> ' + healthBadge(summary) +
     (shortText ? ' <span class="muted small" title="' + esc(text) + '">' + esc(shortText) + '</span>' : '');
+}
+
+/* ------------------------------------------- 질병·복용약 수정 탭 (v2.0.55)
+   통합 보기 시트에서 관리자가 질병·복용약 정보를 직접 입력·수정합니다.
+   마이페이지(account.js)의 healthFieldHtml 과 같은 '없음/있음' 칩 라디오 구조를 씁니다. */
+function mdHealthFieldHtml(prefix, label, placeholder, has, detail) {
+  var yes = parseHealthFlag(has) === true;
+  return '<div class="field">' +
+    '<span class="field-label">' + esc(label) + '</span>' +
+    '<div class="chip-radio-group">' +
+      '<label class="chip-radio"><input type="radio" name="' + prefix + '" id="' + prefix + '-no" value="no"' + (yes ? '' : ' checked') + '><span>없음</span></label>' +
+      '<label class="chip-radio"><input type="radio" name="' + prefix + '" id="' + prefix + '-yes" value="yes"' + (yes ? ' checked' : '') + '><span>있음</span></label>' +
+    '</div>' +
+    '<input type="text" id="' + prefix + '-detail" class="health-detail' + (yes ? '' : ' is-hidden') + '" maxlength="' + HEALTH_DETAIL_MAX + '"' +
+      ' value="' + esc(yes ? (detail || '') : '') + '" placeholder="' + esc(placeholder) + '">' +
+  '</div>';
+}
+
+function mdHealthEditPaneHtml(profile) {
+  var p = profile || {};
+  return '<div class="md-pane is-hidden" data-md-pane="edit">' +
+    '<p class="muted small">상담 중 확인한 회원의 질병·복용약 정보를 관리자가 직접 입력·수정합니다. 저장한 내용은 회원의 마이페이지에도 표시됩니다.</p>' +
+    '<div class="md-health-form">' +
+      mdHealthFieldHtml('md-disease', '현재 앓고 있는 질병 · 진단 이력', '예: 고혈압, 불면증, 우울감 등', p.has_disease, p.disease_detail) +
+      mdHealthFieldHtml('md-medication', '현재 복용 중인 약', '예: 혈압약, 수면제, 영양제 등', p.has_medication, p.medication_detail) +
+      '<div class="md-health-actions">' +
+        '<button type="button" class="btn btn-primary" id="md-health-save">저장</button>' +
+        '<button type="button" class="btn btn-ghost" id="md-health-cancel">취소</button>' +
+      '</div>' +
+      '<div class="md-health-note">' + noticeBox('질병·복용약 정보는 상담 참고용으로만 쓰고 의료 진단·치료에 사용하지 않습니다. “없음”을 선택하면 상세 내용은 비워진 채로 저장됩니다.', 'neutral') + '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+/* 통합 보기 시트의 탭 전환 · 건강정보 저장 핸들러 */
+function bindMemberHealthEdit(body, profile) {
+  function showTab(name) {
+    var tabs = body.querySelectorAll('[data-md-tab]');
+    for (var t = 0; t < tabs.length; t++) {
+      var on = tabs[t].getAttribute('data-md-tab') === name;
+      tabs[t].classList.toggle('is-active', on);
+      tabs[t].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    var panes = body.querySelectorAll('[data-md-pane]');
+    for (var q = 0; q < panes.length; q++) {
+      panes[q].classList.toggle('is-hidden', panes[q].getAttribute('data-md-pane') !== name);
+    }
+    body.scrollTop = 0;
+  }
+
+  var tabButtons = body.querySelectorAll('[data-md-tab]');
+  for (var i = 0; i < tabButtons.length; i++) {
+    tabButtons[i].addEventListener('click', function () { showTab(this.getAttribute('data-md-tab')); });
+  }
+  var tabLinks = body.querySelectorAll('[data-md-tab-link]');
+  for (var j = 0; j < tabLinks.length; j++) {
+    tabLinks[j].addEventListener('click', function () { showTab(this.getAttribute('data-md-tab-link')); });
+  }
+
+  function bindToggle(name, detailSelector) {
+    var radios = body.querySelectorAll('input[name="' + name + '"]');
+    var detail = body.querySelector(detailSelector);
+    if (!detail) return;
+    for (var r = 0; r < radios.length; r++) {
+      radios[r].addEventListener('change', function () {
+        var isYes = this.checked && this.value === 'yes';
+        detail.classList.toggle('is-hidden', !isYes);
+        if (!isYes) detail.value = '';
+        else detail.focus();
+      });
+    }
+  }
+  bindToggle('md-disease', '#md-disease-detail');
+  bindToggle('md-medication', '#md-medication-detail');
+
+  function flagOn(name) {
+    var yes = body.querySelector('#' + name + '-yes');
+    return Boolean(yes && yes.checked);
+  }
+  function detailValue(selector) {
+    var input = body.querySelector(selector);
+    return input && !input.classList.contains('is-hidden') ? cleanHealthDetail(input.value, true) : '';
+  }
+  function fillForm() {
+    var diseaseYes = parseHealthFlag(profile.has_disease) === true;
+    var medicationYes = parseHealthFlag(profile.has_medication) === true;
+    var dNo = body.querySelector('#md-disease-no');
+    var dYes = body.querySelector('#md-disease-yes');
+    var dDetail = body.querySelector('#md-disease-detail');
+    if (dNo) dNo.checked = !diseaseYes;
+    if (dYes) dYes.checked = diseaseYes;
+    if (dDetail) {
+      dDetail.value = diseaseYes ? String(profile.disease_detail || '') : '';
+      dDetail.classList.toggle('is-hidden', !diseaseYes);
+    }
+    var mNo = body.querySelector('#md-medication-no');
+    var mYes = body.querySelector('#md-medication-yes');
+    var mDetail = body.querySelector('#md-medication-detail');
+    if (mNo) mNo.checked = !medicationYes;
+    if (mYes) mYes.checked = medicationYes;
+    if (mDetail) {
+      mDetail.value = medicationYes ? String(profile.medication_detail || '') : '';
+      mDetail.classList.toggle('is-hidden', !medicationYes);
+    }
+  }
+  fillForm();
+
+  var cancelBtn = body.querySelector('#md-health-cancel');
+  if (cancelBtn) cancelBtn.addEventListener('click', function () {
+    fillForm();
+    showTab('info');
+  });
+
+  var saveBtn = body.querySelector('#md-health-save');
+  if (!saveBtn) return;
+  saveBtn.addEventListener('click', async function () {
+    var hasDisease = flagOn('md-disease');
+    var hasMedication = flagOn('md-medication');
+    var patch = {
+      has_disease: hasDisease,
+      disease_detail: hasDisease ? detailValue('#md-disease-detail') : '',
+      has_medication: hasMedication,
+      medication_detail: hasMedication ? detailValue('#md-medication-detail') : ''
+    };
+    setBusy(saveBtn, true, '저장 중');
+    try {
+      var updated = await adminUpdateProfile(profile.id, patch);
+      var saved = updated || patch;
+      profile.has_disease = saved.has_disease !== undefined ? saved.has_disease : patch.has_disease;
+      profile.disease_detail = saved.disease_detail !== undefined ? saved.disease_detail : patch.disease_detail;
+      profile.has_medication = saved.has_medication !== undefined ? saved.has_medication : patch.has_medication;
+      profile.medication_detail = saved.medication_detail !== undefined ? saved.medication_detail : patch.medication_detail;
+
+      var dCell = body.querySelector('#md-health-disease');
+      if (dCell) dCell.textContent = healthSummary(profile.has_disease, profile.disease_detail);
+      var mCell = body.querySelector('#md-health-medication');
+      if (mCell) mCell.textContent = healthSummary(profile.has_medication, profile.medication_detail);
+
+      var rowCell = document.querySelector('[data-member-row="' + profile.id + '"] .health-cell');
+      if (rowCell) {
+        rowCell.innerHTML = healthLine('질병', profile.has_disease, profile.disease_detail) + '<br>' +
+          healthLine('복용약', profile.has_medication, profile.medication_detail);
+      }
+
+      await logAudit({
+        action: 'member_health_updated',
+        target_table: 'profiles',
+        target_id: profile.id,
+        detail: { has_disease: profile.has_disease, has_medication: profile.has_medication }
+      });
+      toast('질병·복용약 정보가 저장되었습니다.', 'success');
+      setBusy(saveBtn, false);
+      fillForm();
+      showTab('info');
+    } catch (err) {
+      toast(friendlyError(err), 'error');
+      setBusy(saveBtn, false);
+    }
+  });
 }
 
 export async function build(ctx) {
@@ -181,14 +340,14 @@ export async function build(ctx) {
       for (var d = 0; d < detailButtons.length; d++) {
         detailButtons[d].addEventListener('click', function () {
           var id = this.getAttribute('data-detail');
-          openMemberDetail(id, profileById(id), orgs);
+          openMemberDetail(id, profileById(id), orgs, writable);
         });
       }
     }
   };
 }
 
-async function openMemberDetail(userId, profile, orgs) {
+async function openMemberDetail(userId, profile, orgs, canEditHealth) {
   openSheet({
     title: profile ? (profile.full_name || '회원') : '회원 상세',
     subtitle: profile ? (formatBirthDate(profile.birth_date) || '생년월일 미입력') + ' · ' + (profile.phone || '휴대폰번호 미입력') : '',
@@ -228,13 +387,26 @@ async function openMemberDetail(userId, profile, orgs) {
         var myPointTxs = [];
         try { myPointTxs = await listPointTransactions(userId, 8); } catch (err) { myPointTxs = []; }
 
+        var canEditHealthForm = Boolean(canEditHealth && profile);
+        var healthEditBtn = canEditHealthForm
+          ? '<button type="button" class="md-health-edit-btn" data-md-tab-link="edit">수정</button>'
+          : '';
+        var mdTabsHtml = canEditHealthForm
+          ? '<div class="md-tabs" role="tablist" aria-label="회원 통합 보기 탭">' +
+              '<button type="button" class="md-tab is-active" data-md-tab="info" role="tab" aria-selected="true">기본 · 상담 정보</button>' +
+              '<button type="button" class="md-tab" data-md-tab="edit" role="tab" aria-selected="false">질병 · 복용약 수정</button>' +
+            '</div>'
+          : '';
+
         body.innerHTML =
+          mdTabsHtml +
+          '<div class="md-pane" data-md-pane="info">' +
           '<div class="detail-grid">' +
             '<div class="detail-cell"><span>이름</span><strong>' + esc(profile ? (profile.full_name || '-') : '-') + '</strong></div>' +
             '<div class="detail-cell"><span>생년월일</span><strong>' + esc(profile ? (formatBirthDate(profile.birth_date) || '-') : '-') + '</strong></div>' +
             '<div class="detail-cell"><span>휴대폰번호</span><strong>' + esc(profile ? (profile.phone || '-') : '-') + '</strong></div>' +
-            '<div class="detail-cell is-wide"><span>질병 유무 · 내용</span><strong>' + esc(profile ? healthSummary(profile.has_disease, profile.disease_detail) : '-') + '</strong></div>' +
-            '<div class="detail-cell is-wide"><span>복용 중인 약</span><strong>' + esc(profile ? healthSummary(profile.has_medication, profile.medication_detail) : '-') + '</strong></div>' +
+            '<div class="detail-cell is-wide"><div class="md-health-head"><span>질병 유무 · 내용</span>' + healthEditBtn + '</div><strong id="md-health-disease">' + esc(profile ? healthSummary(profile.has_disease, profile.disease_detail) : '-') + '</strong></div>' +
+            '<div class="detail-cell is-wide"><div class="md-health-head"><span>복용 중인 약</span>' + healthEditBtn + '</div><strong id="md-health-medication">' + esc(profile ? healthSummary(profile.has_medication, profile.medication_detail) : '-') + '</strong></div>' +
             '<div class="detail-cell"><span>가입일</span><strong>' + fmtDate(profile ? profile.created_at : '') + '</strong></div>' +
             '<div class="detail-cell"><span>권한</span><strong>' + esc(ROLES[profile ? profile.role : ''] || '') + '</strong></div>' +
             '<div class="detail-cell"><span>등급</span><strong>' + esc(profile ? profile.member_grade : '') + '</strong></div>' +
@@ -317,7 +489,11 @@ async function openMemberDetail(userId, profile, orgs) {
                   badge(m.status === 'approved' ? '소속 승인' : m.status === 'pending' ? '대기' : '거절', m.status === 'approved' ? 'green' : m.status === 'pending' ? 'yellow' : 'neutral') +
                   badge(m.share_brain_results ? '결과 공유' : '공유 안 함', m.share_brain_results ? 'green' : 'neutral') + '</div>';
               }).join('')
-            : '<p class="muted small">기관 소속이 없습니다.</p>');
+            : '<p class="muted small">기관 소속이 없습니다.</p>') +
+          '</div>' +
+          (canEditHealthForm ? mdHealthEditPaneHtml(profile) : '');
+
+        if (canEditHealthForm) bindMemberHealthEdit(body, profile);
       } catch (err) {
         body.innerHTML = noticeBox(friendlyError(err), 'warn');
       }

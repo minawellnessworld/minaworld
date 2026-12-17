@@ -7,12 +7,12 @@
    - supabase.auth.mfa TOTP 등록/검증/해제
    - withdraw_my_account() RPC
    ===================================================================== */
-import { CONSENT_VERSION } from './config.js?v=2.0.54';
+import { CONSENT_VERSION } from './config.js?v=2.0.55';
 import {
   state, myOrgId, friendlyError, nowIso, todayStr,
   localRows, localInsertRow, refreshProfile, signOut, passwordIssue
-} from './store.js?v=2.0.54';
-import { clientSync, listTotpFactors, assuranceLevel } from './supabase.js?v=2.0.54';
+} from './store.js?v=2.0.55';
+import { clientSync, listTotpFactors, assuranceLevel } from './supabase.js?v=2.0.55';
 
 function live() { return state.mode === 'live'; }
 
@@ -333,6 +333,7 @@ export function auditActionLabel(action) {
   var map = {
     member_status_changed: '회원 상태 변경',
     member_role_changed: '회원 권한 변경',
+    member_health_updated: '회원 건강정보 수정',
     booking_created_admin: '관리자 예약 등록',
     booking_status_changed: '예약 상태 변경',
     booking_payment_changed: '결제 상태 변경',
