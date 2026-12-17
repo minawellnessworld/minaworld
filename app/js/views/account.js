@@ -6,18 +6,19 @@ import {
   listCoupons, validateCoupon, listNotifications, markNotificationRead, isStaff, isOrgWorker,
   getPointSettings, listPointTransactions,
   friendlyError, passwordIssue, isValidMobilePhone, formatPhone, isSyntheticPhoneEmail,
-  normalizeBirthDate, birthDateIssue, formatBirthDate
-} from '../store.js?v=2.0.53';
-import { listMyMemberships, setShareBrainResults, requestOrgMembership, listOrganizationsFiltered } from '../store-org.js?v=2.0.53';
-import { CONSENT_ITEMS, CONSENT_LABELS, ROLES, PRIVACY_POLICY, privacyPolicyHtml, POINT_REASONS } from '../config.js?v=2.0.53';
+  normalizeBirthDate, birthDateIssue, formatBirthDate,
+  parseHealthFlag, cleanHealthDetail, healthSummary, HEALTH_DETAIL_MAX
+} from '../store.js?v=2.0.54';
+import { listMyMemberships, setShareBrainResults, requestOrgMembership, listOrganizationsFiltered } from '../store-org.js?v=2.0.54';
+import { CONSENT_ITEMS, CONSENT_LABELS, ROLES, PRIVACY_POLICY, privacyPolicyHtml, POINT_REASONS } from '../config.js?v=2.0.54';
 import {
   recordConsents, listMyConsents, changeMyPassword, withdrawMyAccount, logAudit
-} from '../store-security.js?v=2.0.53';
+} from '../store-security.js?v=2.0.54';
 import {
   icon, esc, fmtKRW, fmtDate, fmtDateTime, toast, emptyState, noticeBox, sectionHead,
   badge, openSheet, closeSheet, setBusy, go, timeAgo, paymentStatusTone, confirmDialog
-} from '../ui.js?v=2.0.53';
-import { bookingItemHtml, bindBookingActions } from '../booking.js?v=2.0.53';
+} from '../ui.js?v=2.0.54';
+import { bookingItemHtml, bindBookingActions } from '../booking.js?v=2.0.54';
 
 var GRADE_ORDER = ['Welcome', 'Mind', 'Neuro', 'Alignment'];
 var GRADE_DESC = {
@@ -26,6 +27,45 @@ var GRADE_DESC = {
   Neuro: '뉴로피드백 루틴 진행 회원',
   Alignment: '정기 관리 · 최상위 정렬 등급'
 };
+
+/* --------------------------------------------------- 상담용 건강정보 (v2.0.54)
+   질병·복용약 '없음/있음' 라디오를 고르면 '있음'일 때만 내용 칸이 보입니다. */
+function healthFieldHtml(prefix, label, placeholder, has, detail) {
+  var yes = has === true;
+  return '<div class="field">' +
+    '<span class="field-label">' + esc(label) + '</span>' +
+    '<div class="chip-radio-group">' +
+      '<label class="chip-radio"><input type="radio" name="' + prefix + '" id="' + prefix + '-no" value="no"' + (yes ? '' : ' checked') + '><span>없음</span></label>' +
+      '<label class="chip-radio"><input type="radio" name="' + prefix + '" id="' + prefix + '-yes" value="yes"' + (yes ? ' checked' : '') + '><span>있음</span></label>' +
+    '</div>' +
+    '<input type="text" id="' + prefix + '-detail" class="health-detail' + (yes ? '' : ' is-hidden') + '" maxlength="' + HEALTH_DETAIL_MAX + '"' +
+      ' value="' + esc(yes ? (detail || '') : '') + '" placeholder="' + esc(placeholder) + '">' +
+  '</div>';
+}
+
+function bindHealthToggle(el, name, detailSelector) {
+  var boxes = el.querySelectorAll('input[name="' + name + '"]');
+  var detail = el.querySelector(detailSelector);
+  if (!boxes.length || !detail) return;
+  for (var i = 0; i < boxes.length; i++) {
+    boxes[i].addEventListener('change', function () {
+      var isYes = this.value === 'yes' && this.checked;
+      detail.classList.toggle('is-hidden', !isYes);
+      if (!isYes) detail.value = '';
+      else detail.focus();
+    });
+  }
+}
+
+function readHealthFlag(el, name) {
+  var yes = el.querySelector('#' + name + '-yes');
+  return Boolean(yes && yes.checked);
+}
+
+function readHealthDetail(el, selector) {
+  var input = el.querySelector(selector);
+  return input && !input.classList.contains('is-hidden') ? cleanHealthDetail(input.value, true) : '';
+}
 
 function consentCheckboxes(prefix) {
   return CONSENT_ITEMS.map(function (item) {
@@ -58,7 +98,7 @@ function authView(ctx) {
       '<header class="page-head">' +
         '<span class="page-eyebrow">' + icon('user', 16) + ' MY ACCOUNT</span>' +
         '<h1 class="page-title">MINA WORLD<br>시작하기</h1>' +
-        '<p class="page-desc">이름, 생년월일, 휴대폰 번호, 비밀번호만 입력하고 바로 시작하세요. (기존 회원은 이메일 로그인 가능)</p>' +
+        '<p class="page-desc">이름, 생년월일, 휴대폰 번호, 비밀번호로 바로 시작하세요. 상담에 도움이 되는 질병·복용약 정보는 선택으로 입력할 수 있습니다. (기존 회원은 이메일 로그인 가능)</p>' +
       '</header>' +
 
       '<section class="section">' +
@@ -85,6 +125,9 @@ function authView(ctx) {
             '<input type="tel" id="signup-phone" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required></label>' +
           '<label class="field"><span class="field-label">비밀번호 (8자 이상 · 영문+숫자 포함)</span>' +
             '<input type="password" id="signup-password" autocomplete="new-password" placeholder="영문+숫자 조합 8자 이상" required></label>' +
+          healthFieldHtml('signup-disease', '현재 앓고 있는 질병 · 진단 이력', '예: 고혈압, 불면증, 우울감 등', false, '') +
+          healthFieldHtml('signup-medication', '현재 복용 중인 약', '예: 혈압약, 수면제, 영양제 등', false, '') +
+          '<p class="field-hint">질병·복용약 정보는 상담 참고용으로만 사용하며, 의료 진단·치료를 대체하지 않습니다. 가입 후 마이페이지에서 언제든 수정할 수 있습니다.</p>' +
           '<div class="consent-group">' +
             '<label class="consent-block">' +
               '<input type="checkbox" id="signup-agree-all">' +
@@ -93,7 +136,7 @@ function authView(ctx) {
             consentCheckboxes('signup') +
           '</div>' +
           '<button type="button" class="btn btn-ghost btn-block btn-sm" id="signup-privacy">개인정보 처리방침 전문 보기</button>' +
-          '<p class="field-hint">이름 · 생년월일 · 휴대폰 번호 · 비밀번호만 입력하면 즉시 가입·로그인됩니다. 생년월일은 숫자 8자리(예: 19910807)로 입력해 주세요.</p>' +
+          '<p class="field-hint">이름 · 생년월일 · 휴대폰 번호 · 비밀번호와 상담 참고 정보만 입력하면 즉시 가입·로그인됩니다. 생년월일은 숫자 8자리(예: 19910807)로 입력해 주세요.</p>' +
           '<button type="submit" class="btn btn-primary btn-block" id="signup-submit">가입하고 시작하기</button>' +
         '</form>' +
 
@@ -173,6 +216,10 @@ function authView(ctx) {
         });
       }
 
+      /* 상담용 건강정보 — '있음'을 고를 때만 내용 입력칸을 보여 줍니다 (v2.0.54) */
+      bindHealthToggle(el, 'signup-disease', '#signup-disease-detail');
+      bindHealthToggle(el, 'signup-medication', '#signup-medication-detail');
+
       var signupForm = el.querySelector('#signup-form');
       signupForm.addEventListener('submit', async function (event) {
         event.preventDefault();
@@ -216,7 +263,11 @@ function authView(ctx) {
             fullName: signupName,
             birthDate: normalizeBirthDate(signupBirthValue),
             phone: signupPhone,
-            password: signupPassword
+            password: signupPassword,
+            hasDisease: readHealthFlag(el, 'signup-disease'),
+            diseaseDetail: readHealthDetail(el, '#signup-disease-detail'),
+            hasMedication: readHealthFlag(el, 'signup-medication'),
+            medicationDetail: readHealthDetail(el, '#signup-medication-detail')
           });
           if (result.needsConfirmation) {
             openSheet({
@@ -396,6 +447,14 @@ export async function render(ctx) {
       '<span class="badge badge-yellow">사용 가능</span></div>';
   }).join('');
 
+  /* 상담용 건강정보 — 한 번이라도 입력한 경우에만 상단에 요약을 보입니다 (v2.0.54) */
+  var myHasDisease = parseHealthFlag(profile.has_disease);
+  var myHasMedication = parseHealthFlag(profile.has_medication);
+  var healthHeadLine = (myHasDisease !== null || myHasMedication !== null)
+    ? '<p class="muted small">' + icon('shield', 13) + ' 질병 ' + esc(healthSummary(myHasDisease, profile.disease_detail)) +
+      ' · 복용약 ' + esc(healthSummary(myHasMedication, profile.medication_detail)) + '</p>'
+    : '';
+
   var gradeIndex = Math.max(0, GRADE_ORDER.indexOf(profile.member_grade || 'Welcome'));
   var gradePips = GRADE_ORDER.map(function (grade, index) {
     return '<div class="grade-pip' + (index <= gradeIndex ? ' is-on' : '') + '">' +
@@ -435,6 +494,7 @@ export async function render(ctx) {
         '<h1>' + esc(profile.full_name || '회원') + ' 님</h1>' +
         '<p class="muted small">' + esc(isSyntheticPhoneEmail(profile.email) ? (profile.phone ? formatPhone(profile.phone) : '휴대폰 간편가입 회원') : (profile.phone ? formatPhone(profile.phone) : (profile.email || ''))) +
           (profile.birth_date ? ' · 생년월일 ' + esc(formatBirthDate(profile.birth_date)) : '') + '</p>' +
+        healthHeadLine +
         '<div class="grade-row">' + badge(profile.member_grade || 'Welcome', 'navy') +
           (isStaff() || isOrgWorker() ? badge(ROLES[profile.role] || '', 'yellow') : badge('일반 회원', 'neutral')) +
         '</div>' +
@@ -512,6 +572,9 @@ export async function render(ctx) {
         '<label class="field"><span class="field-label">이름</span><input type="text" id="profile-name" value="' + esc(profile.full_name || '') + '"></label>' +
         '<label class="field"><span class="field-label">생년월일 (8자리)</span><input type="text" id="profile-birth" inputmode="numeric" autocomplete="bday" maxlength="8" value="' + esc(profile.birth_date ? String(profile.birth_date).replace(/[^0-9]/g, '').slice(0, 8) : '') + '" placeholder="예: 19910807"></label>' +
         '<label class="field"><span class="field-label">휴대폰 번호</span><input type="tel" id="profile-phone" value="' + esc(profile.phone || '') + '" placeholder="010-0000-0000"></label>' +
+        healthFieldHtml('profile-disease', '현재 앓고 있는 질병 · 진단 이력', '예: 고혈압, 불면증, 우울감 등', myHasDisease, profile.disease_detail) +
+        healthFieldHtml('profile-medication', '현재 복용 중인 약', '예: 혈압약, 수면제, 영양제 등', myHasMedication, profile.medication_detail) +
+        '<p class="field-hint">질병·복용약 정보는 상담 참고용으로만 사용하며, 의료 진단·치료를 대체하지 않습니다.</p>' +
         '<button type="button" class="btn btn-ghost btn-block btn-sm" id="profile-save">정보 저장</button>' +
       '</div>' +
     '</section>' +
@@ -611,6 +674,8 @@ export async function render(ctx) {
 
       var saveBtn = el.querySelector('#profile-save');
       if (saveBtn) {
+        bindHealthToggle(el, 'profile-disease', '#profile-disease-detail');
+        bindHealthToggle(el, 'profile-medication', '#profile-medication-detail');
         saveBtn.addEventListener('click', async function () {
           var name = el.querySelector('#profile-name').value.trim();
           var phone = el.querySelector('#profile-phone').value.trim();
@@ -624,7 +689,15 @@ export async function render(ctx) {
           }
           setBusy(saveBtn, true, '저장 중');
           try {
-            await updateProfile({ full_name: name, phone: phone, birth_date: birthIso });
+            await updateProfile({
+              full_name: name,
+              phone: phone,
+              birth_date: birthIso,
+              has_disease: readHealthFlag(el, 'profile-disease'),
+              disease_detail: readHealthDetail(el, '#profile-disease-detail'),
+              has_medication: readHealthFlag(el, 'profile-medication'),
+              medication_detail: readHealthDetail(el, '#profile-medication-detail')
+            });
             toast('회원 정보가 저장되었습니다.', 'success');
             setBusy(saveBtn, false);
           } catch (err) {

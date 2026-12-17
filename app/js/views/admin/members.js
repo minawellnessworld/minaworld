@@ -1,15 +1,15 @@
 /* 관리자 → 회원 관리: 통합 상세 뷰(가입·프로그램·예약·결제·검사·훈련·상담) + 상태 관리 */
-import { ROLES, GRADES, PROFILE_STATUS, CHECK_TYPES, BOOKING_STATUS, POINT_REASONS } from '../../config.js?v=2.0.53';
+import { ROLES, GRADES, PROFILE_STATUS, CHECK_TYPES, BOOKING_STATUS, POINT_REASONS } from '../../config.js?v=2.0.54';
 import {
   state, listProfiles, adminUpdateProfile, listBookings, listResults, listSessions,
   listPayments, listNotes, listPackages, listOrganizations, friendlyError, getPointSettings, listPointTransactions,
-  formatBirthDate
-} from '../../store.js?v=2.0.53';
-import { listMembershipsForUser } from '../../store-org.js?v=2.0.53';
-import { logAudit } from '../../store-security.js?v=2.0.53';
+  formatBirthDate, healthSummary
+} from '../../store.js?v=2.0.54';
+import { listMembershipsForUser } from '../../store-org.js?v=2.0.54';
+import { logAudit } from '../../store-security.js?v=2.0.54';
 import {
   icon, esc, fmtKRW, fmtDate, fmtDateTime, toast, badge, openSheet, closeSheet, noticeBox, loadingBlock
-} from '../../ui.js?v=2.0.53';
+} from '../../ui.js?v=2.0.54';
 
 function opt(value, label, selected) {
   return '<option value="' + esc(value) + '"' + (selected === value ? ' selected' : '') + '>' + esc(label) + '</option>';
@@ -29,6 +29,22 @@ function table(headers, rows) {
 
 function emptyRow(cols, text) {
   return '<tr><td colspan="' + cols + '" class="table-empty">' + esc(text) + '</td></tr>';
+}
+
+/* ------------------------------------------------- 상담용 건강정보 (v2.0.54)
+   관리자 목록·상세에서 질병·복용약을 배지 + 요약으로 보여 줍니다. */
+function healthBadge(summary) {
+  if (summary === '-') return '<span class="muted small">미입력</span>';
+  if (summary === '없음') return badge('없음', 'neutral');
+  return badge('있음', 'yellow');
+}
+
+function healthLine(label, has, detail) {
+  var summary = healthSummary(has, detail);
+  var text = summary.indexOf('있음 · ') === 0 ? summary.slice('있음 · '.length) : '';
+  var shortText = text.length > 24 ? text.slice(0, 24) + '…' : text;
+  return '<span class="muted small">' + esc(label) + '</span> ' + healthBadge(summary) +
+    (shortText ? ' <span class="muted small" title="' + esc(text) + '">' + esc(shortText) + '</span>' : '');
 }
 
 export async function build(ctx) {
@@ -72,11 +88,13 @@ export async function build(ctx) {
       '<td><strong>' + esc(p.full_name || '-') + '</strong>' +
         '<br><span class="muted small">생년월일 ' + esc(formatBirthDate(p.birth_date) || '-') + '</span>' +
         '<br><span class="muted small">' + esc(p.phone || '-') + '</span></td>' +
+      '<td class="health-cell">' +
+        healthLine('질병', p.has_disease, p.disease_detail) + '<br>' +
+        healthLine('복용약', p.has_medication, p.medication_detail) + '</td>' +
       '<td>' + (writable
         ? '<select data-role="' + esc(p.id) + '">' + Object.keys(ROLES).map(function (role) { return opt(role, ROLES[role], p.role); }).join('') + '</select>'
         : esc(ROLES[p.role] || p.role || '')) +
-        (p.staff_role ? '<br><span class="muted small">' + esc(p.staff_role) + '</span>' : '') + '</td>' +
-      '<td>' + (writable
+        (p.staff_role ? '<br><span class="muted small">' + esc(p.staff_role) + '</span>' : '') + '</td>' +      '<td>' + (writable
         ? '<select data-grade="' + esc(p.id) + '">' + Object.keys(GRADES).map(function (g) { return opt(g, g, p.member_grade); }).join('') + '</select>'
         : esc(p.member_grade || '')) + '</td>' +
       '<td>' + (writable
@@ -102,10 +120,11 @@ export async function build(ctx) {
     '</div>' +
     '<section class="admin-section">' +
       '<div class="admin-toolbar">' +
-        '<input type="search" id="member-search" placeholder="이름 · 생년월일 · 휴대폰번호 검색">' +
+        '<input type="search" id="member-search" placeholder="이름 · 생년월일 · 휴대폰번호 · 질병 · 복용약 검색">' +
         '<span class="muted small">총 ' + profiles.length + '명</span>' +
       '</div>' +
-      table(['회원', '권한', '등급', '상태', '이용 이력', '가입일', ''], rows || emptyRow(7, '회원이 없습니다.')) +
+      table(['회원', '상담 정보', '권한', '등급', '상태', '이용 이력', '가입일', ''], rows || emptyRow(8, '회원이 없습니다.')) +
+      noticeBox('회원의 <strong>질병·복용약</strong>은 가입과 마이페이지에서 본인이 입력한 상담 참고 정보입니다(미입력은 화면에 미입력). 상담 시 참고용으로만 쓰고, 의료 진단·치료에 사용하지 않습니다.', 'neutral') +
       noticeBox('회원 상태를 <strong>이용 정지</strong>로 바꾸면 로그인 후 주요 기능 이용이 제한됩니다. <strong>탈퇴</strong>는 회원이 직접 탈퇴 RPC로 처리하며 개인정보가 비식별화됩니다.', 'neutral') +
     '</section>';
 
@@ -214,6 +233,8 @@ async function openMemberDetail(userId, profile, orgs) {
             '<div class="detail-cell"><span>이름</span><strong>' + esc(profile ? (profile.full_name || '-') : '-') + '</strong></div>' +
             '<div class="detail-cell"><span>생년월일</span><strong>' + esc(profile ? (formatBirthDate(profile.birth_date) || '-') : '-') + '</strong></div>' +
             '<div class="detail-cell"><span>휴대폰번호</span><strong>' + esc(profile ? (profile.phone || '-') : '-') + '</strong></div>' +
+            '<div class="detail-cell is-wide"><span>질병 유무 · 내용</span><strong>' + esc(profile ? healthSummary(profile.has_disease, profile.disease_detail) : '-') + '</strong></div>' +
+            '<div class="detail-cell is-wide"><span>복용 중인 약</span><strong>' + esc(profile ? healthSummary(profile.has_medication, profile.medication_detail) : '-') + '</strong></div>' +
             '<div class="detail-cell"><span>가입일</span><strong>' + fmtDate(profile ? profile.created_at : '') + '</strong></div>' +
             '<div class="detail-cell"><span>권한</span><strong>' + esc(ROLES[profile ? profile.role : ''] || '') + '</strong></div>' +
             '<div class="detail-cell"><span>등급</span><strong>' + esc(profile ? profile.member_grade : '') + '</strong></div>' +

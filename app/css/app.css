@@ -1037,6 +1037,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 .detail-cell { padding: 11px; border-radius: 12px; background: var(--box); }
 .detail-cell span { display: block; font-size: 10px; color: var(--muted-2); }
 .detail-cell strong { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 700; line-height: 1.45; word-break: keep-all; }
+.detail-cell.is-wide { grid-column: 1 / -1; }
 
 /* --------------------------------------------------------------- academy */
 .overview-card {
@@ -1410,6 +1411,8 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   box-shadow: 0 0 0 3px rgba(245, 184, 46, 0.18);
 }
 .field-hint { margin-top: 6px; font-size: 10.5px; color: var(--muted-2); line-height: 1.5; }
+/* 상담용 건강정보(질병·복용약) — '있음'일 때 나타나는 내용 입력칸 (v2.0.54) */
+.field .health-detail { margin-top: 8px; }
 /* 그리드 자식의 min-width:auto 때문에 iOS 에서 날짜 입력칸이 카드 밖으로 삐져나오던 문제 */
 .form-grid > * { min-width: 0; }
 .form-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-top: 12px; }
@@ -1886,6 +1889,8 @@ body.admin-mode #app-header { display: none; }
   color: var(--muted);
 }
 .data-table td strong { color: var(--navy); }
+/* 회원 목록 '상담 정보' 칸 — 질병·복용약 배지 + 요약 (v2.0.54) */
+.data-table td.health-cell { min-width: 128px; line-height: 1.75; }
 
 @media (max-width: 560px) {
   .data-table { min-width: 480px; font-size: 11px; }

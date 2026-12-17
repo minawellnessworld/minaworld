@@ -4,7 +4,7 @@
 import {
   CHECK_TYPES, BOOKING_STATUS, BOOKING_PAYMENT_STATUS, PAYMENT_STATUS, ROLES, GRADES,
   COMMUNITY_CATEGORIES, ENROLLMENT_STATUS, categoryLabel, POINT_REASONS
-} from '../config.js?v=2.0.53';
+} from '../config.js?v=2.0.54';
 import {
   state, isAdmin, isStaff, listProfiles, listPackages, adminSavePackage, adminUpdatePackage, adminDeletePackage,
   listSessions, adminSaveSession, listAllPrograms, adminUpdateProgram,
@@ -13,22 +13,22 @@ import {
   listNotes, adminCreateNote, listPayments, adminSetPaymentStatus, friendlyError, todayStr,
   getPointSettings, adminUpdatePointSettings, adminAdjustPoints, listAllPointTransactions,
   formatBirthDate
-} from '../store.js?v=2.0.53';
+} from '../store.js?v=2.0.54';
 import {
   icon, esc, fmtKRW, fmtDate, fmtDateTime, toast, emptyState, noticeBox, badge,
   openSheet, closeSheet, confirmDialog, setBusy, go
-} from '../ui.js?v=2.0.53';
-import { logAudit } from '../store-security.js?v=2.0.53';
-import * as OverviewTab from './admin/overview.js?v=2.0.53';
-import * as BookingsTab from './admin/bookings.js?v=2.0.53';
-import * as MembersTab from './admin/members.js?v=2.0.53';
-import * as ResultsTab from './admin/results.js?v=2.0.53';
-import * as ContentTab from './admin/content.js?v=2.0.53';
-import * as OrgsTab from './admin/orgs.js?v=2.0.53';
-import * as SettlementsTab from './admin/settlements.js?v=2.0.53';
-import * as AuditTab from './admin/audit.js?v=2.0.53';
-import * as SecurityTab from './admin/security.js?v=2.0.53';
-import { captureSectionHtml, bindNeuroCapture } from './admin/neuro-capture.js?v=2.0.53';
+} from '../ui.js?v=2.0.54';
+import { logAudit } from '../store-security.js?v=2.0.54';
+import * as OverviewTab from './admin/overview.js?v=2.0.54';
+import * as BookingsTab from './admin/bookings.js?v=2.0.54';
+import * as MembersTab from './admin/members.js?v=2.0.54';
+import * as ResultsTab from './admin/results.js?v=2.0.54';
+import * as ContentTab from './admin/content.js?v=2.0.54';
+import * as OrgsTab from './admin/orgs.js?v=2.0.54';
+import * as SettlementsTab from './admin/settlements.js?v=2.0.54';
+import * as AuditTab from './admin/audit.js?v=2.0.54';
+import * as SecurityTab from './admin/security.js?v=2.0.54';
+import { captureSectionHtml, bindNeuroCapture } from './admin/neuro-capture.js?v=2.0.54';
 
 var TABS = [
   { id: 'overview', label: '운영 요약', ico: 'chart' },
@@ -52,7 +52,7 @@ function opt(value, label, selected) {
   return '<option value="' + esc(value) + '"' + (selected === value ? ' selected' : '') + '>' + esc(label) + '</option>';
 }
 
-/* 관리자 화면 회원 인적사항 표시는 이름 · 생년월일 · 휴대폰 번호 3가지만 사용합니다 (v2.0.53). */
+/* 관리자 화면 회원 인적사항 표시는 이름 · 생년월일 · 휴대폰 번호 3가지만 사용합니다 (v2.0.54). */
 function memberInfoLabel(p) {
   if (!p) return '';
   var birth = formatBirthDate(p.birth_date) || '-';

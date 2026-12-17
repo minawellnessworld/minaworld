@@ -6,9 +6,9 @@
      · 프로그램·기수·쿠폰·기본 게시글만 시드로 보관
      · 개인 측정 데이터는 절대 임의 생성하지 않음 (빈 상태 표시)
    ===================================================================== */
-import { CONFIG, POINT_DEFAULTS, BRAIN_GAMES, brainGameMeta } from './config.js?v=2.0.53';
-import { ensureClient, clientSync, signedResultUrl } from './supabase.js?v=2.0.53';
-import { FALLBACK_PROGRAMS, FALLBACK_COHORTS, FALLBACK_COUPONS, FALLBACK_POSTS } from './catalog.js?v=2.0.53';
+import { CONFIG, POINT_DEFAULTS, BRAIN_GAMES, brainGameMeta } from './config.js?v=2.0.54';
+import { ensureClient, clientSync, signedResultUrl } from './supabase.js?v=2.0.54';
+import { FALLBACK_PROGRAMS, FALLBACK_COHORTS, FALLBACK_COUPONS, FALLBACK_POSTS } from './catalog.js?v=2.0.54';
 
 export var state = {
   mode: 'local',
@@ -115,7 +115,7 @@ export function isSyntheticPhoneEmail(email) {
   return /@phone\.minaworld\.co\.kr$/i.test(String(email || '').trim());
 }
 
-/* ------------------------------------------------- 생년월일 (v2.0.53)
+/* ------------------------------------------------- 생년월일 (v2.0.54)
    입력: 8자리 숫자(19910807) 또는 YYYY-MM-DD / YYYY.MM.DD
    저장: profiles.birth_date (date) → 'YYYY-MM-DD' */
 export function normalizeBirthDate(raw) {
@@ -153,6 +153,38 @@ export function birthDateIssue(raw) {
 export function formatBirthDate(raw) {
   var iso = normalizeBirthDate(raw);
   return iso ? iso.replace(/-/g, '.') : '';
+}
+
+/* ------------------------------------ 상담용 건강정보 (v2.0.54)
+   질병 유무·내용 / 복용 중인 약 유무·내용
+   저장: profiles.has_disease (boolean, null = 미입력) · disease_detail (text)
+         profiles.has_medication (boolean, null = 미입력) · medication_detail (text) */
+export var HEALTH_DETAIL_MAX = 200;
+
+/* 'yes'/'no' · true/false · '있음'/'없음' 을 boolean 으로, 판단할 수 없으면 null */
+export function parseHealthFlag(value) {
+  if (value === true || value === false) return value;
+  if (value === null || value === undefined) return null;
+  var v = String(value).trim().toLowerCase();
+  if (v === 'true' || v === 'yes' || v === 'y' || v === '1' || v === '있음') return true;
+  if (v === 'false' || v === 'no' || v === 'n' || v === '0' || v === '없음') return false;
+  return null;
+}
+
+/* 있음일 때만 내용을 남기고, 없음·미입력이면 빈 문자열로 정리합니다. */
+export function cleanHealthDetail(raw, flag) {
+  if (parseHealthFlag(flag) !== true) return '';
+  var text = String(raw || '').replace(/\s+/g, ' ').trim();
+  return text.slice(0, HEALTH_DETAIL_MAX);
+}
+
+/* 관리자 화면 표시용 요약: '있음 · 불면증' / '없음' / 미입력은 '-' */
+export function healthSummary(has, detail) {
+  var flag = parseHealthFlag(has);
+  if (flag === null) return '-';
+  if (!flag) return '없음';
+  var text = String(detail || '').trim();
+  return text ? '있음 · ' + text : '있음';
 }
 
 /* ---------------------------------------------------------------- utils */
@@ -490,6 +522,10 @@ export async function signUp(payload) {
     var bIssue = birthDateIssue(rawBirth);
     if (bIssue) throw new Error(bIssue);
   }
+  var hasDisease = parseHealthFlag(payload.hasDisease !== undefined ? payload.hasDisease : payload.has_disease);
+  var diseaseDetail = cleanHealthDetail(payload.diseaseDetail !== undefined ? payload.diseaseDetail : payload.disease_detail, hasDisease);
+  var hasMedication = parseHealthFlag(payload.hasMedication !== undefined ? payload.hasMedication : payload.has_medication);
+  var medicationDetail = cleanHealthDetail(payload.medicationDetail !== undefined ? payload.medicationDetail : payload.medication_detail, hasMedication);
 
   if (!mail) {
     if (!isValidMobilePhone(rawPhone)) {
@@ -510,7 +546,17 @@ export async function signUp(payload) {
     var res = await clientSync().auth.signUp({
       email: mail,
       password: password,
-      options: { data: { full_name: fullName, phone: phoneFormatted, birth_date: birthDate || null } }
+      options: {
+        data: {
+          full_name: fullName,
+          phone: phoneFormatted,
+          birth_date: birthDate || null,
+          has_disease: hasDisease,
+          disease_detail: diseaseDetail,
+          has_medication: hasMedication,
+          medication_detail: medicationDetail
+        }
+      }
     });
     if (res.error) throw new Error(friendlyError(res.error));
     if (!res.data.session) {
@@ -534,6 +580,10 @@ export async function signUp(payload) {
     full_name: fullName,
     phone: phoneFormatted,
     birth_date: birthDate || null,
+    has_disease: hasDisease,
+    disease_detail: diseaseDetail,
+    has_medication: hasMedication,
+    medication_detail: medicationDetail,
     role: isOwner ? 'admin' : 'member',
     member_grade: isOwner ? 'Alignment' : 'Welcome',
     goals: [],
