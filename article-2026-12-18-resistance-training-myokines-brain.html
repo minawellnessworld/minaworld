@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TTMVKBHNZM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-TTMVKBHNZM');
+  </script>
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  <script>
+    if (location.protocol === 'http:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+      location.replace(location.href.replace('http:', 'https:'));
+    }
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>러닝 말고 근력 운동도 뇌를 바꿀까 — 근육이 보내는 화학 신호(마이오카인·젖산)와 실행기능의 뇌과학 | 하루 한 스푼, 뇌과학 - MINA Wellness World</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+  <meta name="description" content="근력 운동이 뇌에 신호를 보내는 경로를 연구로 따라간 글입니다. 근육이 수축할 때 분비되는 마이오카인과 젖산·IGF-1·키누레닌 연구, 악력과 인지를 본 16개 코호트 18만 명 메타분석, 하지 근력이 10년 뒤 인지를 예측한 쌍둥이 연구, 주 1~2회 저항성 운동 무작위 대조 연구의 실행기능 변화, 급성 효과 메타분석까지 실제 수치와 한계를 함께 정리했습니다. 이마 뇌파로 볼 수 있는 것과 없는 것, 주 2회 실전 근력 루틴 4단계도 담았습니다." />
+  <meta name="keywords" content="근력 운동, 저항성 운동, 근육-뇌 축, muscle-brain axis, 마이오카인, myokine, 젖산, lactate, 카텝신 B, IGF-1, 키누레닌, 악력, 하지 근력, 실행기능, 인지 기능, 뇌파측정, FP1, FP2, 뉴로피드백, 뉴로웰니스, 미나월드" />
+  <meta name="robots" content="index, follow" />
+  <meta name="google-site-verification" content="Vi6kKPe24ViYvS4NbUpW02Nco_04PP_qHLX9UmNT3QM" />
+  <meta name="naver-site-verification" content="b397311e6eb26e5eec40f3994740c10e6a243a4a" />
+  <link rel="canonical" href="https://www.minaworld.co.kr/article-2026-12-18-resistance-training-myokines-brain.html" />
+  <meta property="og:site_name" content="MINA Wellness World" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.minaworld.co.kr/article-2026-12-18-resistance-training-myokines-brain.html" />
+  <meta property="og:title" content="러닝 말고 근력 운동도 뇌를 바꿀까 — 근육이 보내는 화학 신호(마이오카인·젖산)와 실행기능의 뇌과학 | 하루 한 스푼, 뇌과학 - MINA Wellness World" />
+  <meta property="og:description" content="근력 운동이 뇌에 신호를 보내는 경로를 연구로 따라간 글입니다. 근육이 수축할 때 분비되는 마이오카인과 젖산·IGF-1·키누레닌 연구, 악력과 인지를 본 16개 코호트 18만 명 메타분석, 하지 근력이 10년 뒤 인지를 예측한 쌍둥이 연구, 주 1~2회 저항성 운동 무작위 대조 연구의 실행기능 변화, 급성 효과 메타분석까지 실제 수치와 한계를 함께 정리했습니다. 이마 뇌파로 볼 수 있는 것과 없는 것, 주 2회 실전 근력 루틴 4단계도 담았습니다." />
+  <meta property="og:image" content="https://www.minaworld.co.kr/assets/og-mina-logo.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.minaworld.co.kr/assets/og-mina-logo.png" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts & Pretendard -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', 'sans-serif'],
+            serif: ['Cinzel', 'serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#070D1E',
+              navy: '#0B1633',
+              card: '#122046',
+              accent: '#FF7E95',
+              accentHover: '#FF607D',
+              gold: '#E5C07B',
+              mint: '#3CD070',
+              blue: '#4A90E2',
+              purple: '#A855F7'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #070D1E;
+      color: #E2E8F0;
+      font-family: 'Pretendard', sans-serif;
+    }
+    .card-glow {
+      box-shadow: 0 10px 30px -10px rgba(11, 22, 51, 0.7);
+    }
+    #reading-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(to right, #4A90E2, #22D3EE, #3CD070);
+      width: 0%;
+      z-index: 100;
+      transition: width 0.1s ease-out;
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col justify-between selection:bg-brand-accent selection:text-white">
+
+  <!-- 상단 읽기 진행률 바 -->
+  <div id="reading-bar"></div>
+
+  <!-- 헤더 / 내비게이션 바 -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-brand-dark/85 border-b border-white/10 transition-all">
+    <div class="max-w-5xl mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <span class="font-serif font-bold text-xl tracking-wider text-white group-hover:text-brand-accent transition">MINA</span>
+        <span class="text-xs uppercase tracking-widest text-brand-accent font-semibold">Wellness World</span>
+      </a>
+
+      <div class="flex items-center gap-4 text-xs font-semibold">
+        <a href="community.html" class="hidden sm:inline-flex items-center gap-1.5 text-slate-300 hover:text-white px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition">
+          <span>📚 하루 한 스푼 뇌과학 목록</span>
+        </a>
+        <a href="index.html" class="inline-flex items-center gap-1 text-slate-300 hover:text-brand-accent transition">
+          <span>← 메인 홈으로</span>
+        </a>
+        <a href="contact.html" class="px-4 py-2 rounded-full bg-brand-accent hover:bg-brand-accentHover text-white shadow-md shadow-brand-accent/20 transition">
+          상담/제휴 문의
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 아티클 본문 영역 -->
+  <main class="max-w-4xl mx-auto px-6 py-12 md:py-16 w-full">
+
+    <!-- 빵부스러기 내비게이션 -->
+    <nav class="flex items-center gap-2 text-xs text-slate-400 mb-8 overflow-x-auto no-scrollbar">
+      <a href="index.html" class="hover:text-white transition">홈</a>
+      <span>/</span>
+      <a href="community.html" class="hover:text-white transition">하루 한 스푼, 뇌과학</a>
+      <span>/</span>
+      <span class="text-brand-gold font-medium">금요일 · 근력 운동과 근육-뇌 축</span>
+    </nav>
+
+    <!-- 아티클 헤더 -->
+    <header class="mb-12">
+      <div class="flex flex-wrap items-center gap-3 mb-4 text-xs">
+        <span class="px-3 py-1 rounded-full font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30">금요일 · 운동·움직임·신경영양</span>
+        <span class="text-slate-400">2026.12.18</span>
+        <span class="text-slate-500">·</span>
+        <span class="text-slate-400">24분 완독</span>
+      </div>
+
+      <h1 class="text-3xl md:text-5xl font-extrabold text-white leading-tight mb-4 tracking-tight" style="word-break: keep-all;">
+        러닝&nbsp;말고 근력&nbsp;운동도 뇌를&nbsp;바꿀까 — <span style="white-space: nowrap;">근육이&nbsp;보내는&nbsp;화학&nbsp;신호(마이오카인·젖산)와</span> 실행기능의&nbsp;뇌과학
+      </h1>
+
+      <p class="text-base md:text-xl text-slate-300 font-medium leading-relaxed mb-8" style="word-break: keep-all;">
+        근육은 무게를 드는 도구가 아니라 신호를 보내는 기관이라는 연구들을 정리했습니다. 수축하는 근육이 혈액으로 내보내는 마이오카인, 운동 중에 만들어져 뇌까지 건너가는 젖산, 근육이 키누레닌을 다른 물질로 바꿔 버리는 경로, 저항성 운동 후 혈중 IGF-1이 오른 33개 무작위 대조 연구 메타분석까지 담았습니다. 악력과 인지를 본 16개 코호트 18만 명의 관찰 연구, 하지 근력이 10년 뒤 인지 변화를 예측한 324명 쌍둥이 연구, 주 1~2회 근력 운동을 6~12개월 한 무작위 대조 연구의 실행기능 수치, 그리고 '급성 효과'가 늘 나오지는 않는다는 반대 결과까지 함께 정리했습니다. 이마 뇌파로 무엇을 볼 수 없고 무엇을 볼 수 있는지, 주 2회 실전 루틴 4단계도 담았습니다.
+      </p>
+
+      <!-- 작성자 정보 -->
+      <div class="flex items-center gap-4 py-4 px-5 rounded-2xl bg-brand-card/70 border border-white/10">
+        <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-brand-gold to-brand-accent flex items-center justify-center text-lg font-bold text-white shadow-md">
+          M
+        </div>
+        <div>
+          <div class="text-sm font-bold text-white flex items-center gap-2">
+            이미나 대표
+            <span class="text-[11px] font-normal text-slate-400">| 뇌교육상담사 · MINA Wellness World</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-0.5">
+            뇌과학 기반 뉴로웰니스 솔루션으로 건강한 뇌 컨디션을 함께 만듭니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- 핵심 요약 콜아웃 박스 -->
+      <div class="mt-8 p-6 rounded-2xl bg-brand-navy border-l-4 border-brand-gold border-r border-t border-b border-white/10 card-glow">
+        <div class="flex items-center gap-2 text-brand-gold font-bold text-xs uppercase tracking-wider mb-2">
+          <span>💡 30초 핵심 요약 (Executive Summary)</span>
+        </div>
+        <p class="text-sm text-slate-200 leading-relaxed">
+          근육은 움직이는 부품이 아니라 <strong class="text-white">신호를 내보내는 기관</strong>입니다. 수축할 때 수백 종의 펩타이드(마이오카인)를 혈액으로 보내고, 그중 일부는 뇌에 닿습니다. 쥐 실험에서는 <strong class="text-white">달리기가 해마의 젖산을 조금 올리고</strong>, 젖산을 주입하면 해마 BDNF가 올라 학습·기억이 좋아졌습니다(엘 하예크 등 2019). 근육에서 나오는 <strong class="text-white">카텝신 B가 없으면 달리기의 신경발생·공간기억 효과가 사라졌고</strong>(문 등 2016), 근육의 PGC-1α1은 스트레스 호르몬 경로의 키누레닌을 뇌로 못 가는 물질로 바꿔 버렸습니다(아구델로 등 2014). 사람에서는 <strong class="text-white">저항성 운동 후 혈중 IGF-1이 평균 10.34 ng/ml 올랐고</strong>(33개 무작위 대조 연구, 장 등 2020), 악력이 높은 쪽은 낮은 쪽보다 <strong class="text-white">치매 위험이 0.73배</strong>로 보고됐습니다(16개 코호트·18만 920명, 쿠누초르 등 2022). 다만 이 숫자들은 <strong class="text-white">'근육이 좋으면 뇌가 좋아진다'는 인과 증명이 아닙니다</strong>. 인과에 가장 가까운 무작위 대조 연구에서는 <strong class="text-white">65~75세 여성 155명이 12개월 근력 운동 후 Stroop 과제가 12.6%·10.9% 빨라졌고</strong>(대조군은 0.5% 느려짐, 리우-암브로즈 등 2010), 70~80세 경도인지장애 여성 86명은 6개월에 실행기능과 연합기억이 좋아졌습니다(나가마츠 등 2012). 그래서 오늘의 결론은 <strong class="text-white">주 2회, 큰 근육 2~3동작, 6~8회 2세트, 끝나고 5분 걷기와 그날 기분 기록</strong>입니다. 뇌파측정으로 마이오카인 농도나 근육량을 재지는 않습니다.
+        </p>
+      </div>
+
+      <!-- 상단 비의료 고지 (필수) -->
+      <div class="mt-4 p-5 rounded-2xl bg-brand-accent/10 border border-brand-accent/40">
+        <p class="text-xs text-slate-200 leading-relaxed">
+          ⚠️ <strong class="text-white">본 글은 뇌과학 연구 동향과 비의료 웰니스 훈련 정보를 안내하는 글입니다.</strong> 미나월드의 뇌파측정과 뉴로피드백은 의료기관의 <strong class="text-white">진단·치료를 대체하지 않는 비의료 두뇌 훈련·뇌 컨디션 관리 서비스</strong>입니다. 가슴 통증·호흡 곤란·어지럼이 있거나, 혈압·심장·관절·허리 질환으로 운동 제한을 들은 적이 있거나, 최근 수술을 받았다면 근력 운동을 시작하기 전에 진료가 먼저입니다. 이 글은 '근력이 약하면 뇌가 늙는다'는 공포를 전하는 글이 아니라, 연구가 어떤 숫자를 확인했고 어디까지 말할 수 있는지를 정리한 글입니다.
+        </p>
+      </div>
+    </header>
+
+    <!-- 상세 본문 -->
+    <article class="mb-16">
+      <div class="prose prose-invert max-w-none text-slate-300 space-y-8 text-base leading-relaxed">
+
+        <section class="space-y-4">
+          <h2 class="text-2xl font-bold text-white flex items-start gap-3 border-b border-white/10 pb-3">
+            <span class="text-brand-gold shrink-0">01.</span> <span>'유산소만 뇌에 좋다'는 말의 절반 — 근육은 사실 신호를 보내는 기관입니다</span>
+          </h2>
+          <p>
+            헬스장에서 스쿼트를 세 세트 하고 나면, 다리가 후들거리는데 머리는 이상하게 맑습니다. 반대로 러닝만 30분 뛰고 근력은 몇 달째 건너뛰고 있는데, 그 사실이 크게 신경 쓰이지 않는 날도 많습니다. 그리고 계단 몇 층을 오른 아침, 숨은 찼지만 오히려 머리가 덜 무거웠던 기억도 있습니다. 이 세 장면은 서로 다른 이야기를 하고 있는 것처럼 보입니다.
+          </p>
+          <p>
+            여기에 흔히 두 가지 설명이 따라붙습니다. 하나는 <strong class="text-white">"뇌에 좋은 건 유산소뿐"</strong>, 다른 하나는 <strong class="text-white">"근력 운동은 몸만 좋게 한다"</strong>입니다. 첫 번째는 절반만 맞습니다. 유산소 운동이 해마와 BDNF에 미치는 영향은 오래 연구됐고, 실제로 근거가 두껍습니다(자세한 내용은 <a href="article-exercise-bdnf.html" class="text-brand-blue hover:underline">러닝과 BDNF 편</a>). 두 번째는 <strong class="text-white">지난 10여 년 사이에 상당히 흔들렸습니다</strong>. 근육이 수축할 때 혈액으로 내보내는 물질들이 뇌에 직접 닿는다는 연구가 쌓였기 때문입니다.
+          </p>
+          <p>
+            오늘의 뼈대는 세 층입니다. <strong class="text-white">첫째 층</strong>은 근육이 보내는 분자 신호입니다. 젖산, 카텝신 B, IGF-1, 키누레닌 대사 같은 것들인데, <strong class="text-white">대부분 쥐·세포 실험</strong>이고 사람에서는 일부만 확인됐습니다. <strong class="text-white">둘째 층</strong>은 근력과 인지의 연결입니다. 악력·하지 근력이 인지 기능이나 치매 위험과 함께 움직인다는 <strong class="text-white">관찰 연구</strong>가 많고 표본도 큽니다. 다만 관찰 연구는 인과를 말하지 못합니다. <strong class="text-white">셋째 층</strong>이 가장 중요합니다. 근력 운동을 시키고 인지 검사를 다시 한 <strong class="text-white">무작위 대조 연구</strong>입니다. 표본은 작고 참가자가 주로 여성 노인에게 치우쳐 있지만, 이 층만이 "근력 운동을 하면 인지가 달라진다"는 문장에 가장 가깝습니다.
+          </p>
+          <p>
+            층을 구분하는 이유는 실용적입니다. 세 층을 하나로 뭉개면 <strong class="text-white">"근육만 키우면 뇌가 젊어진다"</strong>는 문장이 나옵니다. 지금 근거로는 그렇게 쓸 수 없습니다. 반대로 <strong class="text-white">"근력 운동은 몸만 위한 것"</strong>도 틀렸습니다. 지금 확인된 것은 <strong class="text-white">근육이 뇌로 가는 신호를 만들고, 그 신호를 만드는 조건(주 2회, 중강도 이상, 큰 근육)이 꽤 구체적</strong>이라는 사실입니다.
+          </p>
+
+          <div class="p-5 rounded-2xl bg-brand-navy border border-brand-blue/30 my-6">
+            <h4 class="text-sm font-bold text-cyan-300 mb-2">🧭 이 코너의 다른 운동 글과 층위 구분</h4>
+            <ul class="text-xs text-slate-300 leading-relaxed space-y-2 list-disc pl-5">
+              <li><strong class="text-white">11월 6일 · 러닝과 BDNF</strong> — 유산소 운동이 해마 신경세포와 BDNF를 어떻게 건드리는지. 오늘은 <strong class="text-white">근육이 내보내는 신호</strong>와 <strong class="text-white">저항성 운동</strong>입니다.</li>
+              <li><strong class="text-white">12월 3일 · 움직임·혈류·해마·신경가소성</strong> — 걷기·유산소 중심의 뇌 변화와 신체활동 지침. 오늘은 그 글에서 <strong class="text-white">'근력 운동만 다룬 연구는 BDNF 효과가 유의하지 않았다'</strong>고 적은 부분의 다음 질문, 즉 <strong class="text-white">BDNF 말고 다른 경로</strong>를 봅니다.</li>
+              <li><strong class="text-white">11월 20일 · 좌식과 리듬 혈류</strong> — 앉아 있는 시간이 전두엽 혈류와 각성을 떨어뜨리는 문제. 오늘은 <strong class="text-white">부하를 걸어 근육을 쓰는 쪽</strong>입니다.</li>
+              <li><strong class="text-white">12월 4일 · 혈당과 뇌 에너지</strong> — 점심 뒤 멍함과 뇌의 에너지 스위치. 오늘은 <strong class="text-white">운동 뒤의 각성 변화</strong>를 다룹니다.</li>
+              <li><strong class="text-white">11월 26일 · 뉴로피드백 가이드</strong> — 훈련의 원리와 진행 방식. 오늘은 뇌파로 <strong class="text-white">무엇을 볼 수 없는지</strong>를 더 분명히 합니다.</li>
+            </ul>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+            <div class="p-5 rounded-2xl bg-white/5 border border-emerald-400/30">
+              <h4 class="text-sm font-bold text-emerald-300 mb-2">✅ 이 글에서 다루는 것</h4>
+              <ul class="text-xs text-slate-300 leading-relaxed space-y-1.5 list-disc pl-5">
+                <li>수축하는 근육이 내보내는 물질(마이오카인·젖산·IGF-1)의 <strong class="text-white">실제 실험 수치</strong></li>
+                <li>악력·하지 근력과 인지의 연결을 본 <strong class="text-white">대규모 관찰 연구와 메타분석</strong></li>
+                <li>주 1~2회 근력 운동을 6~12개월 시킨 <strong class="text-white">무작위 대조 연구의 실행기능 결과</strong></li>
+                <li>급성 효과가 <strong class="text-white">항상 나오지는 않는다</strong>는 반대 결과와 강도 논쟁</li>
+                <li>이마 좌우 뇌파(FP1·FP2)로 볼 수 있는 것과 없는 것</li>
+                <li>주 2회 실전 근력 루틴 <strong class="text-white">4단계</strong>와 대상별 적용</li>
+              </ul>
+            </div>
+            <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
+              <h4 class="text-sm font-bold text-slate-300 mb-2">🚫 이 글에서 하지 않는 것</h4>
+              <ul class="text-xs text-slate-300 leading-relaxed space-y-1.5 list-disc pl-5">
+                <li>'근육 나이'나 '뇌 근력 점수'를 <strong class="text-white">재어 준다고 말하지 않습니다</strong></li>
+                <li>근력 운동으로 <strong class="text-white">치매를 막는다고 주장하지 않습니다</strong></li>
+                <li>약물·보충제·호르몬 요법의 대체나 조절을 <strong class="text-white">권하지 않습니다</strong></li>
+                <li>운동 처방을 <strong class="text-white">의학적 지시처럼 제시하지 않습니다</strong></li>
+                <li>'근력이 약하면 병이 온다'는 <strong class="text-white">공포를 전하지 않습니다</strong></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-2xl font-bold text-white flex items-start gap-3 border-b border-white/10 pb-3">
+            <span class="text-brand-gold shrink-0">02.</span> <span>연구가 실제로 확인한 것 — 근육이 보낸 신호, 악력의 통계, 그리고 155명의 12개월</span>
+          </h2>
+          <p>
+            이 섹션은 <strong class="text-white">근육이 분비하는 물질의 지도 → 젖산 → 카텝신 B → IGF-1 → 키누레닌 → 이리신 논쟁 → 악력의 관찰 통계 → 하지 근력의 쌍둥이 연구 → 12개월 무작위 대조 연구 → 경도인지장애 6개월 → 메타분석</strong> 순서로 갑니다. 숫자는 원문에서 확인한 값만 씁니다.
+          </p>
+
+          <div class="overflow-x-auto my-6">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="bg-white/5 text-slate-200">
+                  <th class="px-3 py-2.5 border border-white/10 font-bold whitespace-nowrap">연구</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold whitespace-nowrap">대상</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">무엇을 쟀나</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">핵심 수치</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">한계</th>
+                </tr>
+              </thead>
+              <tbody class="text-slate-300">
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">페데르센·페브라이오 2012<br><span class="text-[11px] font-normal text-slate-400">Nat Rev Endocrinol</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">리뷰</td>
+                  <td class="px-3 py-2.5 border border-white/10">근육을 분비 기관으로 정리</td>
+                  <td class="px-3 py-2.5 border border-white/10">근육 분비물이 <strong class="text-white">수백 종</strong>, IL-6·IGF-1·이리신 등을 마이오카인으로 분류</td>
+                  <td class="px-3 py-2.5 border border-white/10">사람 개입 연구 아님</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">엘 하예크 등 2019<br><span class="text-[11px] font-normal text-slate-400">J Neurosci</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">쥐(수컷)</td>
+                  <td class="px-3 py-2.5 border border-white/10">30일 자발 운동, 젖산 주입(117·180 mg/kg)</td>
+                  <td class="px-3 py-2.5 border border-white/10">해마 젖산 <strong class="text-white">소폭 증가</strong>, BDNF 발현↑·공간 학습·기억 향상, SIRT1 의존</td>
+                  <td class="px-3 py-2.5 border border-white/10">쥐·복강 주입, 사람 용량 아님</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">문 등 2016<br><span class="text-[11px] font-normal text-slate-400">Cell Metab</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">쥐·원숭이·사람 일부</td>
+                  <td class="px-3 py-2.5 border border-white/10">카텝신 B(CTSB) 결손 쥐의 달리기 효과</td>
+                  <td class="px-3 py-2.5 border border-white/10">결손 쥐는 달려도 <strong class="text-white">신경발생·공간기억 향상 없음</strong>, 정맥 주입 15분 뒤 뇌 조직에서 검출</td>
+                  <td class="px-3 py-2.5 border border-white/10">쥐 중심, 사람은 혈장 농도·상관</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">아구델로 등 2014<br><span class="text-[11px] font-normal text-slate-400">Cell</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">쥐(근육 PGC-1α1 과발현)</td>
+                  <td class="px-3 py-2.5 border border-white/10">만성 경도 스트레스 5주</td>
+                  <td class="px-3 py-2.5 border border-white/10">근육 KAT1·3·4 증가, 혈장 키누레닌 <strong class="text-white">오르지 않음</strong>, 우울 행동 없음</td>
+                  <td class="px-3 py-2.5 border border-white/10">유전자 조작 쥐, 사람 아님</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">보스트룀 등 2012<br><span class="text-[11px] font-normal text-slate-400">Nature</span><br><span class="text-[11px] font-normal text-slate-400">예드리호프스키 등 2015</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">쥐 / 사람 6명+4명</td>
+                  <td class="px-3 py-2.5 border border-white/10">이리신(FNDC5 조각) 발견과 측정</td>
+                  <td class="px-3 py-2.5 border border-white/10">운동이 FNDC5를 올림, 사람 혈중 이리신 <strong class="text-white">3.6 → 4.3 ng/ml</strong>(질량분석)</td>
+                  <td class="px-3 py-2.5 border border-white/10">측정법 논쟁, 10명 규모</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">장 등 2020<br><span class="text-[11px] font-normal text-slate-400">Complement Ther Med</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">33개 무작위 대조 연구</td>
+                  <td class="px-3 py-2.5 border border-white/10">저항성 운동 후 혈중 IGF-1</td>
+                  <td class="px-3 py-2.5 border border-white/10">평균 <strong class="text-white">+10.34 ng/ml</strong>(4.93~15.74), 여성 +17.27, 60세 초과 +9.84</td>
+                  <td class="px-3 py-2.5 border border-white/10">I²=90.3%, 16주 이하에서만 유의</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">스티브스 등 2016<br><span class="text-[11px] font-normal text-slate-400">Gerontology</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">여성 쌍둥이 324명</td>
+                  <td class="px-3 py-2.5 border border-white/10">10년 전 하지 근력과 10년 뒤 인지 변화</td>
+                  <td class="px-3 py-2.5 border border-white/10">Stdβ <strong class="text-white">0.174</strong>(p=0.002), 근력 40W 높으면 인지 변화 <strong class="text-white">18% SD</strong> 유리(≈3.3년)</td>
+                  <td class="px-3 py-2.5 border border-white/10">여성·평균 55세, 악력은 예측 못함</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">쿠누초르 등 2022<br><span class="text-[11px] font-normal text-slate-400">GeroScience</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">16개 코호트 180,920명</td>
+                  <td class="px-3 py-2.5 border border-white/10">악력 상·하위 3분위와 인지 결과</td>
+                  <td class="px-3 py-2.5 border border-white/10">치매 <strong class="text-white">RR 0.73</strong>(0.62~0.86), 인지저하 0.58(0.52~0.65), 알츠하이머 0.68(0.53~0.87)</td>
+                  <td class="px-3 py-2.5 border border-white/10">관찰 연구, 근거 수준 낮음~매우 낮음</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">리우-암브로즈 등 2010<br><span class="text-[11px] font-normal text-slate-400">Arch Intern Med</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">여성 155명(65~75세)</td>
+                  <td class="px-3 py-2.5 border border-white/10">12개월 주1회·주2회 저항성 운동</td>
+                  <td class="px-3 py-2.5 border border-white/10">Stroop <strong class="text-white">12.6%·10.9% 향상</strong>, 대조군은 0.5% 느려짐(p≤0.03)</td>
+                  <td class="px-3 py-2.5 border border-white/10">여성, 세트 전환·작업기억은 차이 없음</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">나가마츠 등 2012<br><span class="text-[11px] font-normal text-slate-400">Arch Intern Med</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">여성 86명(70~80세, 경도인지장애)</td>
+                  <td class="px-3 py-2.5 border border-white/10">6개월 주2회 저항성 운동</td>
+                  <td class="px-3 py-2.5 border border-white/10">Stroop p=0.04, 연합기억 p=0.03, fMRI 3영역 변화</td>
+                  <td class="px-3 py-2.5 border border-white/10">fMRI는 22명, 준수율 54%</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">노시 등 2018<br><span class="text-[11px] font-normal text-slate-400">Br J Sports Med</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">39편 RCT, 효과크기 333개</td>
+                  <td class="px-3 py-2.5 border border-white/10">50세 이상 운동과 인지 기능</td>
+                  <td class="px-3 py-2.5 border border-white/10">전체 <strong class="text-white">SMD 0.29</strong>(0.17~0.41), 저항성×실행기능 <strong class="text-white">0.49</strong>(0.20~0.78)</td>
+                  <td class="px-3 py-2.5 border border-white/10">이질성·비맹검, 45~60분·중강도 이상만 유의</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">윌케 등 2019<br><span class="text-[11px] font-normal text-slate-400">Sports Med</span><br><span class="text-[11px] font-normal text-slate-400">황 등 2022 · 692명</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">12편 / 19편</td>
+                  <td class="px-3 py-2.5 border border-white/10">한 번의 저항성 운동 직후 인지</td>
+                  <td class="px-3 py-2.5 border border-white/10">전반 <strong class="text-white">SMD 0.56</strong>(0.22~0.90), 억제 통제 0.73, 42개 결과 중 <strong class="text-white">24개(57%)</strong>만 긍정</td>
+                  <td class="px-3 py-2.5 border border-white/10">측정 시점 제각각, 결과 절반은 null</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="text-lg font-bold text-white pt-2">① 마이오카인 — 근육은 분비 기관입니다</h3>
+          <p>
+            근육을 '힘을 내는 부품'으로만 생각하면 이 분야의 절반이 보이지 않습니다. 2012년 페데르센과 페브라이오가 <em>Nature Reviews Endocrinology</em>에 정리한 그림은 이렇습니다. 근육 섬유가 만들어 내보내는 사이토카인과 펩타이드, 즉 <strong class="text-white">마이오카인(myokine)</strong>이 <strong class="text-white">수백 종</strong>에 이르고, 이들이 자가분비·주변분비·내분비 방식으로 지방·간·췌장·뼈, 그리고 <strong class="text-white">뇌</strong>와 대화한다는 것입니다.
+          </p>
+          <p>
+            대표 주자가 IL-6입니다. 면역 반응에서 염증성 사이토카인으로 알려진 물질인데, 운동 중 근육에서 나오는 IL-6는 성질이 다릅니다. 운동 직후 근육에서 분비되어 혈중 농도가 크게 오르고, 간의 포도당 생산과 지방 산화를 돕습니다. 근육에서 나오는 IL-6에는 TNF-α 같은 염증 물질이 함께 오르지 않는다는 점이 오래 지적되어 왔습니다. 그래서 <strong class="text-white">'운동 중 IL-6 = 나쁜 염증'</strong>이라는 등식은 성립하지 않습니다.
+          </p>
+          <p>
+            여기서 중요한 단서가 하나 있습니다. 마이오카인은 <strong class="text-white">'목록'이지 '처방'이 아닙니다</strong>. 수백 종의 물질이 확인됐다는 것은 "그중 무엇이 사람의 인지에 실제로 기여하는가"를 하나씩 검증해야 한다는 뜻입니다. 실제로 아래에서 보듯이, 이름이 알려진 물질마다 근거의 두께가 크게 다릅니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">② 젖산 — '피로 물질'이 아니라 뇌로 건너가는 신호입니다</h3>
+          <p>
+            젖산(lactate)은 오랫동안 '운동하면 쌓여 근육을 아프게 하는 찌꺼기'로 불렸습니다. 지금의 이해는 다릅니다. 젖산은 <strong class="text-white">근육이 만드는 연료이자 신호 분자</strong>이고, 혈액을 타고 뇌로 건너갈 수 있습니다(혈뇌장벽을 통과합니다). 문헌에서는 <strong class="text-white">젖산을 '마이오카인'의 범주에 넣어 부르기도 합니다</strong>.
+          </p>
+          <p>
+            엘 하예크 등(2019, <em>Journal of Neuroscience</em>)은 수컷 쥐를 30일 자발적으로 달리게 했습니다. 달린 쥐는 해마의 BDNF 발현이 올랐고, 해마의 젖산 농도도 <strong class="text-white">작지만 유의하게</strong> 올랐습니다(p=0.0366). 연구진은 여기서 한 걸음 더 갔습니다. 젖산을 <strong class="text-white">117 mg/kg과 180 mg/kg</strong>으로 복강 주입한 쥐는 해마의 BDNF 전사(프로모터 I)가 올랐고, 수중 미로에서 학습이 빨라졌습니다. 기억 유지 검사에서는 <strong class="text-white">180 mg/kg에서만</strong> 유의한 향상이 나왔습니다.
+          </p>
+          <p>
+            인과를 확인하려는 실험도 있습니다. 젖산 수송을 막는 약(AR-C155858)을 달리는 쥐에게 주입하자 운동이 주던 학습 이점이 사라졌습니다. 반대로 젖산이 BDNF를 올리는 경로는 <strong class="text-white">SIRT1 → PGC-1α → FNDC5</strong>를 거치는 것으로 나타났고, SIRT1을 줄이면 젖산의 효과도 사라졌습니다. 즉 <strong class="text-white">운동 → 근육 젖산 → 혈액 → 해마 → BDNF</strong>라는 경로가 쥐에서 실험적으로 지지됩니다.
+          </p>
+          <p>
+            다만 사람에게 옮겨 적을 때는 세 가지를 조심해야 합니다. 첫째, <strong class="text-white">쥐에게 주입한 용량을 사람이 '음료로 마시는' 방식으로 대체할 수 없습니다</strong>. 둘째, 해마 젖산 상승 폭은 '작지만 유의한' 수준이었습니다. 셋째, 이 경로는 <strong class="text-white">유산소 운동(달리기)에서 확인된 것</strong>이고, 무거운 무게를 드는 저항성 운동에서 같은 크기로 일어나는지는 별개의 질문입니다. 저항성 운동에서도 젖산은 크게 오르지만, 그 젖산이 해마까지 가서 같은 일을 하는지는 아직 사람 연구가 부족합니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">③ 카텝신 B — 근육이 뇌의 새 세포에 보내는 신호</h3>
+          <p>
+            문 등(2016, <em>Cell Metabolism</em>)은 접근이 흥미롭습니다. 근육 세포를 AMPK 활성제로 자극한 뒤 배양액에 나온 단백질을 훑었더니 <strong class="text-white">카텝신 B(CTSB)</strong>가 눈에 띄었습니다. 달리는 쥐의 장딴지근과 혈장에서도 CTSB가 올랐습니다(30일 달리기 후 근육 단백질 증가, 혈장은 14일·30일째 증가).
+          </p>
+          <p>
+            결정적인 실험은 <strong class="text-white">CTSB를 만들지 못하는 쥐</strong>였습니다. 정상 쥐는 달리면 해마의 새 신경세포(미성숙 DCX+ 세포)가 늘고 공간기억이 좋아졌지만, <strong class="text-white">CTSB 결손 쥐는 같은 거리를 달려도 그 이점이 나타나지 않았습니다</strong>. 두 군의 달린 거리는 비슷했습니다(정상 2,735 ± 196 m/일, 결손 2,654 ± 321 m/일).
+          </p>
+          <p>
+            이어서 연구진은 재조합 CTSB를 정맥에 넣었습니다. <strong class="text-white">15분 뒤 뇌 조직에서도 CTSB가 검출</strong>됐습니다(8.17 ± 0.90 vs 대조 1.005 ± 0.46 ng/ml). 즉 이 단백질이 혈뇌장벽을 넘을 수 있다는 관찰입니다. 실험실 수준에서 CTSB는 해마 전구세포의 BDNF와 DCX 발현을 올렸습니다.
+          </p>
+          <p>
+            사람 쪽 근거는 아직 얇습니다. 원숭이와 사람이 트레드밀 운동을 하면 <strong class="text-white">혈장 CTSB가 오르고</strong>, 사람에서는 그 농도가 <strong class="text-white">체력 및 해마 의존 기억 수행과 상관</strong>이 있었다는 정도입니다. "근육 카텝신 B를 늘리면 기억이 좋아진다"는 문장은 아직 쓸 수 없습니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">④ IGF-1 — 저항성 운동이 실제로 올리는 몇 안 되는 지표</h3>
+          <p>
+            IGF-1(인슐린유사성장인자-1)은 성장과 세포 생존에 관여하는 호르몬으로, 뇌에서는 신경세포 보호와 시냅스 가소성에 관여한다고 알려져 있습니다. 문제는 <strong class="text-white">저항성 운동이 혈중 IGF-1을 올리는가</strong>였고, 연구마다 답이 갈렸습니다.
+          </p>
+          <p>
+            장 등(2020, <em>Complementary Therapies in Medicine</em>)은 무작위 대조 연구 <strong class="text-white">33편</strong>을 모아 메타분석했습니다. 저항성 운동군은 대조군보다 혈중 IGF-1이 평균 <strong class="text-white">10.34 ng/ml 높았습니다</strong>(95% CI 4.93~15.74). 다만 연구 간 이질성이 매우 컸습니다(I²=90.3%). 하위 분석에서는 <strong class="text-white">16주 이하로 진행한 연구(+8.04)</strong>, <strong class="text-white">60세 초과(+9.84)</strong>, <strong class="text-white">여성(+17.27)</strong>에서만 유의했습니다. 즉 "누구에게나, 오래 할수록 더"라는 그림이 아닙니다.
+          </p>
+          <p>
+            여기에도 층이 있습니다. 혈중 IGF-1이 올랐다는 것과 <strong class="text-white">뇌 속 IGF-1이 올랐다</strong>는 것은 다릅니다. IGF-1은 대부분 간에서 만들어지고, 혈중에는 결합단백질(IGFBP)과 붙어 다니며, 혈뇌장벽 통과가 조절됩니다. 그래서 저항성 운동의 인지 효과를 IGF-1 하나로 설명하는 것은 아직 무리입니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">⑤ 키누레닌 — 근육이 '나쁜 신호'를 뇌로 못 가는 물질로 바꿉니다</h3>
+          <p>
+            스트레스를 오래 받으면 트립토판이 키누레닌(kynurenine)이라는 물질로 더 많이 흘러갑니다. 키누레닌은 뇌로 들어가 염증·신경독성 쪽으로 작용할 수 있어, 우울증 연구에서 오래 주목받은 경로입니다.
+          </p>
+          <p>
+            아구델로 등(2014, <em>Cell</em>)은 여기서 <strong class="text-white">근육의 역할</strong>을 보여 줬습니다. 근육에서 PGC-1α1을 과발현시킨 쥐는 <strong class="text-white">키누레닌 아미노기전이효소(KAT1·3·4)</strong>가 늘어 있었고, 만성 경도 스트레스를 5주 받아도 <strong class="text-white">혈장 키누레닌이 오르지 않았습니다</strong>. 대신 키누렌산(kynurenic acid)이 늘었는데, 이 물질은 <strong class="text-white">혈뇌장벽을 넘지 못합니다</strong>. 결과적으로 스트레스를 줘도 우울 행동(강제수영 검사·설탕 선호 감소)이 나타나지 않았습니다. 반대로 근육의 PGC-1α를 없앤 쥐는 키누레닌 주입에 더 취약했습니다.
+          </p>
+          <p>
+            정리하면 <strong class="text-white">"근육이 스트레스 물질을 뇌로 못 가는 형태로 바꿔 버린다"</strong>는 그림입니다. 이 연구는 운동을 시킨 것이 아니라 <strong class="text-white">유전자 조작으로 근육의 대사 상태를 바꾼</strong> 연구라는 점을 분명히 해야 합니다. 사람에서 운동이 키누레닌 경로를 어떻게 바꾸는지, 특히 <strong class="text-white">저항성 운동</strong>에서 어떤지는 아직 연구가 적습니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">⑥ 이리신 — 가장 유명하고, 가장 조심해야 하는 이름</h3>
+          <p>
+            "운동하면 근육에서 이리신(irisin)이 나와 뇌를 좋게 한다"는 문장은 널리 퍼져 있습니다. 출발은 보스트룀 등(2012, <em>Nature</em>)입니다. 운동으로 근육의 FNDC5가 늘고, 그 조각인 이리신이 백색지방을 갈색지방처럼 바꾼다는 쥐 실험이었습니다.
+          </p>
+          <p>
+            그런데 이 물질은 <strong class="text-white">측정부터 논쟁</strong>이었습니다. 2015년 알브레히트 등(<em>Scientific Reports</em>)은 시판 ELISA 키트의 항체 네 종을 검사해, <strong class="text-white">혈청의 다른 단백질과 심하게 교차반응</strong>한다고 보고했습니다. 서로 다른 두 키트로 잰 값이 <strong class="text-white">평균 18배 차이</strong>가 나고 서로 상관도 없었다는 것입니다. 이 지적은 "이리신 연구 80여 편의 수치를 그대로 믿기 어렵다"는 말입니다.
+          </p>
+          <p>
+            반론도 있습니다. 예드리호프스키 등(2015, <em>Cell Metabolism</em>)은 항체 대신 <strong class="text-white">질량분석</strong>으로 사람 혈중 이리신을 쟀고, 앉아 지내는 사람 <strong class="text-white">약 3.6 ng/ml</strong>에서 고강도 인터벌 운동 후 <strong class="text-white">약 4.3 ng/ml</strong>로 올랐다고 보고했습니다(약 19% 높음). 규모는 6명 대 4명으로 작습니다. 2021년 리뷰(<em>Endocrine Reviews</em>)의 정리는 더 신중합니다. 사람 근육에서 <strong class="text-white">FNDC5 발현은 운동으로 잘 변하지 않는다</strong>는 대규모 전사체 분석(MetaMEx)이 있고, <strong class="text-white">재현 가능한 표준 측정법이 아직 없다</strong>는 것입니다.
+          </p>
+          <p>
+            그래서 오늘 이 이름은 이렇게만 쓰겠습니다. <strong class="text-white">"이리신은 흥미로운 후보지만, 사람에서 운동 효과를 설명하는 확정된 호르몬은 아닙니다."</strong> 마이오카인 목록에서 가장 유명한 이름이 가장 약한 근거를 가진 경우입니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">⑦ 악력 — 숫자는 큰데, 인과는 약합니다</h3>
+          <p>
+            악력(handgrip strength)은 측정이 쉽고 재현성이 좋아서 노화 연구의 단골 지표입니다. 쿠누초르 등(2022, <em>GeroScience</em>)은 <strong class="text-white">16개 코호트, 180,920명</strong>을 모아 악력 상위 3분위와 하위 3분위를 비교했습니다. 그 결과 <strong class="text-white">인지 저하 위험 0.58배</strong>(0.52~0.65), <strong class="text-white">치매 0.73배</strong>(0.62~0.86), <strong class="text-white">알츠하이머 0.68배</strong>(0.53~0.87)였습니다.
+          </p>
+          <p>
+            숫자만 보면 강력해 보입니다. 그러나 같은 논문이 스스로 붙인 단서가 더 중요합니다. 첫째, <strong class="text-white">근거 수준을 '낮음에서 매우 낮음'으로 평가</strong>했습니다(GRADE). 둘째, 치매 결과에서 <strong class="text-white">출판 편향 검사가 유의</strong>했고(p=0.008), 편향을 보정하면 위험비가 <strong class="text-white">0.84(0.68~1.04)</strong>로 올라가 <strong class="text-white">유의성을 잃습니다</strong>. 셋째, 이 코호트들 자체의 852명 16.6년 추적에서는 상·하위 3분위 비교가 <strong class="text-white">0.77(0.55~1.07)로 유의하지 않았습니다</strong>.
+          </p>
+          <p>
+            악력은 <strong class="text-white">근육량·신체 활동·영양 상태·만성질환·교육 수준</strong>이 한꺼번에 반영되는 지표입니다. 그래서 '악력이 인지의 원인'이라기보다 <strong class="text-white">몸과 뇌가 함께 늙어가는 것을 보여 주는 표지</strong>로 읽는 편이 안전합니다. 다만 변화량을 본 연구는 흥미롭습니다. 9개 코호트를 통합한 분석에서 <strong class="text-white">악력 변화와 인지 변화의 상관은 평균 r=0.55</strong>(95% CI 0.44~0.56)였습니다(잠미트 등 2021). 함께 움직인다는 뜻이지, 한쪽을 바꾸면 다른 쪽이 따라온다는 뜻은 아닙니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">⑧ 하지 근력 — 쌍둥이 324명이 10년을 기다린 연구</h3>
+          <p>
+            스티브스 등(2016, <em>Gerontology</em>)은 흥미로운 설계를 썼습니다. 영국 쌍둥이 등록 코호트에서 <strong class="text-white">건강한 여성 324명</strong>(기준 시점 평균 55세, 43~73세)을 10년 간격으로 두 번 검사했습니다. 기준 시점에 <strong class="text-white">다리 펴기 근파워(leg extensor power)</strong>를 재고, 10년 뒤 인지 변화(같은 전산 검사 배터리)와 비교했습니다.
+          </p>
+          <p>
+            결과는 이렇습니다. 다리 근파워가 높았던 사람은 10년 뒤 인지 변화가 더 적었습니다. 나이·출생체중·교육·사회경제·흉연·음주·질환까지 보정한 뒤에도 <strong class="text-white">표준화 계수 0.174(p=0.002)</strong>였습니다. 크기를 풀어 보면 <strong class="text-white">근파워가 40W 높으면 인지 변화가 18% SD만큼 유리</strong>했고, 연구진은 이를 <strong class="text-white">약 3.3년의 나이 차이</strong>에 해당한다고 계산했습니다. 같은 모형에서 <strong class="text-white">전체 회백질 부피와의 관련도 유의</strong>했습니다(Stdβ 0.362, p=0.005).
+          </p>
+          <p>
+            이 연구의 진짜 힘은 <strong class="text-white">쌍둥이 비교</strong>에 있습니다. 유전과 어린 시절 환경을 공유하는 쌍둥이 중 근력이 더 강했던 쪽이 인지 저하가 적었습니다(불일치 42쌍, p=0.022). 다만 <strong class="text-white">일란성 쌍둥이 14쌍만 보면 p=0.174로 유의하지 않았습니다</strong> — 표본이 작아서입니다.
+          </p>
+          <p>
+            그리고 중요한 반전이 하나 있습니다. <strong class="text-white">같은 모형에서 악력은 인지 변화를 예측하지 못했습니다</strong>(Stdβ −0.031, p=0.588). 폐 기능도, 오른쪽 다리 제지방량도 마찬가지였습니다. 즉 <strong class="text-white">'근육의 양'보다 '다리로 힘을 내는 능력'</strong>이 더 잘 맞아떨어졌습니다. 이 차이는 근파워가 신경계의 동원 능력까지 반영하기 때문으로 해석됩니다. 다만 이 코호트는 <strong class="text-white">여성, 중년에서 초기 노년</strong>이고, 애초에 유산소 체력을 함께 재지 못했습니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">⑨ 12개월 무작위 대조 연구 — 155명의 Stroop 기록</h3>
+          <p>
+            여기까지는 관찰 연구입니다. 인과에 가장 가까운 층은 <strong class="text-white">무작위 대조 연구</strong>입니다. 리우-암브로즈 등(2010, <em>Archives of Internal Medicine</em>)은 캐나다 밴쿠버의 지역사회 거주 <strong class="text-white">여성 155명(65~75세)</strong>을 세 군으로 나눴습니다. 주 1회 저항성 운동 54명, 주 2회 저항성 운동 52명, 주 2회 균형·스트레칭(대조군) 49명입니다. 기간은 <strong class="text-white">12개월</strong>이었습니다.
+          </p>
+          <p>
+            주 결과는 선택적 주의와 갈등 해결을 보는 Stroop 과제였습니다. 12개월 뒤 <strong class="text-white">주 1회 군은 12.6%, 주 2회 군은 10.9% 향상</strong>했고, 대조군은 <strong class="text-white">0.5% 느려졌습니다</strong>(p≤0.03). 흥미로운 점은 <strong class="text-white">주 2회가 주 1회보다 낫지 않았다</strong>는 것입니다. 이 실행기능 변화는 <strong class="text-white">보행 속도 변화와도 상관</strong>이 있었습니다(r=0.24, p&lt;0.01).
+          </p>
+          <p>
+            반면 <strong class="text-white">세트 전환(Trail Making)과 작업기억(숫자 외우기)에서는 군 간 차이가 없었습니다</strong>. 즉 근력 운동이 실행기능 전체를 끌어올린 것이 아니라, 그중 <strong class="text-white">선택적 주의·갈등 해결</strong>이라는 좁은 영역에서 차이가 났습니다. 프로그램은 6~8회 2세트, 자세가 흐트러지지 않으면 무게를 올리는 방식(7RM)이었습니다.
+          </p>
+          <p>
+            그리고 뜻밖의 결과가 하나 더 있습니다. 12개월 동안 <strong class="text-white">전뇌 부피가 대조군보다 저항성 운동 두 군에서 더 많이 줄었습니다</strong>(p≤0.03, 약 −0.32~−0.43% vs 0%). 근력 운동이 뇌를 '키운다'는 기대와 반대 방향입니다. 저자들도 이 결과를 명확히 해석하지 못했습니다. 체중·수분·혈류량 변화가 섞였을 수 있고, 부피가 줄어도 기능이 좋아질 수 있습니다. 어쨌든 <strong class="text-white">"근력 운동은 뇌 부피를 늘린다"는 문장은 이 연구로 지지되지 않습니다</strong>.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">⑩ 경도인지장애에서 6개월 — 86명, 그리고 fMRI 3영역</h3>
+          <p>
+            나가마츠 등(2012, <em>Archives of Internal Medicine</em>)은 <strong class="text-white">주관적 기억 호소가 있고 선별검사에서 경도인지장애 범주에 해당하는 여성 86명(70~80세)</strong>을 세 군으로 나눴습니다. 주 2회 저항성 운동 28명, 주 2회 유산소(야외 걷기) 30명, 주 2회 균형·스트레칭 28명입니다. 기간은 <strong class="text-white">6개월</strong>이었습니다.
+          </p>
+          <p>
+            6개월 뒤 저항성 운동군은 대조군보다 <strong class="text-white">Stroop 과제가 좋아졌고(p=0.04)</strong>, <strong class="text-white">연합기억(얼굴-장면 짝 기억)도 좋아졌습니다(p=0.03)</strong>. fMRI에서는 <strong class="text-white">우측 설소엽·후두-방추이랑·우측 전두극</strong> 세 영역의 활성 패턴이 달라졌습니다(p=0.02~0.03). 반면 유산소군은 <strong class="text-white">균형·이동성과 심폐 능력</strong>에서 좋아졌습니다. 같은 6개월, 같은 주 2회인데 <strong class="text-white">나타나는 이득이 달랐던 것</strong>입니다.
+          </p>
+          <p>
+            한계도 분명합니다. fMRI 분석에는 <strong class="text-white">22명(군당 7~8명)</strong>만 들어갔고, <strong class="text-white">운동 참석률은 저항성 운동군 54%</strong>였습니다. 저자들은 이 낮은 참석률 때문에 오히려 <strong class="text-white">효과가 과소평가됐을 수 있다</strong>고 적었습니다. 그리고 이 연구의 저항성 운동 역시 주 2회, 6~8회 2세트 구성이었습니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">⑪ 메타분석 — 저항성 운동은 '실행기능'에 조금 더 붙어 있습니다</h3>
+          <p>
+            노시 등(2018, <em>British Journal of Sports Medicine</em>)은 50세 이상을 대상으로 한 무작위 대조 연구 <strong class="text-white">39편</strong>에서 <strong class="text-white">효과크기 333개</strong>를 모았습니다. 운동 전체의 인지 효과는 <strong class="text-white">SMD 0.29</strong>(95% CI 0.17~0.41)로 작았습니다. 그런데 운동 종류와 인지 영역을 함께 보면 <strong class="text-white">저항성 운동 × 실행기능이 0.49</strong>(0.20~0.78), 기억 0.54, 작업기억 0.49로 더 컸습니다. 저항성 운동 연구가 <strong class="text-white">13편</strong> 포함됐습니다.
+          </p>
+          <p>
+            처방 조건도 숫자로 나옵니다. <strong class="text-white">한 회 45~60분, 중강도 이상</strong>일 때 유의했고, 저강도는 유의하지 않았습니다. "가볍게 조금"으로는 이 효과를 기대하기 어렵다는 뜻입니다. 다만 저자들은 이 결과가 <strong class="text-white">'저항성 운동이 유산소보다 낫다'는 뜻은 아니라고</strong> 못 박았습니다.
+          </p>
+          <p>
+            급성 효과는 더 엇갈립니다. 윌케 등(2019, <em>Sports Medicine</em>)은 한 번의 저항성 운동 직후 인지를 본 연구 <strong class="text-white">12편</strong>을 메타분석해, 운동하지 않은 조건보다 전반 인지가 <strong class="text-white">SMD 0.56</strong>(0.22~0.90) 좋아졌다고 보고했습니다. 억제 통제 0.73, 인지 유연성 0.36이었고, <strong class="text-white">작업기억과 주의는 유의하지 않았습니다</strong>. 그리고 <strong class="text-white">유산소 운동과 비교하면 차이가 없었습니다</strong>(−0.10, p=0.06).
+          </p>
+          <p>
+            황 등(2022, <em>Sports Medicine Open</em>)은 19편·692명을 정리했습니다. <strong class="text-white">42개 결과 중 24개(57%)만 유의하게 긍정</strong>이었고, 나머지 18개는 차이가 없었습니다(부정은 0개). 강도별로는 <strong class="text-white">중강도가 13/18(72%)</strong>로 가장 일관됐고, 고강도는 <strong class="text-white">7/17(41%)</strong>에 그쳤습니다.
+          </p>
+          <p>
+            고강도가 왜 덜 나오는지 보여 주는 연구도 있습니다. 창 등(2017, <em>Journal of Exercise Nutrition &amp; Biochemistry</em>)은 여대생 <strong class="text-white">36명</strong>을 네 군으로 나눠 운동 직후 Stroop 과제를 봤습니다. <strong class="text-white">고강도 저항성 운동군은 오히려 수행이 나빠졌고, 좌우 전전두엽의 조직 산소 포화도도 대조군보다 낮았습니다</strong>. 무거운 무게를 들면 호흡을 참고 힘을 쓰게 되는데(발살바), 그 순간 뇌로 가는 혈류가 일시적으로 줄 수 있습니다. 실제로 65% 1RM 중강도 저항성 운동 직후엔 <strong class="text-white">중대뇌동맥 혈류 속도가 떨어졌지만 전전두엽 산소화는 유지</strong>됐고, Stroop 수행도 나빠지지 않았다는 연구가 있습니다(이케무라 등).
+          </p>
+
+          <div class="p-5 rounded-2xl bg-brand-navy border border-brand-gold/30 my-6">
+            <h4 class="text-sm font-bold text-brand-gold mb-2">📐 증거를 읽을 때 붙잡아야 할 세 가지</h4>
+            <ul class="text-xs text-slate-300 leading-relaxed space-y-2 list-disc pl-5">
+              <li><strong class="text-white">① 쥐의 마이오카인과 사람의 인지는 다른 층입니다.</strong> 젖산·카텝신 B·키누레닌 연구는 대부분 쥐·세포·유전자 조작 실험입니다. 사람에서 확인된 것은 <strong class="text-white">혈중 농도가 변한다</strong>는 정도이고, 그것이 인지 변화의 원인이라는 증거는 아직 없습니다.</li>
+              <li><strong class="text-white">② 관찰 연구의 큰 숫자는 인과를 말하지 않습니다.</strong> 18만 명의 악력 연구는 <strong class="text-white">출판 편향을 보정하면 유의성을 잃었고</strong>, 근거 수준도 '낮음~매우 낮음'이었습니다. 큰 표본은 <strong class="text-white">정밀도</strong>를 높일 뿐 <strong class="text-white">원인</strong>을 증명하지 않습니다.</li>
+              <li><strong class="text-white">③ 무작위 대조 연구는 좁고, 여성 노인에게 치우쳐 있습니다.</strong> 155명·86명, 참가자는 여성, 기간은 6~12개월, 결과는 Stroop 중심입니다. <strong class="text-white">40대 남성의 업무 집중력</strong>에 같은 크기의 효과가 있다는 근거는 아직 없습니다.</li>
+            </ul>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-brand-navy border border-brand-blue/30 my-6">
+            <h4 class="text-sm font-bold text-cyan-300 mb-2">🗣 반대편의 목소리</h4>
+            <ul class="text-xs text-slate-300 leading-relaxed space-y-2 list-disc pl-5">
+              <li><strong class="text-white">고강도는 오히려 수행을 떨어뜨릴 수 있습니다.</strong> 여대생 36명 연구에서 고강도 저항성 운동 직후 Stroop 수행과 전전두엽 산소화가 함께 낮아졌습니다(창 등 2017). 급성 효과 19편 리뷰에서도 고강도는 41%에서만 긍정이었습니다(황 등 2022).</li>
+              <li><strong class="text-white">뇌 부피가 늘었다는 증거는 없습니다.</strong> 12개월 연구에서 오히려 저항성 운동군의 전뇌 부피 감소가 더 컸습니다(리우-암브로즈 등 2010). 마이오카인이 해마 신경발생을 늘린다는 쥐 연구와, 사람의 MRI 부피는 다른 이야기입니다.</li>
+              <li><strong class="text-white">이리신의 사람 데이터는 측정법부터 흔들립니다.</strong> 시판 ELISA의 교차반응 문제(알브레히트 등 2015), 사람 근육 FNDC5 발현이 운동에 잘 반응하지 않는다는 전사체 분석(2021 리뷰)을 함께 읽어야 합니다.</li>
+              <li><strong class="text-white">유산소를 빼고 근력만 하라는 말이 아닙니다.</strong> 메타분석의 결론은 <strong class="text-white">유산소와 저항성 운동을 함께</strong>였고(노시 등 2018), 신체활동 지침도 둘을 같이 권합니다. 오늘 글은 '둘 중 하나'를 고르자는 이야기가 아닙니다.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-2xl font-bold text-white flex items-start gap-3 border-b border-white/10 pb-3">
+            <span class="text-brand-gold shrink-0">03.</span> <span>뇌파측정이 보여주는 것, 보여주지 않는 것 — 이마 두 지점으로 '근육-뇌 축'을 볼 수 없는 이유</span>
+          </h2>
+          <p>
+            상담에서 이런 질문을 받습니다. <strong class="text-white">"제 뇌파를 보면 근육이 뇌에 신호를 잘 보내고 있는지 알 수 있나요?"</strong> 답은 <strong class="text-white">아니오</strong>입니다. 그리고 왜 그런지 설명하지 않으면, 측정값이 다시 '근육-뇌 축 점수'처럼 쓰이게 됩니다. 이 섹션은 뇌파측정이 이 주제에서 실제로 할 수 있는 일과, 하지 않는 일을 나눠 정리했습니다.
+          </p>
+
+          <div class="overflow-x-auto my-6">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="bg-white/5 text-slate-200">
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">알고 싶은 것</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">뇌파측정이 주는 답</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">주지 못하는 답</th>
+                </tr>
+              </thead>
+              <tbody class="text-slate-300">
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">운동 뒤의 각성 상태</td>
+                  <td class="px-3 py-2.5 border border-white/10">이마 좌우의 알파·세타·SMR·고베타 상대 세기, 턱·이마의 근긴장이 섞였는지</td>
+                  <td class="px-3 py-2.5 border border-white/10">혈중 젖산·IGF-1·카텝신 B 농도, 마이오카인 분비량</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">이완으로 넘어가는 힘</td>
+                  <td class="px-3 py-2.5 border border-white/10">개안에서 폐안으로 갈 때 알파가 얼마나 올라가는지, 좌우 진폭과 동조</td>
+                  <td class="px-3 py-2.5 border border-white/10">근육량·근파워, 해마 신경발생, 뇌 속 IGF-1 작용</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">운동한 날과 안 한 날</td>
+                  <td class="px-3 py-2.5 border border-white/10">같은 조건에서 잰 대역 비율·진폭의 <strong class="text-white">차이의 방향</strong></td>
+                  <td class="px-3 py-2.5 border border-white/10">운동이 인지 기능을 얼마나 올렸는지의 인과 크기</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">4주 뒤 달라졌는가</td>
+                  <td class="px-3 py-2.5 border border-white/10">같은 요일·시간대 재측정에서 <strong class="text-white">변화 폭</strong>과 그대로인 항목의 구분</td>
+                  <td class="px-3 py-2.5 border border-white/10">치매 위험이나 근감소증의 판정</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="text-lg font-bold text-white pt-2">① 왜 이마 두 지점으로 마이오카인을 못 재는가 — 네 가지 이유</h3>
+          <ul class="text-sm text-slate-300 leading-relaxed space-y-3 list-disc pl-5">
+            <li><strong class="text-white">재는 대상이 다릅니다.</strong> 뇌파는 신경세포 다발이 만드는 전기 진동입니다. 마이오카인·IGF-1·젖산은 혈액 속의 분자입니다. 두피 전극에는 분자 농도가 잡히지 않습니다. 혈액 검사와 뇌파는 서로 다른 자로 재는 값입니다.</li>
+            <li><strong class="text-white">위치가 다릅니다.</strong> 전극은 이마 전두극(FP1·FP2) 바로 위 피부에 붙어 그 아래 겉질의 전기 합만 봅니다. 근육에서 나온 물질이 작용하는 곳은 해마, 시상하부, 뇌간 등 전극에서 멀리 떨어진 깊은 구조입니다.</li>
+            <li><strong class="text-white">시간축이 다릅니다.</strong> 뇌파는 밀리초 단위로 변합니다. 마이오카인 농도 변화는 운동 후 수십 분에서 수 주에 걸쳐 나타납니다. IGF-1 메타분석이 유의했던 조건도 <strong class="text-white">16주 이하의 반복 훈련</strong>이었습니다(장 등 2020). 이 느린 변화는 채혈로 봅니다.</li>
+            <li><strong class="text-white">공간 해상도가 맞지 않습니다.</strong> 두피 뇌파는 전극 하나가 손바닥만 한 겉질 영역의 합을 받습니다. 반면 마이오카인의 작용은 세포 수준입니다. 소리를 크게 재는 마이크로 귀의 미세 구조를 볼 수 없는 것과 같습니다.</li>
+          </ul>
+
+          <div class="p-5 rounded-2xl bg-brand-navy border border-brand-gold/30 my-6">
+            <h4 class="text-sm font-bold text-brand-gold mb-2">🔎 '근육-뇌 축 점수'는 만들지 않습니다</h4>
+            <p class="text-xs text-slate-300 leading-relaxed mb-2">
+              악력과 인지의 관련은 이미 대규모 코호트에서 반복 관찰됐습니다(쿠누초르 등 2022). 그런데 그 연구의 근거 수준은 <strong class="text-white">'낮음에서 매우 낮음'</strong>이었고, 출판 편향을 보정하면 유의성이 사라졌습니다. 이런 지표를 하나의 '점수'로 만들어 상품처럼 제시하면, 숫자가 다시 <strong class="text-white">질병의 증거처럼</strong> 쓰이게 됩니다.
+            </p>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              그래서 저희는 뇌파로도, 설문으로도 '근육-뇌 축 지수'나 '뇌 근력 나이'를 만들지 않습니다. 악력과 근육량은 악력계·체성분계의 영역이고, 저희가 드리는 것은 <strong class="text-slate-300">각성 상태의 방향, 이완 전환의 폭, 4주 추세</strong>입니다.
+            </p>
+          </div>
+
+          <h3 class="text-lg font-bold text-white pt-2">② 그럼 무엇을 보나 — 운동 전후의 각성 방향</h3>
+          <p>
+            이마 좌우 뇌파에서 실제로 읽는 것은 다섯 가지입니다. <strong class="text-white">알파(8~12Hz)</strong>는 눈을 감았을 때 커지고, <strong class="text-white">세타(4~8Hz)</strong>가 이마에 오래 깔리면 졸림이나 멍함 쪽, <strong class="text-white">SMR(12~15Hz)과 저베타</strong>의 균형은 깨어 있는 집중의 안정도, <strong class="text-white">고베타(20Hz 이상)</strong>는 턱과 이마의 긴장이 섞였는지를 보여 줍니다. 여기에 <strong class="text-white">좌우 진폭과 동조</strong>를 더합니다.
+          </p>
+          <p>
+            운동과 연결해 볼 때 의미가 있는 것은 <strong class="text-white">운동 직후 고베타와 근긴장이 얼마나 빨리 내려오는가</strong>입니다. 무거운 무게를 든 날은 턱과 어깨에 힘이 남아 고베타가 오래 깔릴 수 있습니다. 이때 '집중이 안 된다'고 판단하면 틀립니다. 몸의 긴장이 섞인 것과 뇌의 각성이 높은 것은 다르게 읽어야 합니다. 반대로 <strong class="text-white">운동 뒤 세타가 오래 남고 알파 전환이 더디면</strong> 각성이 떨어지는 쪽입니다.
+          </p>
+          <p>
+            측정 조건은 늘 같게 맞춥니다. <strong class="text-white">운동 전 5분(폐안 안정)</strong>과 <strong class="text-white">운동 후 10~15분(같은 자세, 폐안 5분)</strong>을 한 쌍으로 잽니다. 운동은 같은 종류·같은 무게·같은 세트 수로 하고, 그날의 수면 시간과 카페인을 기록합니다. 이 조건이 흔들리면 운동 전후 차이가 무엇 때문인지 알 수 없습니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">③ 오늘 주제에 맞춘 설계 — '운동한 날'과 '안 한 날'을 짝으로</h3>
+          <p>
+            이 주제에서 측정을 설계하는 방법은 하나입니다. <strong class="text-white">같은 요일, 같은 시간대에 두 번</strong> 재는 것입니다. 한 번은 근력 운동을 한 날, 한 번은 하지 않은 날입니다. 두 회차의 <strong class="text-white">폐안 5분 구간</strong>에서 알파 상승 폭과 고베타 비중을 비교합니다. 4주에 세 번 이상 쌓이면 그 사람의 '운동이 각성을 어디로 밀어 올리는지'가 보입니다.
+          </p>
+          <p>
+            여기서 기대할 것을 분명히 해 두겠습니다. 이 설계로 알 수 있는 것은 <strong class="text-white">운동이 각성 조절에 남긴 흔적</strong>입니다. 젖산이 얼마나 올랐는지, IGF-1이 얼마나 올랐는지, 그것이 해마에 작용했는지는 알 수 없습니다. 대신 <strong class="text-white">운동 후 기분 1~5, 그날 오후 집중 1~5, 잠든 시각</strong>을 함께 기록하면, 뇌파의 흔들림과 몸의 느낌이 같은 방향인지 확인할 수 있습니다.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-2">A · 운동 후 과열형</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                운동 뒤 <strong class="text-white">2시간이 지나도 머리가 뜨겁고 잠들기 어렵습니다.</strong> 이마 고베타와 근긴장이 잘 내려오지 않습니다. 이 유형은 <strong class="text-white">강도를 낮추고 마무리 5분 걷기</strong>를 먼저 넣습니다.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-2">B · 운동 후 저각성형</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                운동을 하고 나면 <strong class="text-white">오히려 멍하고 앉아 있고 싶습니다.</strong> 세타가 오래 깔리고 알파 전환이 더디게 나옵니다. 이 유형은 <strong class="text-white">운동 전 식사와 수분</strong>, 그리고 운동 시간대를 먼저 조정합니다.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-2">C · 차이 없음형</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                운동 전후 값이 거의 같습니다. 이건 <strong class="text-white">실패가 아닙니다.</strong> 측정일의 수면·카페인·강도가 달랐을 수 있으니, <strong class="text-white">조건을 고정해 4주에 세 번</strong> 더 쌓은 뒤 판단합니다.
+              </p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            ※ 위 세 유형은 상담 현장에서 흔히 보는 패턴을 일상 언어로 옮긴 것으로, 진단적 분류가 아닙니다. 같은 사람도 그 주의 수면과 강도에 따라 유형을 오갑니다. B가 오래 이어지면서 <strong class="text-slate-300">어지럼·두근거림·숨참</strong>이 함께 있다면, 훈련을 조정하기 전에 <strong class="text-slate-300">진료</strong>가 먼저입니다.
+          </p>
+
+          <div class="p-5 rounded-2xl bg-brand-navy border border-brand-blue/30 my-6">
+            <h4 class="text-sm font-bold text-cyan-300 mb-2">🔍 최근 한 달 30초 셀프 체크</h4>
+            <p class="text-xs text-slate-300 leading-relaxed mb-2">
+              아래 세 문장 중 <strong class="text-white">두 개 이상</strong>이 해당된다면, 이번 주는 '무게 더 들기'보다 <strong class="text-white">동작 수와 마무리 루틴</strong>을 먼저 손보는 것이 순서입니다.
+            </p>
+            <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-5">
+              <li><strong>① 운동한 날 저녁 머리가 뜨겁고 잠이 늦게 옵니다.</strong> 강도가 각성을 과하게 올렸을 수 있습니다. 마무리 5분 걷기부터 넣어 보세요.</li>
+              <li><strong>② 운동 다음 날 계단에서 다리가 흔들리고 허리가 먼저 아픕니다.</strong> 근육이 아니라 자세·호흡 문제일 수 있습니다. 무게를 낮추고 동작을 먼저 확인합니다.</li>
+              <li><strong>③ 3개월째 같은 무게, 같은 횟수입니다.</strong> 근력은 부하가 늘어야 늘어납니다. 4주마다 횟수 1~2회 또는 무게 5%를 조정합니다.</li>
+            </ul>
+            <p class="text-xs text-slate-400 pt-2">
+              ※ 이 신호들은 질환의 증상이 아니라 <strong class="text-slate-300">운동 조건을 점검할 지점</strong>입니다. ②가 허리·무릎 통증과 함께 오래 이어진다면 <strong class="text-slate-300">의료기관 상담</strong>이 먼저입니다.
+            </p>
+          </div>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-2xl font-bold text-white flex items-start gap-3 border-b border-white/10 pb-3">
+            <span class="text-brand-gold shrink-0">정리</span> <span>· 오늘 기억할 세 문장</span>
+          </h2>
+          <div class="grid grid-cols-1 gap-4 my-2">
+            <div class="p-5 rounded-2xl bg-brand-navy border border-brand-gold/30">
+              <p class="text-sm text-slate-200 leading-relaxed">
+                <strong class="text-white">① 근육은 신호를 보내는 기관입니다. 다만 그 신호가 사람의 인지를 바꾼다는 증거는 아직 쥐와 세포 수준입니다.</strong> 젖산(엘 하예크 등 2019), 카텝신 B(문 등 2016), 키누레닌 대사(아구델로 등 2014)는 모두 쥐 실험에서 확인된 경로입니다. 사람에서는 <strong class="text-white">저항성 운동 후 혈중 IGF-1이 평균 10.34 ng/ml 올랐다</strong>는 메타분석(장 등 2020) 정도가 단단한 숫자입니다.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brand-navy border border-white/10">
+              <p class="text-sm text-slate-200 leading-relaxed">
+                <strong class="text-white">② 인과에 가장 가까운 연구는 '주 1~2회, 6~8회 2세트, 6~12개월'이었습니다.</strong> 65~75세 여성 155명은 12개월 뒤 Stroop 과제가 12.6%·10.9% 빨라졌고(대조군 −0.5%, 리우-암브로즈 등 2010), 70~80세 경도인지장애 여성 86명은 6개월에 실행기능과 연합기억이 좋아졌습니다(나가마츠 등 2012). 효과는 <strong class="text-white">실행기능 중에서도 선택적 주의</strong>에 좁게 나타났고, 뇌 부피가 늘지는 않았습니다.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brand-navy border border-white/10">
+              <p class="text-sm text-slate-200 leading-relaxed">
+                <strong class="text-white">③ 뇌파로 마이오카인을 재지 않습니다. 대신 운동 전후의 각성 방향을 잽니다.</strong> 주 2회 큰 근육 2~3동작, 6~8회 2세트, 마무리 5분 걷기, 그리고 운동한 날의 기분·집중 1~5 기록. 이 네 가지가 지금 근거로 할 수 있는 전부이고, 그것으로 충분히 의미 있는 일입니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-2xl font-bold text-white flex items-start gap-3">
+            <span class="text-brand-gold shrink-0">04.</span> <span>주 2회 실전 근력 루틴 4단계 — 동작·강도·호흡·기록</span>
+          </h2>
+          <p>
+            여기까지 읽고 나면 자연스러운 질문이 남습니다. <strong class="text-white">"그래서 이번 주에 뭘 들면 되나?"</strong> 오늘의 4단계는 <strong class="text-white">뇌를 위한 특별한 운동을 찾는 것이 아니라, 근육이 신호를 만들 조건을 만드는 절차</strong>입니다. 02에서 확인한 연구들의 프로토콜(주 1~2회, 6~8회 2세트, 자세가 유지되면 무게 상향)을 그대로 가져왔습니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">① 큰 근육 2~3동작, 주 2회 — 부위보다 '동작'으로 묶기</h3>
+          <p>
+            처음 시작할 때는 부위별로 나누는 것보다 <strong class="text-white">큰 근육을 쓰는 동작 두세 개</strong>로 묶는 편이 오래 갑니다. 기준은 네 가지 움직임입니다. <strong class="text-white">앉았다 일어나기(스쿼트)</strong>, <strong class="text-white">엉덩이를 뒤로 빼며 숙이기(힙힌지)</strong>, <strong class="text-white">밀기(푸시업·체스트프레스)</strong>, <strong class="text-white">당기기(로우·풀다운)</strong>. 이중 두세 개를 골라 하루에 몰아서 하고, <strong class="text-white">주 2회</strong>면 충분합니다.
+          </p>
+          <p>
+            연구에서 쓴 프로그램도 화려하지 않았습니다. 12개월 연구는 바이셉스 컬·트라이셉스 익스텐션·시티드 로우·랫풀다운·레그프레스·햄스트링 컬·카프레이즈에 <strong class="text-white">미니 스쿼트·미니 런지</strong>를 더한 구성이었고, 6개월 연구도 같은 계열이었습니다. 요가나 필라테스처럼 정교한 동작이 아니라 <strong class="text-white">큰 근육에 부하를 거는 단순한 동작</strong>이었습니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">② 강도는 '2~3회 더 할 수 있을 때' 멈추기 — 6~8회 2세트가 출발점</h3>
+          <p>
+            가장 흔한 실수는 <strong class="text-white">너무 가볍게, 너무 많이</strong> 하는 것입니다. 메타분석에서 유의했던 조건은 <strong class="text-white">중강도 이상</strong>이었고, 저강도는 유의하지 않았습니다(노시 등 2018). 반대로 고강도는 급성 효과가 41%에서만 나왔습니다(황 등 2022).
+          </p>
+          <p>
+            출발점은 이렇습니다. 한 세트에 <strong class="text-white">6~8회</strong>, <strong class="text-white">2세트</strong>. 마지막 1~2회는 분명히 힘들지만 자세가 무너지지 않는 무게를 고릅니다. 다 하고 나서 <strong class="text-white">"2~3회는 더 할 수 있었겠다"</strong> 싶은 정도가 적당합니다. 익숙해지면 8회를 채운 뒤 <strong class="text-white">무게를 5% 올리고</strong> 다시 6회로 돌아갑니다. 이렇게 오르내리게 설계하는 것이 연구에서 쓴 '7RM 방식'과 같은 원리입니다.
+          </p>
+          <p>
+            여성이 근력 운동을 꺼리는 이유로 '몸이 커질까 봐'를 많이 말합니다. 위 연구들의 참가자는 모두 여성이었고, 6~8회 2세트로 6~12개월을 했습니다. 그들의 결과는 <strong class="text-white">근파워·보행 속도·인지 과제 수행</strong>이었지 몸집이 아닙니다. 물론 개인차가 있고, 목표에 따라 설계가 달라집니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">③ 세트 사이 60~120초, 그리고 숨을 참지 않기</h3>
+          <p>
+            세트 사이는 <strong class="text-white">60~120초</strong> 쉽니다. 너무 짧으면 다음 세트의 무게가 떨어지고, 너무 길면 몸이 식습니다. 이 시간에 스마트폰을 보면 쉬는 시간이 길어지기 쉬우니 타이머를 쓰는 편이 낫습니다.
+          </p>
+          <p>
+            호흡은 더 중요합니다. <strong class="text-white">무게를 내릴 때 숨을 들이쉬고, 밀어낼 때 내쉽니다.</strong> 무게를 버티려고 숨을 참고 힘을 쓰는 동작(발살바)은 순간적으로 혈압을 크게 올립니다. 여대생 36명 연구에서 고강도 저항성 운동 직후 인지 수행과 전전두엽 산소화가 함께 떨어졌던 것도 이런 호흡·혈류 변화와 무관하지 않습니다(창 등 2017). <strong class="text-white">혈압이 높거나 심혈관 질환이 있다면 무게와 호흡을 먼저 상의</strong>하셔야 합니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">④ 마무리 5분 걷기, 그리고 그날 기록 한 줄</h3>
+          <p>
+            운동을 마치면 바로 앉지 말고 <strong class="text-white">5분 천천히 걷습니다</strong>. 심박과 혈압을 완만하게 내리고, 다음 날 근육통을 줄이는 데 도움이 됩니다. 그리고 그날 <strong class="text-white">기분 1~5, 오후 집중 1~5, 다음 날 근육통 1~5</strong>를 적습니다. 하루 1분이면 됩니다.
+          </p>
+          <p>
+            이 기록이 있어야 뇌파측정 값도 해석됩니다. 운동한 날과 안 한 날의 측정값을 비교할 때, 주관 기록이 같은 방향으로 움직이는지가 훨씬 중요한 정보입니다.
+          </p>
+
+          <div class="p-5 rounded-2xl bg-brand-navy border border-brand-blue/30 my-6">
+            <h4 class="text-sm font-bold text-cyan-300 mb-2">⏱ 왜 하필 '주 2회'인가 — 연구가 정한 절대값이 아니라 운영 기준입니다</h4>
+            <p class="text-xs text-slate-300 leading-relaxed mb-2">
+              연구 프로토콜은 <strong class="text-white">주 1회와 주 2회를 모두 시험</strong>했고, 12개월 연구에서는 <strong class="text-white">주 2회가 주 1회보다 낫지 않았습니다</strong>(리우-암브로즈 등 2010). 그런데도 주 2회를 권하는 이유는 다릅니다. 신체활동 지침이 <strong class="text-white">주 2일 이상의 근력 운동</strong>을 권고하고, 주 2회가 <strong class="text-white">빠진 주를 보완하기 쉽기</strong> 때문입니다.
+            </p>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              주 2회, 6~8회, 2세트, 60~120초, 5% 상향은 <strong class="text-slate-300">연구 프로토콜과 상담에서 쓰는 운영 기준</strong>입니다. 절대값이 아니며, 나이·관절 상태·복용 약·일정에 맞춰 조정합니다. 통증이 있으면 그 동작은 빼고 다른 동작으로 바꾸는 것이 원칙입니다.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+            <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-2">⏱ 바쁜 날 — 최소 버전</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                하루에 <strong class="text-white">한 가지</strong>만 합니다. 의자에서 일어났다 앉기 10회 2세트, 또는 벽 푸시업 10회 2세트. 시간은 <strong class="text-white">3분</strong>이면 됩니다. 기록은 <strong class="text-white">운동한 날 표시</strong> 한 칸이면 충분합니다. 측정은 하지 않아도 됩니다. 기록이 끊기면 비교할 기준이 사라지니 <strong class="text-white">주 2일, 한 줄</strong>을 목표로 하세요.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white/5 border border-brand-gold/30">
+              <h4 class="text-sm font-bold text-brand-gold mb-2">🧠 뇌파측정 회차가 있는 주</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                측정 전날부터 <strong class="text-white">운동 종류·세트·무게, 잠든 시각</strong>을 적어 오시면 해석이 구체해집니다. 측정 당일에는 <strong class="text-white">평소와 같은 강도로 운동</strong>하세요. 일부러 무겁게 들거나 운동을 건너뛰면 값이 달라집니다. 카페인은 3시간 전부터 피하고, 턱과 어깨의 힘을 빼고 5분 앉아 있는 것이 측정 조건입니다.
+              </p>
+            </div>
+          </div>
+
+          <h3 class="text-lg font-bold text-white pt-2">세 자리 — 각각 다르게 씁니다</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-2">직장인</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                문제는 <strong class="text-white">시간과 회복</strong>입니다. 점심시간 25분에 큰 근육 2동작만 하는 편이, 저녁에 두 시간을 잡고 일주일을 거르는 것보다 낫습니다. 회의가 몰린 주에는 <strong class="text-white">주 1회로 줄이되 끊지 않습니다</strong>. 운동을 마친 뒤 오후 집중을 1~5로 적어 두면, 어떤 강도가 본인에게 맞는지 4주 만에 보입니다.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-2">학생·수험생</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                시험 직전에는 <strong class="text-white">고강도보다 중강도</strong>가 안전합니다. 급성 효과 리뷰에서도 중강도가 가장 일관됐고(황 등 2022), 고강도는 오히려 수행이 떨어질 수 있었습니다(창 등 2017). 시험 <strong class="text-white">2주 전부터는 주 2회 20분</strong>으로 고정하고, 새로운 동작은 시도하지 마세요. 근육통이 남으면 그날 공부 효율이 떨어집니다.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-2">부모·시니어</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                목표는 <strong class="text-white">근파워</strong>입니다. 쌍둥이 연구에서 인지 변화와 가장 잘 맞았던 지표도 다리로 힘을 내는 능력이었습니다(스티브스 등 2016). <strong class="text-white">의자에서 일어나기·계단 한 층·밴드 당기기</strong>부터 시작하세요. 어지럼·낙상 위험이 있으면 잡을 곳이 있는 동작만 하고, <strong class="text-white">혈압약·이뇨제 복용 시간</strong>과 운동 시간을 함께 조정해야 합니다. 처방을 바꾸는 것은 반드시 처방한 의사와 상의하세요.
+              </p>
+            </div>
+          </div>
+
+          <h3 class="text-lg font-bold text-white pt-2">4주 확인 설계 — 약속하는 대신, 데이터를 만드는 방법</h3>
+          <p>
+            '요즘 힘이 늘은 것 같다'로 끝내지 않으려면, 자기 조건에서 비교할 수 있어야 합니다. 아래 지표는 종이나 메모에 1분이면 적을 수 있는 것들입니다.
+          </p>
+          <div class="overflow-x-auto my-6">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="bg-white/5 text-slate-200">
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">지표</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">어떻게 적나</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">무엇을 알 수 있나</th>
+                </tr>
+              </thead>
+              <tbody class="text-slate-300">
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">운동한 날 수</td>
+                  <td class="px-3 py-2.5 border border-white/10">주에 몇 회 했는지 표시만</td>
+                  <td class="px-3 py-2.5 border border-white/10">효과를 논하기 전에 확인해야 할 <strong class="text-white">최소 조건</strong></td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">운동 후 기분 1~5</td>
+                  <td class="px-3 py-2.5 border border-white/10">끝나고 10분 안에 한 번</td>
+                  <td class="px-3 py-2.5 border border-white/10">강도가 본인에게 맞는지. <strong class="text-white">과열형</strong>을 걸러내는 지표</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">오후 집중 1~5</td>
+                  <td class="px-3 py-2.5 border border-white/10">오후 2~4시 사이 한 번</td>
+                  <td class="px-3 py-2.5 border border-white/10">운동한 날과 안 한 날의 차이. 뇌파 값과 비교할 짝</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">다음 날 근육통 1~5</td>
+                  <td class="px-3 py-2.5 border border-white/10">기상 후 한 번, 부위 표시</td>
+                  <td class="px-3 py-2.5 border border-white/10">무게 상향이 맞았는지. 4일 이상 남으면 과부하</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">한 문장</td>
+                  <td class="px-3 py-2.5 border border-white/10">본인이 직접 쓰는 한 문장</td>
+                  <td class="px-3 py-2.5 border border-white/10">숫자로 안 잡히는 단서. 다음 4주의 재료</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="p-5 rounded-2xl bg-brand-navy border border-brand-blue/30 my-6">
+            <h4 class="text-sm font-bold text-cyan-300 mb-2">📋 비교할 때 지킬 네 가지</h4>
+            <ul class="text-xs text-slate-300 leading-relaxed space-y-2 list-disc pl-5">
+              <li><strong class="text-white">같은 요일·같은 시간대에 잽니다.</strong> 월요일 오전과 금요일 저녁은 다른 조건입니다.</li>
+              <li><strong class="text-white">운동 조건을 함께 붙입니다.</strong> 종류·세트·무게가 다른 날의 값을 나란히 놓으면 차이를 읽을 수 없습니다.</li>
+              <li><strong class="text-white">한 번으로 판정하지 않습니다.</strong> 개인차와 날짜 변동이 큽니다. 4주에 세 번 이상 쌓아 보세요.</li>
+              <li><strong class="text-white">주관 지표를 버리지 않습니다.</strong> 기분·집중과 뇌파 값이 어긋날 때, 그 차이가 오히려 정보입니다.</li>
+            </ul>
+          </div>
+
+          <h3 class="text-lg font-bold text-white pt-2">미나월드의 진행 순서</h3>
+          <div class="overflow-x-auto my-6">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="bg-white/5 text-slate-200">
+                  <th class="px-3 py-2.5 border border-white/10 font-bold whitespace-nowrap">단계</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">무엇을 하나</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">무엇이 남는가</th>
+                </tr>
+              </thead>
+              <tbody class="text-slate-300">
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">① 뇌파측정<br><span class="text-[11px] font-normal text-slate-400">기준선 확인</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">무선 EEG(이마 좌우 FP1·FP2)로 개안·폐안·이완 구간을 측정하고 알파·세타·SMR·고베타 상대 세기를 확인</td>
+                  <td class="px-3 py-2.5 border border-white/10">각성 기준선 결과지(간편 8항목·종합 10항목)</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">② 프로토콜 설계</td>
+                  <td class="px-3 py-2.5 border border-white/10">과각성·저각성 방향과 대역 비율을 보고 훈련 목표와 난이도를 정함. 운동 기록 세 줄을 목표에 넣을지는 <strong class="text-white">상담에서 함께</strong> 결정</td>
+                  <td class="px-3 py-2.5 border border-white/10">이번 회차에 무엇을 보상할지 정한 훈련 설계</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">③ 1:1 피드백 훈련<br><span class="text-[11px] font-normal text-slate-400">1회 약 40분</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">화면·소리 피드백을 보며 훈련. 눈 움직임이 커지면 피드백이 잠시 꺼지는 방식으로 값을 보호</td>
+                  <td class="px-3 py-2.5 border border-white/10">MINA WORLD 앱에 쌓이는 회차 기록과 추이</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">④ 재측정<br><span class="text-[11px] font-normal text-slate-400">4주 단위</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">같은 조건(비슷한 요일·시간·운동량)으로 다시 측정하고, <strong class="text-white">운동한 날</strong>과 <strong class="text-white">안 한 날</strong>의 값을 비교</td>
+                  <td class="px-3 py-2.5 border border-white/10">달라진 항목·그대로인 항목의 구분, 다음 4주 계획</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            기록은 <strong class="text-white">MINA WORLD</strong> 앱의 <strong class="text-white">NEURO TRAINING</strong>에 회차별로 쌓이고, 측정 결과지는 <strong class="text-white">MY BRAIN</strong>에서 이전 결과와 나란히 비교됩니다. 뇌파 대역이 각각 무엇을 뜻하는지는 <a href="article-2026-11-21-alpha-smr-beta-brainwaves.html" class="text-brand-blue hover:underline">알파파·SMR파·하이베타파 편</a>에, 결과지 8항목의 의미는 <a href="article-2026-11-25-eeg-measurement-guide.html" class="text-brand-blue hover:underline">뇌파측정 안내 편</a>에, 훈련의 원리와 진행 방식은 <a href="article-2026-11-26-neurofeedback-complete-guide.html" class="text-brand-blue hover:underline">뉴로피드백 완벽 가이드</a>에 더 자세히 정리해 두었습니다. 유산소 운동이 해마와 BDNF에 미치는 영향은 <a href="article-exercise-bdnf.html" class="text-brand-blue hover:underline">러닝과 BDNF 편</a>에, 앉아 있는 시간이 전두엽 혈류를 떨어뜨리는 문제는 <a href="article-2026-11-20-rhythm-movement-brain-bloodflow.html" class="text-brand-blue hover:underline">좌식과 리듬 혈류 편</a>에 이어집니다.
+          </p>
+          <p class="text-xs text-slate-400 leading-relaxed bg-white/5 border border-white/10 rounded-xl p-4">
+            ※ 여기서 분명히 해 두겠습니다. <strong class="text-slate-300">뉴로피드백이 근력·근육량·마이오카인 분비를 늘린다는 사람 대상 연구는 아직 없습니다.</strong> 02에서 본 연구들은 근육이 내보내는 물질과 인지 과제 수행을 본 것이고, 뉴로피드백 연구가 아닙니다. 그리고 뇌파로 마이오카인 농도나 근육량을 재는 것도 아닙니다. 근감소증·관절 질환·심혈관 질환처럼 진단과 치료가 필요한 경우의 판정과 치료는 <strong class="text-slate-300">의료기관의 영역</strong>이고, 저희는 그 판정을 대신하지 않습니다. 미나월드가 약속하는 것은 ① 측정 시점의 대역·좌우 상태 확인 ② 그 방향에 맞춘 훈련 설계 ③ 회차 기록 ④ 4주 단위 재측정까지입니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">자주 묻는 질문</h3>
+          <div class="space-y-3 my-6">
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-1.5">Q1. 근력 운동만 하면 유산소는 안 해도 되나요?</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                아닙니다. 메타분석의 결론도 <strong class="text-white">유산소와 저항성 운동을 함께</strong>였고(노시 등 2018), 신체활동 지침도 둘을 같이 권합니다. 저항성 운동은 실행기능 쪽에 조금 더 붙어 있고, 유산소는 심폐·혈류·해마 쪽 근거가 두껍습니다. 하나를 고르는 문제가 아니라 <strong class="text-white">주에 둘 다 넣는 문제</strong>입니다.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-1.5">Q2. 여성이 근력 운동을 하면 몸이 커지나요?</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                위 연구들의 참가자는 모두 여성이었고, 6~8회 2세트로 6~12개월을 했습니다. 그 결과는 <strong class="text-white">근파워·보행 속도·인지 과제 수행</strong>이었습니다. 물론 목표와 식사에 따라 다르고, 몸집 변화는 개인차가 큽니다. 다만 <strong class="text-white">'근력 운동 = 벌크업'</strong>이라는 등식으로 시작을 미룰 이유는 없습니다.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-1.5">Q3. 운동하고 나면 머리가 더 멍한데요.</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                흔한 경우입니다. <strong class="text-white">고강도·숨 참기·탈수·운동 전 공복</strong>이 겹치면 그럴 수 있습니다. 여대생 36명 연구에서는 고강도 저항성 운동 직후 수행과 전전두엽 산소화가 함께 낮아졌습니다(창 등 2017). 강도를 <strong class="text-white">중강도로 낮추고</strong>, 세트 사이에 물을 마시고, 마무리 5분 걷기를 넣어 보세요. 어지럼이나 두근거림이 함께 오면 진료가 먼저입니다.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-1.5">Q4. 뇌파로 근육-뇌 축이나 치매 위험을 알 수 있나요?</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                알 수 없습니다. 마이오카인·IGF-1은 혈액 속 분자이고, 이마 두 지점의 표면 뇌파로는 잡히지 않습니다. 치매 위험은 코호트 연구에서도 <strong class="text-white">개인 예측이 아니라 집단 통계</strong>로 제시됩니다. 저희가 보는 것은 <strong class="text-white">각성의 방향, 이완 전환의 폭, 4주 추세</strong>입니다.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-1.5">Q5. 단백질이나 보충제는 어떻게 하나요?</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                이 글의 범위 밖입니다. 다만 원칙은 분명합니다. <strong class="text-white">신장 질환이 있거나 약을 복용 중이라면 보충제부터 사지 말고 먼저 진료·상담</strong>을 받으세요. 근력 운동의 효과는 보충제보다 <strong class="text-white">부하와 반복</strong>에서 먼저 나옵니다.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-1.5">Q6. 어떤 경우 운동 전에 진료를 먼저 받아야 하나요?</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                <strong class="text-white">가슴 통증·호흡 곤란·실신, 조절되지 않는 혈압, 최근 심혈관 사건, 급성 허리·관절 통증, 원인을 모르는 어지럼</strong>이 있으면 운동을 시작하기 전에 진료를 받으세요. 미나월드의 뇌파측정과 뉴로피드백은 그 진단과 치료를 대신하지 않습니다.
+              </p>
+            </div>
+          </div>
+
+          <h3 class="text-lg font-bold text-white pt-2">이용 안내</h3>
+          <p>
+            뇌파측정과 뉴로피드백은 <strong class="text-white">1회 단회</strong>부터 <strong class="text-white">10·20·30회</strong> 단위로 진행합니다. 1회는 약 40분, 권장 리듬은 주 1~2회, 변화 확인은 4주 단위 재측정으로 합니다. 처음 오시는 날에는 <strong class="text-white">최근 받은 결과지가 있다면 지참</strong>, <strong class="text-white">지난 2주간 운동 종류와 횟수</strong>, <strong class="text-white">잠든 시각과 오후 집중의 변화</strong>를 메모해 오시면 해석이 훨씬 구체해집니다. 기업·기관의 워크숍은 인원과 장소에 따라 별도로 안내드립니다.
+          </p>
+
+          <div class="p-5 rounded-2xl bg-brand-navy border border-brand-gold/30 my-6">
+            <h4 class="text-sm font-bold text-brand-gold mb-2">💬 예약·비용 안내</h4>
+            <p class="text-xs text-slate-300 leading-relaxed mb-3">
+              <strong class="text-white">금액과 구성은 1:1 상담 및 예약 시 안내해 드립니다.</strong> 상담에서는 요즘의 운동 습관과 강도, 관절·혈압 상태, 잠든 시각과 오후 집중의 변화, 최근 받은 결과지의 대역 항목을 먼저 듣고 그에 맞춰 회차 구성을 함께 정합니다.
+            </p>
+            <a href="contact.html" class="inline-block px-5 py-2 rounded-full bg-brand-accent hover:bg-brand-accentHover text-white text-xs font-bold transition">1:1 상담·예약 문의하기</a>
+          </div>
+
+          <!-- 하단 비의료 고지 (필수) -->
+          <div class="p-5 rounded-2xl bg-brand-accent/10 border border-brand-accent/40 my-6">
+            <p class="text-xs text-slate-200 leading-relaxed">
+              ⚠️ <strong class="text-white">본 글은 뇌과학 연구 동향과 비의료 웰니스 훈련 정보를 안내하는 글입니다.</strong>
+            </p>
+            <p class="text-xs text-slate-300 leading-relaxed mt-2">
+              미나월드의 뇌파측정과 뉴로피드백은 의료기관의 진단·치료를 대체하지 않는 <strong class="text-white">비의료 두뇌 훈련·뇌 컨디션 관리 서비스</strong>입니다. 근력이 줄어드는 데에는 나이·영양·호르몬·만성질환·복용 중인 약 등 여러 원인이 있을 수 있고, 근감소증이나 관절 질환의 판정과 치료는 의료기관의 영역입니다. 가슴 통증·호흡 곤란·어지럼이 있거나, 혈압이 조절되지 않거나, 최근 심혈관 사건·수술이 있었다면 운동을 시작하기 전에 의료기관에서 진료를 받으시길 권합니다. 본 프로그램은 약물 복용의 대체나 조절을 목적으로 하지 않으며, 뇌파로 근육량·근력·치매 위험을 판정한다고 약속하지 않습니다.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 my-6">
+            <a href="diagnostic.html" class="p-4 rounded-2xl bg-brand-card/70 border border-white/10 hover:border-brand-accent/50 transition block">
+              <span class="text-[11px] font-bold text-brand-accent block mb-1">1분 자가진단</span>
+              <span class="text-sm font-bold text-white block mb-1">내 뇌 컨디션 먼저 확인</span>
+              <span class="text-[11px] text-slate-400">수면·스트레스·집중·번아웃 유형</span>
+            </a>
+            <a href="programs.html" class="p-4 rounded-2xl bg-brand-card/70 border border-white/10 hover:border-brand-blue/50 transition block">
+              <span class="text-[11px] font-bold text-brand-blue block mb-1">PROGRAM</span>
+              <span class="text-sm font-bold text-white block mb-1">프로그램 전체 보기</span>
+              <span class="text-[11px] text-slate-400">1:1 코칭 · 기업 워크숍 · 시니어 케어</span>
+            </a>
+            <a href="contact.html" class="p-4 rounded-2xl bg-brand-accent/15 border border-brand-accent/40 hover:bg-brand-accent/25 transition block">
+              <span class="text-[11px] font-bold text-brand-accent block mb-1">CONTACT</span>
+              <span class="text-sm font-bold text-white block mb-1">상담·방문 문의</span>
+              <span class="text-[11px] text-slate-300">카카오톡 · 전화 010-5424-0807</span>
+            </a>
+          </div>
+
+          <div class="mt-4 p-5 rounded-2xl bg-brand-card border border-brand-blue/40 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <h4 class="text-base font-bold text-white mb-1">🧠 1:1 뇌파측정 &amp; 뉴로피드백 체험</h4>
+              <p class="text-xs text-slate-400">기준선 측정 + 맞춤 프로토콜 훈련 + 4주 단위 변화 추적</p>
+            </div>
+            <a href="contact.html" class="px-6 py-2.5 rounded-full bg-brand-accent hover:bg-brand-accentHover text-white text-xs font-bold shrink-0 transition">
+              상담 신청하기
+            </a>
+          </div>
+        </section>
+
+      </div>
+    </article>
+
+    <!-- 공유 및 하단 내비게이션 -->
+    <div class="py-8 border-t border-b border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-semibold">
+      <div class="flex items-center gap-3">
+        <span class="text-slate-400">아티클 공유하기:</span>
+        <button onclick="copyCurrentUrl()" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-white border border-white/10 transition flex items-center gap-1.5">
+          <span>🔗 링크 복사</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="community.html" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition">
+          목록으로 돌아가기
+        </a>
+        <a href="contact.html" class="px-5 py-2 rounded-xl bg-brand-accent hover:bg-brand-accentHover text-white shadow-md transition">
+          1:1 프로그램 상담 신청
+        </a>
+      </div>
+    </div>
+
+    <!-- 다른 요일의 '하루 한 스푼, 뇌과학' 추천 링크 -->
+    <section class="mt-16">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-xl font-bold text-white flex items-center gap-2">
+          <span>✨</span> 함께 읽으면 좋은 뇌과학 인사이트
+        </h3>
+        <a href="community.html" class="text-xs text-brand-accent hover:underline">전체보기 →</a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <a href="article-exercise-bdnf.html" class="p-5 rounded-2xl bg-brand-card/60 hover:bg-brand-card border border-white/10 hover:border-amber-400/40 transition block group">
+          <div class="text-[11px] text-amber-300 font-bold mb-1">금요일 · 러닝과 BDNF</div>
+          <h4 class="text-sm font-bold text-white group-hover:text-amber-300 transition mb-1">
+            가벼운 러닝이 뇌의 BDNF(뇌신경성장인자)를 폭발시키는 원리
+          </h4>
+          <p class="text-xs text-slate-400 line-clamp-2">유산소 운동과 해마 신경세포의 연결이 궁금할 때</p>
+        </a>
+
+        <a href="article-2026-11-20-rhythm-movement-brain-bloodflow.html" class="p-5 rounded-2xl bg-brand-card/60 hover:bg-brand-card border border-white/10 hover:border-amber-400/40 transition block group">
+          <div class="text-[11px] text-amber-300 font-bold mb-1">금요일 · 좌식과 리듬 혈류</div>
+          <h4 class="text-sm font-bold text-white group-hover:text-amber-300 transition mb-1">
+            앉아만 있으면 오후에 머리가 멍해지는 이유 — 리듬 움직임이 켜는 전두엽 혈류와 세로토닌 스위치
+          </h4>
+          <p class="text-xs text-slate-400 line-clamp-2">오래 앉아 있을 때 머리가 무거운 이유가 궁금할 때</p>
+        </a>
+
+        <a href="article-2026-12-03-movement-brain-neuroplasticity.html" class="p-5 rounded-2xl bg-brand-card/60 hover:bg-brand-card border border-white/10 hover:border-emerald-400/40 transition block group">
+          <div class="text-[11px] text-emerald-300 font-bold mb-1">목요일 · 움직임과 신경가소성</div>
+          <h4 class="text-sm font-bold text-white group-hover:text-emerald-300 transition mb-1">
+            운동은 근육만을 위한 것이 아닙니다 — 움직임이 깨우는 뇌 혈류·해마·신경가소성
+          </h4>
+          <p class="text-xs text-slate-400 line-clamp-2">운동이 뇌에 미치는 전체 그림과 지침이 궁금할 때</p>
+        </a>
+
+        <a href="article-2026-11-26-neurofeedback-complete-guide.html" class="p-5 rounded-2xl bg-brand-card/60 hover:bg-brand-card border border-white/10 hover:border-cyan-400/40 transition block group">
+          <div class="text-[11px] text-cyan-300 font-bold mb-1">목요일 · 뉴로피드백 가이드</div>
+          <h4 class="text-sm font-bold text-white group-hover:text-cyan-300 transition mb-1">
+            뉴로피드백 완벽 가이드 — 원리부터 진행 과정·대상별 활용까지
+          </h4>
+          <p class="text-xs text-slate-400 line-clamp-2">측정과 훈련이 어떻게 진행되는지 궁금할 때</p>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 푸터 (아임웹 정보 100% 반영) -->
+  <footer class="py-14 border-t border-white/10 text-xs text-slate-400 bg-brand-dark/95">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+        <!-- 1열: 브랜드 로고 및 저작권 -->
+        <div>
+          <h4 class="text-base font-bold text-white tracking-wider mb-2 font-serif">MINA WORLD</h4>
+          <p class="text-slate-500 text-xs">© 2026 Make.</p>
+        </div>
+
+        <!-- 2열: SITEMAP -->
+        <div>
+          <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-3">SITEMAP</h4>
+          <ul class="space-y-2 text-slate-400">
+            <li><a href="about.html" class="hover:text-white transition">ABOUT US</a></li>
+            <li><a href="programs.html" class="hover:text-white transition">PROGRAM</a></li>
+            <li><a href="community.html" class="hover:text-white transition">COMMUNITY</a></li>
+            <li><a href="contact.html" class="hover:text-white transition">CONTACT</a></li>
+          </ul>
+        </div>
+
+        <!-- 3열: SERVICE & BANK -->
+        <div>
+          <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">SERVICE</h4>
+          <p class="text-slate-300 font-medium mb-1">010-5424-0807</p>
+          <p class="text-slate-500 mb-0.5">Mon - Fri AM 09:00 - 18:00</p>
+          <p class="text-slate-500 mb-4">Sat.Sun.Red-Day Off</p>
+
+          <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">BANK</h4>
+          <p class="text-slate-400">KAKAO BANK 3333-37-1190044</p>
+        </div>
+
+        <!-- 4열: INSTAGRAM, NAVER, KAKAO TALK -->
+        <div>
+          <div class="mb-3">
+            <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">INSTAGRAM</h4>
+            <a href="https://www.instagram.com/wellnessworld.zip" target="_blank" class="text-slate-400 hover:text-brand-accent transition break-all">https://www.instagram.com/wellnessworld.zip</a>
+          </div>
+          <div class="mb-3">
+            <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">NAVER</h4>
+            <a href="https://naver.me/xhPGBxC0" target="_blank" class="text-slate-400 hover:text-brand-accent transition break-all">https://naver.me/xhPGBxC0</a>
+          </div>
+          <div>
+            <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">KAKAO TALK</h4>
+            <a href="http://pf.kakao.com/_WxmhEX" target="_blank" class="text-slate-400 hover:text-brand-accent transition break-all">http://pf.kakao.com/_WxmhEX</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 구분선 -->
+      <div class="border-t border-white/10 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-slate-500 mb-6">
+        <div>
+          <span>Seoul, Korea</span>
+          <span class="mx-2">|</span>
+          <span>Biz License 893-53-00975</span>
+          <span class="mx-2">|</span>
+          <span>© 2026 MINA WORLD. All rights reserved</span>
+        </div>
+        <div class="flex gap-4">
+          <a href="#" class="hover:text-slate-300 transition">Terms of Use</a>
+          <span class="text-slate-600">|</span>
+          <a href="#" class="hover:text-slate-300 transition">Privacy</a>
+        </div>
+      </div>
+
+      <!-- 맨 하단 한 줄 사업자 상세 정보 -->
+      <div class="text-[11px] text-slate-600 leading-relaxed">
+        상호명: 미나월드 대표자: 이미나 사업장주소: 서울 송파구 오금로46길 41 (가락동) 2층 2567호 연락처: 01054240807 사업자등록번호: 893-53-00975 대표자 이메일: minawellnesslab@gmail.com
+      </div>
+    </div>
+  </footer>
+
+
+  <script>
+    // 읽기 진행률 표시
+    window.addEventListener('scroll', function() {
+      var winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+      var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      var scrolled = (winScroll / height) * 100;
+      var bar = document.getElementById('reading-bar');
+      if (bar) {
+        bar.style.width = scrolled + '%';
+      }
+    });
+
+    // 현재 URL 클립보드 복사
+    function copyCurrentUrl() {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(window.location.href).then(function() {
+          alert('아티클 링크가 복사되었습니다! 원하는 곳에 공유해보세요.');
+        });
+      } else {
+        alert('주소창의 링크를 복사해주세요: ' + window.location.href);
+      }
+    }
+  </script>
+</body>
+</html>
