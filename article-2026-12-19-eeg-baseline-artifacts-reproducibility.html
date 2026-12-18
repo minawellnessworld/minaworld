@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TTMVKBHNZM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-TTMVKBHNZM');
+  </script>
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  <script>
+    if (location.protocol === 'http:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+      location.replace(location.href.replace('http:', 'https:'));
+    }
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>어제와 오늘의 뇌파 숫자가 다른 이유 — 뇌파 측정의 기준선·잡음(아티팩트)과 재현성의 과학 | 하루 한 스푼, 뇌과학 - MINA Wellness World</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+  <meta name="description" content="같은 사람의 뇌파 숫자가 어제와 오늘 다르게 나오는 이유를 세 층으로 정리했습니다. 수면·카페인·일주기·스트레스로 인한 실제 상태 변동, 눈 깜박임(EOG)과 턱·이마 근긴장(EMG)이 델타·세타·고베타에 섞이는 방식, 전극 접촉과 임피던스, 정량뇌파(QEEG) 검사-재검사 신뢰도 연구의 실제 수치(5분 0.92, 12~16주 0.84, 2주 ICC 0.66~0.88), 개안·폐안·카페인·일주기·수면박탈 연구, FP1·FP2에서 볼 수 있는 것과 없는 것, 정확한 기준선을 남기는 측정 전후 4단계 루틴까지 담았습니다." />
+  <meta name="keywords" content="뇌파, EEG, 정량뇌파, QEEG, 검사-재검사 신뢰도, test-retest reliability, 뇌파 아티팩트, 눈 깜박임, EOG, 근긴장, EMG, 전극 임피던스, 개안 폐안, 알파파, 세타파, 베타파, 카페인, 일주기, 수면 부족, 기준선, FP1, FP2, 뉴로피드백, 뉴로웰니스, 미나월드" />
+  <meta name="robots" content="index, follow" />
+  <meta name="google-site-verification" content="Vi6kKPe24ViYvS4NbUpW02Nco_04PP_qHLX9UmNT3QM" />
+  <meta name="naver-site-verification" content="b397311e6eb26e5eec40f3994740c10e6a243a4a" />
+  <link rel="canonical" href="https://www.minaworld.co.kr/article-2026-12-19-eeg-baseline-artifacts-reproducibility.html" />
+  <meta property="og:site_name" content="MINA Wellness World" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.minaworld.co.kr/article-2026-12-19-eeg-baseline-artifacts-reproducibility.html" />
+  <meta property="og:title" content="어제와 오늘의 뇌파 숫자가 다른 이유 — 뇌파 측정의 기준선·잡음(아티팩트)과 재현성의 과학 | 하루 한 스푼, 뇌과학 - MINA Wellness World" />
+  <meta property="og:description" content="같은 사람의 뇌파 숫자가 어제와 오늘 다르게 나오는 이유를 세 층으로 정리했습니다. 수면·카페인·일주기·스트레스로 인한 실제 상태 변동, 눈 깜박임(EOG)과 턱·이마 근긴장(EMG)이 델타·세타·고베타에 섞이는 방식, 전극 접촉과 임피던스, 정량뇌파(QEEG) 검사-재검사 신뢰도 연구의 실제 수치(5분 0.92, 12~16주 0.84, 2주 ICC 0.66~0.88), 개안·폐안·카페인·일주기·수면박탈 연구, FP1·FP2에서 볼 수 있는 것과 없는 것, 정확한 기준선을 남기는 측정 전후 4단계 루틴까지 담았습니다." />
+  <meta property="og:image" content="https://www.minaworld.co.kr/assets/og-mina-logo.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.minaworld.co.kr/assets/og-mina-logo.png" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts & Pretendard -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', 'sans-serif'],
+            serif: ['Cinzel', 'serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#070D1E',
+              navy: '#0B1633',
+              card: '#122046',
+              accent: '#FF7E95',
+              accentHover: '#FF607D',
+              gold: '#E5C07B',
+              mint: '#3CD070',
+              blue: '#4A90E2',
+              purple: '#A855F7'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #070D1E;
+      color: #E2E8F0;
+      font-family: 'Pretendard', sans-serif;
+    }
+    .card-glow {
+      box-shadow: 0 10px 30px -10px rgba(11, 22, 51, 0.7);
+    }
+    #reading-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(to right, #4A90E2, #22D3EE, #3CD070);
+      width: 0%;
+      z-index: 100;
+      transition: width 0.1s ease-out;
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col justify-between selection:bg-brand-accent selection:text-white">
+
+  <!-- 상단 읽기 진행률 바 -->
+  <div id="reading-bar"></div>
+
+  <!-- 헤더 / 내비게이션 바 -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-brand-dark/85 border-b border-white/10 transition-all">
+    <div class="max-w-5xl mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <span class="font-serif font-bold text-xl tracking-wider text-white group-hover:text-brand-accent transition">MINA</span>
+        <span class="text-xs uppercase tracking-widest text-brand-accent font-semibold">Wellness World</span>
+      </a>
+
+      <div class="flex items-center gap-4 text-xs font-semibold">
+        <a href="community.html" class="hidden sm:inline-flex items-center gap-1.5 text-slate-300 hover:text-white px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition">
+          <span>📚 하루 한 스푼 뇌과학 목록</span>
+        </a>
+        <a href="index.html" class="inline-flex items-center gap-1 text-slate-300 hover:text-brand-accent transition">
+          <span>← 메인 홈으로</span>
+        </a>
+        <a href="contact.html" class="px-4 py-2 rounded-full bg-brand-accent hover:bg-brand-accentHover text-white shadow-md shadow-brand-accent/20 transition">
+          상담/제휴 문의
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 아티클 본문 영역 -->
+  <main class="max-w-4xl mx-auto px-6 py-12 md:py-16 w-full">
+
+    <!-- 빵부스러기 내비게이션 -->
+    <nav class="flex items-center gap-2 text-xs text-slate-400 mb-8 overflow-x-auto no-scrollbar">
+      <a href="index.html" class="hover:text-white transition">홈</a>
+      <span>/</span>
+      <a href="community.html" class="hover:text-white transition">하루 한 스푼, 뇌과학</a>
+      <span>/</span>
+      <span class="text-brand-gold font-medium">토요일 · 뉴로피드백 · 뇌파 과학</span>
+    </nav>
+
+    <!-- 아티클 헤더 -->
+    <header class="mb-12">
+      <div class="flex flex-wrap items-center gap-3 mb-4 text-xs">
+        <span class="px-3 py-1 rounded-full font-bold bg-brand-gold/15 text-brand-gold border border-brand-gold/30">토요일 · 뉴로피드백 · 뇌파 과학</span>
+        <span class="text-slate-400">2026.12.19</span>
+        <span class="text-slate-500">·</span>
+        <span class="text-slate-400">26분 완독</span>
+      </div>
+
+      <h1 class="text-3xl md:text-5xl font-extrabold text-white leading-tight mb-4 tracking-tight" style="word-break: keep-all;">
+        어제와&nbsp;오늘의 뇌파&nbsp;숫자가&nbsp;다른&nbsp;이유 — <span style="white-space: nowrap;">뇌파&nbsp;측정의&nbsp;기준선·잡음(아티팩트)과</span> 재현성의&nbsp;과학
+      </h1>
+
+      <p class="text-base md:text-xl text-slate-300 font-medium leading-relaxed mb-8" style="word-break: keep-all;">
+        같은 사람의 뇌파 숫자가 어제와 오늘 다르게 나오는 이유를 세 층으로 나눠 정리했습니다. 수면·카페인·일주기·스트레스로 인한 실제 상태 변동, 눈 깜박임과 안구 운동(EOG)이 델타·세타에, 턱·이마 근긴장(EMG)이 20Hz 이상 고베타에 섞이는 방식, 전극 접촉과 임피던스·기준 전극의 영향, 정량뇌파 검사-재검사 신뢰도 연구의 실제 수치(5분 0.92와 12~16주 0.84, 2주 간격 ICC 0.66~0.88), 카페인·일주기·수면 부족·스트레스 연구, 이마 좌우(FP1·FP2) 뇌파로 볼 수 있는 것과 없는 것, 정확한 기준선을 남기는 측정 전후 4단계 루틴까지 담았습니다.
+      </p>
+
+      <!-- 작성자 정보 -->
+      <div class="flex items-center gap-4 py-4 px-5 rounded-2xl bg-brand-card/70 border border-white/10">
+        <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-brand-gold to-brand-accent flex items-center justify-center text-lg font-bold text-white shadow-md">
+          M
+        </div>
+        <div>
+          <div class="text-sm font-bold text-white flex items-center gap-2">
+            이미나 대표
+            <span class="text-[11px] font-normal text-slate-400">| 뇌교육상담사 · MINA Wellness World</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-0.5">
+            뇌과학 기반 뉴로웰니스 솔루션으로 건강한 뇌 컨디션을 함께 만듭니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- 핵심 요약 콜아웃 박스 -->
+      <div class="mt-8 p-6 rounded-2xl bg-brand-navy border-l-4 border-brand-gold border-r border-t border-b border-white/10 card-glow">
+        <div class="flex items-center gap-2 text-brand-gold font-bold text-xs uppercase tracking-wider mb-2">
+          <span>💡 30초 핵심 요약 (Executive Summary)</span>
+        </div>
+        <p class="text-sm text-slate-200 leading-relaxed">
+          뇌파는 혈액형처럼 고정된 성격이 아니라 <strong class="text-white">그날의 조건에서 찍히는 전기 리듬의 스냅샷</strong>입니다. 같은 사람의 알파 세기가 어제와 오늘 달라지는 데에는 세 층이 섞입니다. ① <strong class="text-white">실제 상태 변동</strong> — 카페인 250mg은 약 30분 뒤 눈을 감은 상태의 알파 파워를 떨어뜨리고 알파 주파수를 올렸고(배리 등 2005), 같은 사람도 하루 중 시각에 따라 세타·알파1·베타1 파워가 유의하게 변했으며(커밍스 등 2000, 18명), 수면 부족은 델타↑·알파↓ 같은 방향으로 뇌파를 바꿉니다(리안 등 2023, 36시간). ② <strong class="text-white">비뇌파 잡음</strong> — 안정 시 평균 17회/분의 눈 깜박임은 200~400ms·최대 800µV의 전기 신호를 이마 바로 위에 만들고 그 힘의 대부분이 델타·세타에 들어갑니다(벤티보글리오 등 1997; 헤이게만·나우만 2001). 이마근의 약한 15% 수축만으로도 두피에서 20~30Hz 성분이 검출됐습니다(곤차로바 등 2003, 25명). ③ <strong class="text-white">측정 조건</strong> — 임피던스·기준 전극·기록 길이·개안/폐안 순서가 값을 바꿉니다. 그런데도 뇌파는 꽤 재현됩니다. 19명을 5분 간격과 12~16주 간격으로 다시 잰 연구에서 광대역 상관계수는 <strong class="text-white">0.92 → 0.84</strong>였고(살린스키 등 1991), 2주 간격 재측정 ICC는 델타 <strong class="text-white">0.66</strong>, 세타 0.77, 알파 <strong class="text-white">0.88</strong>, 베타 0.81이었습니다(지오가스 등 2026, 90명). 그래서 기준선은 한 번의 숫자가 아니라 <strong class="text-white">같은 시간대·비슷한 컨디션·4주 단위 재측정</strong>으로 쌓는 분포입니다. 이마 좌우(FP1·FP2) 뇌파측정은 각성 방향과 이완 전환을 보지, 질환이나 고정된 성격을 판정하지 않습니다.
+        </p>
+      </div>
+
+      <!-- 상단 비의료 고지 (필수) -->
+      <div class="mt-4 p-5 rounded-2xl bg-brand-accent/10 border border-brand-accent/40">
+        <p class="text-xs text-slate-200 leading-relaxed">
+          ⚠️ <strong class="text-white">본 글은 뇌과학 연구 동향과 비의료 웰니스 훈련 정보를 안내하는 글입니다.</strong> 미나월드의 뇌파측정과 뉴로피드백은 의료기관의 <strong class="text-white">진단·치료를 대체하지 않는 비의료 두뇌 훈련·뇌 컨디션 관리 서비스</strong>입니다. 뇌전증 의심 발작·의식 소실, 두부 외상 뒤의 변화, 심한 수면장애나 지속되는 두통·어지럼이 있다면 뇌파 검사를 포함한 진료가 먼저이며, 이 글의 내용은 그 진단을 대신하지 않습니다. 이 글은 '뇌파가 흔들리면 병이 온다'는 공포를 전하는 글이 아니라, 연구가 어떤 조건에서 어떤 숫자를 확인했고 어디까지 말할 수 있는지를 정리한 글입니다.
+        </p>
+      </div>
+    </header>
+
+    <!-- 상세 본문 -->
+    <article class="mb-16">
+      <div class="prose prose-invert max-w-none text-slate-300 space-y-8 text-base leading-relaxed">
+
+        <section class="space-y-4">
+          <h2 class="text-2xl font-bold text-white flex items-start gap-3 border-b border-white/10 pb-3">
+            <span class="text-brand-gold shrink-0">01.</span> <span>같은 사람인데 왜 측정할 때마다 숫자가 다를까 — 뇌파는 '혈액형'이 아니라 '현재 상태의 전기 리듬'</span>
+          </h2>
+          <p>
+            지난주에 잰 뇌파 결과지와 오늘 결과지를 나란히 놓고 이런 질문을 자주 받습니다. "어제는 알파가 이만큼이었는데 오늘은 왜 줄었나요?" "잠을 설친 날은 세타가 유독 높게 나오던데요." "커피를 마시고 잰 날은 이마 쪽 고베타가 올라간 것 같아요." 세 장면은 모두 같은 사람에게서 나온 값이고, 모두 같은 기계로 쟀습니다.
+          </p>
+          <p>
+            여기에 흔히 두 가지 설명이 따라붙습니다. 하나는 <strong class="text-white">"뇌파는 타고난 성향이라 원래 잘 안 바뀐다"</strong>, 다른 하나는 <strong class="text-white">"기계가 부정확해서 측정할 때마다 달라진다"</strong>입니다. 둘 다 절반만 맞습니다. 뇌파에는 <strong class="text-white">사람마다 꽤 안정적인 개인 고유 성분</strong>이 있습니다 — 그래서 2주나 몇 달 뒤에도 알파 파워의 순위가 어느 정도 유지됩니다(02의 검사-재검사 연구들). 그러나 그 안정적인 성분 위에 <strong class="text-white">그날의 상태와 잡음이 매번 얹힙니다</strong>. 그래서 한 번의 숫자는 성적표가 아니라 <strong class="text-white">그날 조건에서 찍은 스냅샷</strong>입니다.
+          </p>
+          <p>
+            오늘의 뼈대는 세 층입니다. <strong class="text-white">첫째 층은 실제 상태 변동</strong>입니다. 수면 시간, 카페인·알코올, 하루 중 시각(일주기), 스트레스, 식사와 활동이 뇌의 각성 수준을 바꾸고, 각성이 바뀌면 알파·세타·베타 파워가 따라 움직입니다. <strong class="text-white">둘째 층은 비뇌파 잡음(아티팩트)</strong>입니다. 눈 깜박임과 안구 운동(EOG)은 델타·세타에 섞이고, 턱·이마·어깨·관자 근육의 긴장(EMG)은 20Hz 이상 고베타와 베타 대역에 섞입니다. <strong class="text-white">셋째 층은 측정 조건과 전극 접촉</strong>입니다. 기준 전극, 전극 위치, 임피던스, 머리카락·접촉 상태, 기록 길이, 개안과 폐안의 순서가 값을 바꿉니다.
+          </p>
+          <p>
+            세 층을 구분하는 이유는 실용적입니다. 세 층을 하나로 뭉개면 <strong class="text-white">"어제와 다르니 측정이 틀렸다"</strong>거나, 반대로 <strong class="text-white">"이 숫자가 내 뇌의 원래 모습이다"</strong>라는 결론이 나옵니다. 실제로 첫째 층은 <strong class="text-white">조건을 맞출 수 있는 변수</strong>, 둘째 층은 <strong class="text-white">기록에서 걸러 낼 수 있는 잡음</strong>, 셋째 층은 <strong class="text-white">절차를 고정하면 줄어드는 차이</strong>입니다. 셋 다 다룰 수 있는데도 단 한 번의 숫자로 단정하면, 흔들리는 값을 '성격'이나 '질병의 증거'처럼 읽게 됩니다.
+          </p>
+
+          <div class="p-5 rounded-2xl bg-brand-navy border border-brand-blue/30 my-6">
+            <h4 class="text-sm font-bold text-cyan-300 mb-2">🧭 이 코너의 다른 뇌파 글과 층위 구분</h4>
+            <ul class="text-xs text-slate-300 leading-relaxed space-y-2 list-disc pl-5">
+              <li><strong class="text-white">11월 21일 · 알파파·SMR파·하이베타파</strong> — 각 대역이 무엇을 뜻하는지. 오늘은 그 대역의 <strong class="text-white">숫자가 왜 날마다 달라지는지</strong>입니다.</li>
+              <li><strong class="text-white">11월 25일 · 뇌파측정 안내</strong> — 결과지 간편 8항목·종합 10항목과 측정 절차. 오늘은 그 항목을 읽을 때 <strong class="text-white">어떤 조건을 함께 봐야 하는지</strong>입니다.</li>
+              <li><strong class="text-white">12월 12일 · 전두엽 알파 비대칭(FAA)</strong> — 좌우 <strong class="text-white">차이</strong> 지표의 세션 간 신뢰도(ICC 0.56~0.61)와 참조 전극 문제. 오늘은 좌우 차이가 아니라 <strong class="text-white">대역별 세기가 날마다 달라지는 세 원인과 잡음(EOG·EMG)</strong>입니다.</li>
+              <li><strong class="text-white">12월 16일 · 배경 소음과 청각 주의</strong> — 소리 조건이 집중에 미치는 영향. 오늘은 <strong class="text-white">측정 중 눈·근육·전기 잡음</strong>입니다.</li>
+              <li><strong class="text-white">11월 26일 · 뉴로피드백 가이드</strong> — 훈련의 원리와 진행 방식. 오늘은 그 훈련의 출발점이 되는 <strong class="text-white">기준선</strong>을 다룹니다.</li>
+            </ul>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+            <div class="p-5 rounded-2xl bg-white/5 border border-emerald-400/30">
+              <h4 class="text-sm font-bold text-emerald-300 mb-2">✅ 이 글에서 다루는 것</h4>
+              <ul class="text-xs text-slate-300 leading-relaxed space-y-1.5 list-disc pl-5">
+                <li>뇌파 숫자가 날마다 달라지는 세 층(상태 변동·아티팩트·측정 조건)</li>
+                <li>정량뇌파(QEEG) <strong class="text-white">검사-재검사 신뢰도</strong> 연구의 실제 ICC·상관계수</li>
+                <li>눈 깜박임(EOG)과 턱·이마 근긴장(EMG)이 델타·세타·고베타에 섞이는 방식</li>
+                <li>카페인·일주기·수면 부족·스트레스가 뇌파에 남기는 흔적</li>
+                <li>이마 좌우(FP1·FP2) 뇌파로 볼 수 있는 것과 없는 것</li>
+                <li>정확한 기준선을 남기는 <strong class="text-white">측정 전후 4단계 루틴</strong>과 4주 설계</li>
+              </ul>
+            </div>
+            <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
+              <h4 class="text-sm font-bold text-slate-300 mb-2">🚫 이 글에서 하지 않는 것</h4>
+              <ul class="text-xs text-slate-300 leading-relaxed space-y-1.5 list-disc pl-5">
+                <li>한 번의 뇌파로 <strong class="text-white">'뇌 나이'·'뇌 건강 점수'를 판정하지 않습니다</strong></li>
+                <li>뇌파 숫자로 <strong class="text-white">질환을 진단하거나 예측한다고 말하지 않습니다</strong></li>
+                <li>약물 복용의 대체나 조절을 <strong class="text-white">권하지 않습니다</strong></li>
+                <li>'뇌파가 흔들리면 병이 온다'는 <strong class="text-white">공포를 전하지 않습니다</strong></li>
+                <li>측정값이 다르다는 이유로 뇌파측정 자체를 <strong class="text-white">무의미하다고 말하지 않습니다</strong></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-2xl font-bold text-white flex items-start gap-3 border-b border-white/10 pb-3">
+            <span class="text-brand-gold shrink-0">02.</span> <span>연구가 확인한 뇌파의 재현성과 변동성 — 숫자는 어디까지 믿을 수 있나</span>
+          </h2>
+          <p>
+            이 섹션은 <strong class="text-white">검사-재검사 신뢰도의 언어 → 휴지기 뇌파 파워의 재현성(표 1) → 눈 깜박임(EOG) → 턱·이마 근긴장(EMG) → 카페인 → 일주기 → 수면 부족과 스트레스 → 개안·폐안 → 임피던스와 전처리(표 2)</strong> 순서로 갑니다. 숫자는 각 논문의 초록·본문에서 확인한 값만 씁니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">① 검사-재검사 신뢰도란 — ICC와 상관계수를 읽는 법</h3>
+          <p>
+            <strong class="text-white">검사-재검사(test–retest) 신뢰도</strong>는 같은 사람을 일정한 간격을 두고 다시 재서, 그 값이 사람마다 얼마나 일관되게 유지되는지를 보는 지표입니다. 보통 두 가지로 보고합니다. 하나는 <strong class="text-white">ICC(급내상관계수)</strong>로, 0.75 이상을 '좋음', 0.90 이상을 '매우 좋음'으로 해석하는 기준이 널리 쓰입니다(쿠·리 2016). 다른 하나는 <strong class="text-white">상관계수</strong>로, 1에 가까울수록 두 회차의 순위가 비슷하다는 뜻입니다.
+          </p>
+          <p>
+            여기서 중요한 구분이 하나 있습니다. <strong class="text-white">한 번의 기록 안에서 반으로 나눠 본 '반쪽 신뢰도'는 거의 항상 높게 나옵니다.</strong> 지오가스 등(2026)의 성인 90명 연구에서 180초 기록을 90초씩 둘로 나눈 반쪽 신뢰도는 0.93~0.98이었습니다. 그런데 같은 사람을 약 2주(14.13±0.77일) 뒤 다시 잰 ICC는 델타 0.66까지 떨어졌습니다. <strong class="text-white">기록이 깨끗한 것과, 날이 바뀌어도 같은 값이 나오는 것은 다른 문제</strong>입니다.
+          </p>
+
+          <div class="overflow-x-auto my-6">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="bg-white/5 text-slate-200">
+                  <th class="px-3 py-2.5 border border-white/10 font-bold whitespace-nowrap">연구</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">대상·설계</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">무엇을 쟀나</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">핵심 수치</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">한계</th>
+                </tr>
+              </thead>
+              <tbody class="text-slate-300">
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">가서 등 1985<br><span class="text-[11px] font-normal text-slate-400">Electroencephalogr Clin Neurophysiol</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">성인, 휴식 뇌파 반복 측정</td>
+                  <td class="px-3 py-2.5 border border-white/10">스펙트럼 파라미터 검사-재검사</td>
+                  <td class="px-3 py-2.5 border border-white/10">알파 대역 신뢰도 양호, 알파 리듬 주파수 신뢰도 좋음 · <strong class="text-white">델타 파워(일부 베타)는 덜 안정</strong></td>
+                  <td class="px-3 py-2.5 border border-white/10">지표·조건별 편차, 세부 수치 제한적</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">살린스키 등 1991<br><span class="text-[11px] font-normal text-slate-400">Electroencephalogr Clin Neurophysiol 79(5):382-392</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">19명(23~52세) · <strong class="text-white">5분·12~16주</strong> 간격 · 청각 선택반응 과제로 각성 유지</td>
+                  <td class="px-3 py-2.5 border border-white/10">FFT 광대역 파워(60·40·20초)</td>
+                  <td class="px-3 py-2.5 border border-white/10">광대역 상관계수 평균 <strong class="text-white">5분 0.92 → 12~16주 0.84</strong> · 알파 피크 주파수·평균 주파수 가장 안정 · 상대 파워·60초 기록의 %차이가 작음</td>
+                  <td class="px-3 py-2.5 border border-white/10">20초 기록은 변동 큼 · 몽타주 차이가 12~16주에서 유의</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">구드문드손 등 2007<br><span class="text-[11px] font-normal text-slate-400">Clin Neurophysiol 118(10):2162-2171</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">15명(50세 이상, 평균 71.7세) · 2개월간 <strong class="text-white">10회</strong> · 폐안 3분</td>
+                  <td class="px-3 py-2.5 border border-white/10">파워·일관성·엔트로피</td>
+                  <td class="px-3 py-2.5 border border-white/10">평균 참조 가장 안정 · 에포크 <strong class="text-white">40초까지 안정성↑</strong> · 세타&gt;알파&gt;베타, 델타·감마 최저 · 전두 델타 F3 0.49·F4 0.51</td>
+                  <td class="px-3 py-2.5 border border-white/10">노인 표본, 폐안만, 40초 기준</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">이프 등 2018<br><span class="text-[11px] font-normal text-slate-400">Int J Psychophysiol</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">32명 건강한 남성(22~45세) · 4회 세션 <strong class="text-white">20~22일</strong> 간격</td>
+                  <td class="px-3 py-2.5 border border-white/10">POz 기준 28채널, 휴지기 연속 뇌파 절대 파워</td>
+                  <td class="px-3 py-2.5 border border-white/10">세타·알파·베타 <strong class="text-white">ICC 0.84~0.97</strong>(인접 세션), 약 80일 전체 0.86~0.93 · 델타·감마1 0.62~0.87, 감마2 0.30~0.66</td>
+                  <td class="px-3 py-2.5 border border-white/10">남성만, 젊은 성인, 약물 연구의 사전 측정</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">수아레스-레벨로 등 2016<br><span class="text-[11px] font-normal text-slate-400">IEEE EMBC</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">15명 젊은 성인 · 4~6주 간격 · 폐안</td>
+                  <td class="px-3 py-2.5 border border-white/10">대역별 파워, 전처리 4종 비교</td>
+                  <td class="px-3 py-2.5 border border-white/10">ICC가 대역·전처리에 따라 크게 달라짐 · 세타·알파1·알파2에서 높음 · <strong class="text-white">강건 평균참조+ICA가 베타·감마 안정성 높임</strong></td>
+                  <td class="px-3 py-2.5 border border-white/10">15명, 폐안만, 학회 보고</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">지오가스 등 2026<br><span class="text-[11px] font-normal text-slate-400">Imaging Neuroscience 4:IMAG.a.1224</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">90명 성인(18~40세, 평균 28.96) · <strong class="text-white">14.13±0.77일</strong> 간격 · 180초 개안</td>
+                  <td class="px-3 py-2.5 border border-white/10">절대·상대 파워 ICC</td>
+                  <td class="px-3 py-2.5 border border-white/10">절대 파워 <strong class="text-white">델타 0.66</strong>[0.51~0.76]·세타 0.77·<strong class="text-white">알파 0.88</strong>·베타 0.81·감마 0.75 · 상대 파워 델타 0.75·알파 0.86 · 반쪽 신뢰도 0.93~0.98</td>
+                  <td class="px-3 py-2.5 border border-white/10">개안만, 건강한 성인, 2회 측정</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">창 2025<br><span class="text-[11px] font-normal text-slate-400">Brain Behav 15(11):e71035</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">60명(3회: 같은 날 2회+1개월 뒤) · 74명(1시간 간격)</td>
+                  <td class="px-3 py-2.5 border border-white/10">단일 대역 파워 vs 비율 지표</td>
+                  <td class="px-3 py-2.5 border border-white/10"><strong class="text-white">알파/베타 비율이 단일 대역보다 안정적</strong> · 중심·두정·후두·측두에서 ICC&gt;0.75 · 전두 알파 3회 전체 0.9301</td>
+                  <td class="px-3 py-2.5 border border-white/10">비율 지표의 우위, 2개 데이터셋</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">로페스 등 2023 리뷰<br><span class="text-[11px] font-normal text-slate-400">NeuroImage 275:120116</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">성인 뇌파 신뢰도 연구 종합</td>
+                  <td class="px-3 py-2.5 border border-white/10">파워·비율·비대칭</td>
+                  <td class="px-3 py-2.5 border border-white/10">휴지기 파워 전반 '매우 안정적' · 세타/베타 비율 r=0.93(젊은 성인)·ICC 0.96(노인) · 알파 비대칭 ICC 0.56~0.61</td>
+                  <td class="px-3 py-2.5 border border-white/10">비대칭(관계 지표)은 중간 수준</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="text-lg font-bold text-white pt-2">② 알파는 안정적, 델타·감마는 흔들린다</h3>
+          <p>
+            표 1을 가로질러 보면 결론이 거의 같습니다. <strong class="text-white">알파·세타·베타는 서로 비슷하게 높은 신뢰도</strong>를 보이는 반면, <strong class="text-white">델타와 감마는 연구마다 들쭉날쭉합니다</strong>. 가서 등(1985)은 델타 파워가 덜 안정적이라고 적었고, 구드문드손 등(2007)은 델타가 가장 낮은 편이라고 정리했습니다. 지오가스 등(2026)의 2주 간격 ICC에서도 델타 0.66, 감마 0.75로 알파 0.88보다 낮았습니다.
+          </p>
+          <p>
+            왜 델타일까요. 후보가 둘입니다. 델타 대역은 <strong class="text-white">눈 깜박임·안구 운동 잡음의 주 에너지가 몰리는 곳</strong>이고(가서 등 1986), <strong class="text-white">졸림·각성 저하에 따라 빠르게 변하는 대역</strong>이기도 합니다. 두 성질이 겹치는 대역이라 재현성이 낮게 나오기 쉽습니다. 반대로 <strong class="text-white">알파 피크 주파수</strong>는 여러 연구에서 '가장 안정적인 특징'으로 꼽혔습니다(살린스키 등 1991). 이마 전극이 재는 알파 파워도 1주 간격 ICC 0.86으로 보고됐습니다(슈미트 등 2012, 로페스 등 2023 리뷰 정리).
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">③ 기간과 조건 — 5분 0.92, 12~16주 0.84</h3>
+          <p>
+            같은 사람을 5분 만에 다시 재면 광대역 상관계수 평균이 0.92였는데, 12~16주 뒤에는 0.84로 내려갔습니다(살린스키 등 1991). 이 차이가 '기계 오차'만은 아닌 이유는 설계에 있습니다. 연구진은 참가자가 졸지 않도록 <strong class="text-white">청각 선택반응 과제를 하는 동안</strong> 기록했고, 눈 깜박임 구간을 <strong class="text-white">표준화된 규칙으로 직접 걸러낸 뒤</strong> 분석했습니다. 그렇게 조건을 고정해도 3~4개월이 지나면 순위가 조금씩 흔들립니다. 반대로 말하면 <strong class="text-white">조건을 고정하면 짧은 간격의 재현성은 꽤 높다</strong>는 뜻이기도 합니다.
+          </p>
+          <p>
+            기록 길이와 몽타주도 숫자를 바꿉니다. 60초 기록이 40초·20초보다 상관이 조금 더 높았고, 재측정 백분율 차이는 상대 파워와 60초 기록에서 더 작았습니다(살린스키 등 1991). 구드문드손 등(2007)은 40초까지 안정성이 올라가고 그 뒤로는 거의 평평해진다고 보고했습니다. 몽타주는 <strong class="text-white">평균 참조</strong>가 가장 안정적이었고, <strong class="text-white">FPz 기준(전두극 기준)</strong>은 전두 부위에서 신뢰도가 떨어졌습니다. 이 점은 이마 전극(FP1·FP2)을 기준으로 쓰는 장치에서 특히 중요합니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">④ 비율 지표는 더 안정적 — 좌우 차이 지표는 중간</h3>
+          <p>
+            단일 대역의 절대 세기보다 <strong class="text-white">비율</strong>이 더 안정적인 경우가 많습니다. 창(2025)은 알파/베타 비율이 중심·두정·후두·측두에서 1시간 간격과 1개월 간격 모두 ICC 0.75를 넘었다고 보고했습니다. 로페스 등(2023)의 리뷰도 세타/베타 비율의 높은 재현성(r=0.93, ICC 0.96)을 정리합니다. 반면 <strong class="text-white">알파 비대칭(FAA) 같은 좌우 차이 지표</strong>는 ICC 0.56~0.61로 중간 수준이었습니다. 이는 12월 12일 FAA 편에서 자세히 다룬 내용과 같은 결론입니다 — <strong class="text-white">좌우 차이 지표는 한 번의 값으로 판정하지 말고, 대역 파워와 함께 여러 회차로 봐야 합니다</strong>.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">⑤ 값이 흔들리는 원인 — 잡음과 상태 변동 연구</h3>
+          <div class="overflow-x-auto my-6">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="bg-white/5 text-slate-200">
+                  <th class="px-3 py-2.5 border border-white/10 font-bold whitespace-nowrap">원인</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">연구</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">대상·설계</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">핵심 수치</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">미나월드 관점</th>
+                </tr>
+              </thead>
+              <tbody class="text-slate-300">
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">눈 깜박임 빈도</td>
+                  <td class="px-3 py-2.5 border border-white/10 whitespace-nowrap">벤티보글리오 등 1997<br><span class="text-[11px] text-slate-400">Mov Disord 12(6):1028-1034</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">150명(5~87세) 영상 분석</td>
+                  <td class="px-3 py-2.5 border border-white/10">안정 시 <strong class="text-white">17회/분</strong> · 대화 26회/분 · 읽기 4.5회/분 · 나이와 무관</td>
+                  <td class="px-3 py-2.5 border border-white/10">폐안 1분에도 깜박임이 여러 번 섞임</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">눈 깜박임 크기·주파수</td>
+                  <td class="px-3 py-2.5 border border-white/10 whitespace-nowrap">헤이게만·나우만 2001<br><span class="text-[11px] text-slate-400">Clin Neurophysiol 112(2):215-231</span><br><span class="text-[11px] text-slate-400">가서 등 1986 · 카이저 2000</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">31명 개안·폐안 휴지기 / EOG 보정 비교</td>
+                  <td class="px-3 py-2.5 border border-white/10">200~400ms, 최대 <strong class="text-white">800µV</strong> · 빠른 성분 약 10.5Hz까지 · 전두 유도에서 <strong class="text-white">델타·세타에 EOG 보정 필수</strong> · 단일 전극 전 스펙트럼에 큰 영향, 전두극(FP) 부위는 알파·베타에도 차등 효과</td>
+                  <td class="px-3 py-2.5 border border-white/10">FP1·FP2가 알파·베타에도 민감</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">턱·이마 근긴장(EMG)</td>
+                  <td class="px-3 py-2.5 border border-white/10 whitespace-nowrap">곤차로바 등 2003<br><span class="text-[11px] text-slate-400">Clin Neurophysiol 114(9):1580-1593</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">25명, 64 두피+4 얼굴 전극 · 이마근·관자근 15·30·70% 수축</td>
+                  <td class="px-3 py-2.5 border border-white/10">0~200Hz · 전두 <strong class="text-white">20~30Hz</strong> 최대, 측두 40~80Hz · <strong class="text-white">15% 약한 수축</strong>도 정점 부근 &gt;12Hz에서 검출(P&lt;0.001) · 이마근 피크 16~38Hz(65%가 22~27Hz)</td>
+                  <td class="px-3 py-2.5 border border-white/10">고베타·베타 피크처럼 보여 혼동</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">카페인 250mg</td>
+                  <td class="px-3 py-2.5 border border-white/10 whitespace-nowrap">배리 등 2005<br><span class="text-[11px] text-slate-400">Clin Neurophysiol</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">18명(평균 21세, 여 13) · 무작위 이중맹검 교차 · 1주 간격 · 폐안 2분 · 약 30분 후</td>
+                  <td class="px-3 py-2.5 border border-white/10"><strong class="text-white">알파 파워 전반 감소</strong> · <strong class="text-white">알파 주파수 상승</strong> · 피부전도↑ · 심혈관 변화 없음</td>
+                  <td class="px-3 py-2.5 border border-white/10">측정 3시간 전 카페인 금지(운영 기준)</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">카페인 200mg·개인차</td>
+                  <td class="px-3 py-2.5 border border-white/10 whitespace-nowrap">지프만·키르히 2002<br><span class="text-[11px] text-slate-400">Neuropsychobiology</span><br><span class="text-[11px] text-slate-400">아지즈 등 2022 · Psychopharmacology</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">10명 남성 / 56명 여성 · 200mg vs 위약</td>
+                  <td class="px-3 py-2.5 border border-white/10">개안에서 알파1·알파2·저베타 감소가 더 뚜렷 / 알파1 감소는 <strong class="text-white">주당 카페인 섭취가 많던 사람에게서만</strong> · 월경 주기와 무관</td>
+                  <td class="px-3 py-2.5 border border-white/10">내성·개안 여부에 따라 다름</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">일주기(시각)</td>
+                  <td class="px-3 py-2.5 border border-white/10 whitespace-nowrap">커밍스 등 2000<br><span class="text-[11px] text-slate-400">Br J Clin Pharmacol 50(1):21-26</span><br><span class="text-[11px] text-slate-400">크로체 등 2018 · Front Physiol 9:1567</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">18명 24시간 9회(6분) / 21명 4시각(08:00·11:30·14:30·19:00)</td>
+                  <td class="px-3 py-2.5 border border-white/10">세타·알파1·베타1 유의(p&lt;0.05) · 알파1 개안 p&lt;0.001·폐안 p=0.031 / 알파 시간 주효과 F(3,60)=4.874, p=0.004 · 08:00 6.29→19:00 6.42(로그)</td>
+                  <td class="px-3 py-2.5 border border-white/10">같은 시간대 원칙</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">수면 부족</td>
+                  <td class="px-3 py-2.5 border border-white/10 whitespace-nowrap">헝 등 2012 · Sleep<br><span class="text-[11px] text-slate-400">리안 등 2023 · Brain Sci 13(6):949</span><br><span class="text-[11px] text-slate-400">리우 등 2024 · J Sleep Res</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">16명 24시간 / 42명 36시간 / 46명 24시간 수면박탈</td>
+                  <td class="px-3 py-2.5 border border-white/10">세타↑ / <strong class="text-white">델타↑·알파↓</strong>(ηp² 0.204·0.428) / 델타·세타·베타·감마↑·전두 알파↑, 세타↑는 PVT 둔화와 상관</td>
+                  <td class="px-3 py-2.5 border border-white/10">방향은 조건에 따라 다름</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">스트레스</td>
+                  <td class="px-3 py-2.5 border border-white/10 whitespace-nowrap">반홀레베케 등 2022<br><span class="text-[11px] text-slate-400">Neurobiol Stress 18:100452</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">사회심리적 스트레스 EEG 연구 체계적 문헌고찰·메타분석</td>
+                  <td class="px-3 py-2.5 border border-white/10"><strong class="text-white">알파 파워 감소</strong> Hedges g=0.6(p=0.001) · 베타 g=−0.31(p=0.29) · FAA g=0.01(p=0.93)</td>
+                  <td class="px-3 py-2.5 border border-white/10">스트레스 날 알파↓</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">개안·폐안</td>
+                  <td class="px-3 py-2.5 border border-white/10 whitespace-nowrap">배리 등 2007<br><span class="text-[11px] text-slate-400">Clin Neurophysiol 118(12):2765-2773</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">28명 대학생 · 개안·폐안 휴지기</td>
+                  <td class="px-3 py-2.5 border border-white/10">폐안→개안에서 델타·세타·알파·베타 <strong class="text-white">전반 감소</strong> · 피부전도↑ · 후부 베타↓·전두 베타↑</td>
+                  <td class="px-3 py-2.5 border border-white/10">개안과 폐안은 다른 기준선</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">임피던스·전처리</td>
+                  <td class="px-3 py-2.5 border border-white/10 whitespace-nowrap">페리 등 2001 · Clin Neurophysiol 112(3):536-544<br><span class="text-[11px] text-slate-400">캐펜먼·럭 2010 · Psychophysiology 47(5):888-904</span><br><span class="text-[11px] text-slate-400">수아레스-레벨로 등 2016</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">10명(&lt;10~40kΩ) / 저·고임피던스 동시 기록 / 15명 4종 전처리</td>
+                  <td class="px-3 py-2.5 border border-white/10">표준 대역 진폭 유의 차이 없음·60Hz 불일치 독립 / 고임피던스에서 <strong class="text-white">저주파 잡음↑</strong>(특히 덥고 습한 환경), P3 시행 수 증가 / 전처리에 따라 ICC 크게 달라짐</td>
+                  <td class="px-3 py-2.5 border border-white/10">같은 장치·같은 처리 유지</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="text-lg font-bold text-white pt-2">⑥ 눈 깜박임(EOG) — 눈은 전극 바로 옆의 발전기입니다</h3>
+          <p>
+            안구는 각막이 양(+), 망막이 음(−)인 전기 쌍극자입니다. 눈을 깜박이거나 굴리면 이 쌍극자가 돌아가면서 이마 바로 위의 전극에 큰 전위가 찍힙니다. <strong class="text-white">눈 깜박임은 200~400ms 동안 최대 800µV</strong>까지 나오고, 이는 피질 신호(보통 수십 µV)의 열 배가 넘습니다(가서 등 1985; 카이저 2000 리뷰). 안정 시 눈 깜박임은 <strong class="text-white">평균 분당 17회</strong>입니다(벤티보글리오 등 1997, 150명). 1분 기록이면 평균 열 몇 번의 깜박임이 섞일 수 있다는 계산입니다.
+          </p>
+          <p>
+            중요한 것은 그 잡음의 <strong class="text-white">주파수</strong>입니다. 눈 깜박임 에너지의 대부분은 <strong class="text-white">델타·세타 대역</strong>에 들어가고(헤이게만·나우만 2001), 빠른 초기 성분은 <strong class="text-white">약 10.5Hz까지</strong> 올라가 알파 대역에도 닿습니다(가서 등 1985; 카이저 2000 인용). 그래서 전두부 전극(FP1·FP2·F3·F4)에서는 EOG 보정이 <strong class="text-white">델타·세타에 특히 필수적</strong>이고, 중심·두정까지 보정이 권장됩니다(가서 등 1986). 헤이게만·나우만(2001)은 31명 자료에서 깜박임·안구 운동이 단일 전극의 <strong class="text-white">전 스펙트럼</strong>에 큰 영향을 준다고 보고했습니다. 다만 이 영향은 좌우 비대칭 지표에서는 더 작았고, <strong class="text-white">전두극(FP) 부위에서는 알파·베타에도 차등 효과가 나타났습니다</strong> — 이마 좌우 두 전극(FP1·FP2)이 잡음에 특히 민감한 이유입니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">⑦ 턱·이마 근긴장(EMG) — 고베타라고 다 뇌가 아닙니다</h3>
+          <p>
+            이마근(frontalis)은 이마 전극 바로 아래에 있습니다. 곤차로바 등(2003)은 건강한 성인 25명에게 이마근과 관자근을 각각 최대 수축의 15·30·70%로 힘쓰게 하고 64개 두피 전극에서 기록했습니다. 근육 잡음은 <strong class="text-white">0~200Hz 전체</strong>에 퍼졌고, <strong class="text-white">이마근은 전두 부위 20~30Hz</strong>에서, <strong class="text-white">관자근은 40~80Hz</strong>에서 가장 컸습니다. 놀라운 것은 <strong class="text-white">15%의 약한 수축만으로도</strong> 정점 부근에서 12Hz 이상 주파수의 EMG가 통계적으로 검출됐다는 점입니다(P&lt;0.001). 개인별 피크는 이마근이 16~38Hz(65%가 22~27Hz), 관자근이 13~34Hz(69%가 19~24Hz)에 분포해 <strong class="text-white">뇌의 베타 피크처럼 보일 수 있습니다</strong>.
+          </p>
+          <p>
+            그래서 이마 쪽 <strong class="text-white">고베타(20Hz 이상)</strong> 숫자를 만났을 때는 두 가지를 함께 봐야 합니다. 실제 각성으로 올라간 베타인지, 턱·이마·어깨에 힘이 들어가 생긴 근긴장인지입니다. 측정 중 턱이 굳어 있거나 이마에 힘이 들어가 있으면, 그날의 '집중력'이나 '과로'를 잘못 읽게 됩니다. 그래서 미나월드 측정에서는 측정 전 <strong class="text-white">턱·어깨·이마의 힘을 빼고</strong> 시작하고, 화면에서 근긴장이 섞인 구간을 표시해 다시 봅니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">⑧ 카페인 — 커피 한 잔이 알파를 바꿉니다</h3>
+          <p>
+            배리 등(2005)은 건강한 대학생 18명(평균 21세, 여성 13명)에게 250mg의 카페인을 무작위 이중맹검·교차설계로 먹이고, 1주 간격으로 두 번 측정했습니다. 카페인을 먹고 <strong class="text-white">약 30분 뒤</strong> 2분 동안 눈을 감은 기록에서 <strong class="text-white">알파 파워가 전반적으로 줄고, 알파 주파수가 높아졌으며, 피부전도가 올랐습니다</strong>. 심혈관 변화는 없었습니다. 지프만·키르히(2002)의 10명 연구(200mg)에서도 특히 <strong class="text-white">개안 상태</strong>에서 알파1·알파2·저베타 파워가 감소했습니다. 아지즈 등(2022)의 56명 여성 연구에서는 알파1 감소가 <strong class="text-white">주당 카페인 섭취가 많던 사람에게서만</strong> 나타났고, 월경 주기 단계에 따른 차이는 없었습니다.
+          </p>
+          <p>
+            정리하면 카페인은 알파를 낮추고 빨라지게 만듭니다. 그래서 같은 사람이 커피를 마시고 잰 날과 마시지 않고 잰 날의 알파를 나란히 비교하면, '이완 전환이 나빠졌다'는 잘못된 결론이 나올 수 있습니다. 11월 19일 아데노신·카페인 편에서 다룬 카페인 반감기(평균 약 5시간)와 개인차를 함께 생각하면, 측정 3시간 전 컷오프는 최소한의 운영 기준이라고 볼 수 있습니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">⑨ 일주기 — 같은 사람도 오전과 저녁이 다릅니다</h3>
+          <p>
+            커밍스 등(2000)은 건강한 지원자 18명을 24시간 동안 9번(0·2·4·6·8·10·12·16·24시간) 재면서 매번 6분(개안 3분+폐안 3분)을 기록했습니다. <strong class="text-white">세타(4.75~6.75Hz), 알파1(7.0~9.5Hz), 베타1(12.75~18.5Hz)</strong> 세 대역이 시각에 따라 유의하게 변했습니다(p&lt;0.05). 알파1은 개안에서 p&lt;0.001, 폐안에서 p=0.031이었습니다. 크로체 등(2018)은 건강한 남성 21명을 하루 네 시각(08:00·11:30·14:30·19:00)에 쟀고, 알파 파워에 시간 주효과가 있었습니다(F(3,60)=4.874, p=0.004). 로그 파워 평균은 08:00 6.29에서 19:00 6.42로 올랐고, 유의한 차이는 아침과 저녁 사이(p=0.036)뿐이었습니다. 변동 폭 자체는 크지 않지만, <strong class="text-white">오전에 잰 값과 저녁에 잰 값을 같은 선 위에 놓으면 안 되는 이유</strong>로는 충분합니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">⑩ 수면 부족과 스트레스 — 잠과 감정은 뇌파에 바로 남습니다</h3>
+          <p>
+            수면 부족은 각성 리듬을 느린 쪽으로 밀어 올립니다. 헝 등(2012)은 건강한 성인 16명을 24시간 이상 깨어 있게 하고 휴지기 각성 뇌파에서 <strong class="text-white">세타 파워가 전반적으로 증가</strong>함을 보고했습니다. 리안 등(2023)은 42명을 36시간 수면박탈하고 기준·24시간·36시간에 쟀는데, <strong class="text-white">델타 파워가 증가</strong>(F(2,78)=9.988, p&lt;0.001, ηp²=0.204)하고 <strong class="text-white">알파 파워가 감소</strong>(F(2,38)=14.238, p&lt;0.001, ηp²=0.428)했습니다. 24시간과 36시간 사이의 차이는 없었습니다.
+          </p>
+          <p>
+            반면 리우 등(2024)의 46명 연구에서는 24시간 수면박탈 뒤 <strong class="text-white">델타·세타·베타·감마가 전반적으로 증가</strong>하고 전두 대부분 전극에서 <strong class="text-white">알파도 증가</strong>했습니다(개안 5분, p&lt;0.05 FDR 보정). 세타 증가는 반응 시간 둔화와 상관이 있었습니다. <strong class="text-white">알파의 방향조차 연구마다 다르게 나옵니다</strong> — 수면박탈의 알파 변화는 기록 조건(개안/폐안), 보정 방법, 시점에 따라 달라지기 때문입니다.
+          </p>
+          <p>
+            스트레스는 더 일관됩니다. 반홀레베케 등(2022)의 체계적 문헌고찰·메타분석에서 사회심리적 스트레스는 <strong class="text-white">알파 파워를 감소</strong>시켰습니다(Hedges g=0.6, p=0.001). 베타(g=−0.31, p=0.29)와 전두엽 알파 비대칭(g=0.01, p=0.93)은 유의하지 않았습니다. 스트레스를 받은 날 알파가 낮게 나오면, 그것이 '뇌의 원래 상태'가 아니라 <strong class="text-white">그날의 각성</strong>일 수 있다는 뜻입니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">⑪ 개안·폐안 — 조건이 다르면 기준선도 다릅니다</h3>
+          <p>
+            배리 등(2007)은 대학생 28명에게 개안과 폐안 휴지기를 번갈아 재서, <strong class="text-white">폐안에서 개안으로 갈 때 델타·세타·알파·베타 절대 파워가 전반적으로 줄고 피부전도가 올라갔다</strong>고 보고했습니다. 특히 알파는 전 지역에서 고르게 줄었고, 베타는 후부에서 줄고 전두에서 늘었습니다. 즉 <strong class="text-white">개안 기준선과 폐안 기준선은 서로 다른 자</strong>입니다. 개안 값과 폐안 값을 섞어 평균 내면 조건 차이가 개인차처럼 보입니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">⑫ 임피던스와 전처리 — 접촉이 나쁘면 숫자가 흔들립니다</h3>
+          <p>
+            전극과 피부 사이의 저항(임피던스)은 흔히 '낮을수록 좋다'고 가르치지만, 연구 결과는 세밀합니다. 페리 등(2001)은 건강한 성인 10명에서 임피던스를 <strong class="text-white">10kΩ 미만에서 40kΩ까지</strong> 올려 가며 봤는데, 고입력증폭기(200MΩ)를 쓴 조건에서는 <strong class="text-white">표준 주파수 대역의 진폭이 유의하게 줄지 않았고</strong> 60Hz 전원 잡음도 임피던스 불일치와 거의 무관했습니다. 반면 캐펜먼·럭(2010)은 같은 머리에 저임피던스 부위와 고임피던스 부위를 동시에 붙여 기록했을 때, <strong class="text-white">고임피던스 부위에서 저주파 잡음이 늘었습니다</strong>. 특히 <strong class="text-white">덥고 습한 환경</strong>에서 그랬고, P3 진폭을 유의하게 보려면 필요한 시행 수가 늘었습니다. 환경과 접촉 상태가 나쁘면 임피던스가 숫자를 흔든다는 뜻입니다.
+          </p>
+          <p>
+            기록을 어떻게 처리하는가도 신뢰도를 바꿉니다. 수아레스-레벨로 등(2016)은 같은 15명의 기록을 네 가지 전처리 방법으로 분석했을 때 <strong class="text-white">대역별 ICC가 크게 달라졌고</strong>, 강건한 평균 참조와 독립성분분석(ICA)을 포함한 처리가 베타·감마의 안정성을 높였다고 보고했습니다. 그래서 같은 사람을 비교할 때는 <strong class="text-white">같은 장치, 같은 전극 위치, 같은 기록 길이, 같은 전처리</strong>를 유지해야 합니다.
+          </p>
+
+          <div class="p-5 rounded-2xl bg-brand-navy border border-brand-gold/30 my-6">
+            <h4 class="text-sm font-bold text-brand-gold mb-2">📐 증거를 읽을 때 붙잡아야 할 세 가지</h4>
+            <ul class="text-xs text-slate-300 leading-relaxed space-y-2 list-disc pl-5">
+              <li><strong class="text-white">① '높은 재현성'은 '개인 판정'을 뜻하지 않습니다.</strong> 2주 간격 ICC 알파 0.88은 집단에서 순위를 꽤 잘 유지한다는 뜻이지, 한 번의 알파 값으로 그 사람의 성향이나 질환을 판정할 수 있다는 뜻이 아닙니다.</li>
+              <li><strong class="text-white">② 측정 조건이 다르면 연구끼리도 어긋납니다.</strong> 수면박탈 뒤 알파가 감소했다는 연구(리안 등 2023)와 전두 알파가 증가했다는 연구(리우 등 2024)가 함께 있습니다. 조건·시점·보정이 다르면 방향도 달라질 수 있습니다.</li>
+              <li><strong class="text-white">③ 조건을 고정한 연구의 재현성이 더 높습니다.</strong> 살린스키 등(1991)은 각성 유지 과제와 표준화된 깜박임 제거를 써서 5분 간격 0.92, 12~16주 0.84를 얻었습니다. 흔들림은 대부분 <strong class="text-white">통제할 수 있는 조건</strong>에서 옵니다.</li>
+            </ul>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-brand-navy border border-brand-blue/30 my-6">
+            <h4 class="text-sm font-bold text-cyan-300 mb-2">🗣 반대편의 목소리 — '뇌파는 원래 들쭉날쭉하다'는 말도 절반만 맞습니다</h4>
+            <ul class="text-xs text-slate-300 leading-relaxed space-y-2 list-disc pl-5">
+              <li><strong class="text-white">잘 통제된 연구에서 뇌파는 꽤 재현됩니다.</strong> 32명을 4회(20~22일 간격) 잰 이프 등(2018)에서 세타·알파·베타 ICC는 0.84~0.97이었고, 90명을 약 2주 뒤 다시 잰 지오가스 등(2026)에서 알파 0.88이었습니다.</li>
+              <li><strong class="text-white">한 번의 값이 달랐다고 측정이 무의미한 것은 아닙니다.</strong> 같은 조건에서 4주 단위로 반복하면 개인 안에서의 변화 방향을 볼 수 있습니다 — 그게 기준선을 쌓는 이유입니다.</li>
+              <li><strong class="text-white">반대로 한 번의 뇌파로 질환이나 고정 성향을 판정하는 주장은 근거가 약합니다.</strong> 뇌파 검사가 진단에 쓰이는 것은 의료기관의 영역이고, 미나월드의 뇌파측정은 그 영역을 다루지 않습니다.</li>
+              <li><strong class="text-white">뇌파는 '그날의 상태'를 보여줍니다.</strong> 그날의 상태를 여러 번 쌓으면 '그 사람의 경향'이 보입니다. 순서를 건너뛰지 않습니다.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-2xl font-bold text-white flex items-start gap-3 border-b border-white/10 pb-3">
+            <span class="text-brand-gold shrink-0">03.</span> <span>미나월드 뇌파측정(FP1·FP2)에서 보여주는 것과 보여주지 않는 것 — 이마 두 지점은 눈과 근육에 가장 가깝습니다</span>
+          </h2>
+          <p>
+            상담에서 이런 질문을 받습니다. <strong class="text-white">"어제랑 오늘 숫자가 다른데 측정을 잘못한 건가요?"</strong> <strong class="text-white">"제 뇌파가 이게 원래 성격인가요?"</strong> 답은 이렇습니다. 측정이 틀린 것도 아니고, 그 숫자가 그 사람의 성격인 것도 아닙니다. 오늘은 이마 좌우(<strong class="text-white">FP1·FP2</strong>) 뇌파측정이 이 주제에서 실제로 할 수 있는 일과 하지 않는 일을 나눠 정리했습니다.
+          </p>
+
+          <div class="overflow-x-auto my-6">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="bg-white/5 text-slate-200">
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">알고 싶은 것</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">뇌파측정이 주는 답</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">주지 못하는 답</th>
+                </tr>
+              </thead>
+              <tbody class="text-slate-300">
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">오늘의 각성 방향</td>
+                  <td class="px-3 py-2.5 border border-white/10">알파·세타·SMR·저베타·고베타의 상대 세기, 턱·이마 근긴장이 섞였는지</td>
+                  <td class="px-3 py-2.5 border border-white/10">실제 수면 시간·카페인 농도·스트레스 호르몬 수치</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">이완으로 넘어가는 힘</td>
+                  <td class="px-3 py-2.5 border border-white/10">개안에서 폐안으로 갈 때 알파가 얼마나 올라가는지, 좌우 진폭과 동조</td>
+                  <td class="px-3 py-2.5 border border-white/10">뇌 구조·해마·시상하부 등 깊은 구조의 활동</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">날마다 흔들림의 크기</td>
+                  <td class="px-3 py-2.5 border border-white/10">같은 조건에서 잰 값이 4주 동안 얼마나 움직였는지</td>
+                  <td class="px-3 py-2.5 border border-white/10">뇌전증 등 뇌파 검사가 필요한 질환의 진단</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">4주 추세</td>
+                  <td class="px-3 py-2.5 border border-white/10">달라진 항목과 그대로인 항목의 구분, 훈련 목표의 방향</td>
+                  <td class="px-3 py-2.5 border border-white/10">'뇌 나이'나 고정된 성격 유형, 약물 복용 조절</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="text-lg font-bold text-white pt-2">① FP1·FP2가 눈과 이마 근육에 가장 가까운 이유</h3>
+          <p>
+            국제 10-20 전극 배치에서 <strong class="text-white">FP1·FP2는 이마 극(frontopolar)</strong>으로, 눈썹 위 이마에 붙습니다. 그래서 이마 좌우 두 지점은 뇌파를 읽는 데 유리하면서 동시에 <strong class="text-white">눈과 이마 근육의 잡음에 가장 가까운 자리</strong>이기도 합니다. 세 가지가 겹칩니다. 첫째, <strong class="text-white">안구</strong>는 각막이 +, 망막이 −인 전기 쌍극자여서 눈을 깜박이거나 굴릴 때마다 이마 전극에 큰 전압이 잡힙니다(200~400ms, 최대 800µV). 둘째, <strong class="text-white">이마근</strong>은 바로 그 전극 아래에 있어 수축하면 20~30Hz 성분이 고베타와 정면으로 겹칩니다(곤차로바 등 2003). 셋째, 헤이게만·나우만(2001)은 <strong class="text-white">전두극(FP) 부위에서는 알파·베타에서도 안구 잡음의 차등 효과가 나타났다</strong>고 보고했습니다. 그래서 미나월드 측정에서는 턱·이마 힘을 빼는 것, 눈 깜박임 구간을 표시해 다시 보는 것, 전극 접촉을 확인하는 것이 절차의 일부입니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">② 그래서 기준선을 '한 번'이 아니라 '같은 조건 여러 번'으로 쌓습니다</h3>
+          <p>
+            미나월드는 단일 측정 1회로 "당신의 뇌는 이런 상태"라고 결론 내리지 않습니다. 대신 <strong class="text-white">같은 시간대·비슷한 컨디션·4주 단위 재측정</strong>으로 기준선을 세웁니다. 이유는 02의 숫자들이 그대로 말해 줍니다. 같은 사람도 12~16주가 지나면 광대역 상관계수가 0.84로 내려가고(살린스키 등 1991), 약 2주 간격 ICC는 델타 0.66~알파 0.88입니다(지오가스 등 2026). 카페인·시각·수면·스트레스는 하루 안에서도 값을 움직입니다. 그래서 <strong class="text-white">한 번의 값</strong>이 아니라 <strong class="text-white">같은 조건에서 쌓은 값의 분포</strong>로 기준선을 잡습니다.
+          </p>
+          <p>
+            기준선이 세워지면, 그 다음에 비로소 '훈련이 무엇을 바꿨는가'를 물을 수 있습니다. 기준선 없이 비교하면 <strong class="text-white">컨디션 변화</strong>를 훈련 효과로 읽게 됩니다. 반대로 말하면, 오늘 숫자가 어제와 다르다는 것은 실패가 아니라 <strong class="text-white">조건을 함께 기록해야 한다는 신호</strong>입니다.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-2">A · 고정형 — "뇌파는 내 성격"</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                한 번의 결과를 <strong class="text-white">"나는 원래 이렇다"</strong>는 증거로 읽는 유형입니다. 뇌파는 현재 각성 상태의 전기 리듬이고, 개인 고유 성분은 여러 회차를 쌓아야 보입니다. 한 번의 고베타 상승을 <strong class="text-white">성격이나 질병으로 읽지 않습니다.</strong>
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-2">B · 기계 불신형 — "어제랑 다르니 못 믿겠다"</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                숫자가 다른 것은 대부분 상태 변동·잡음·조건 차이로 설명됩니다. 조건을 고정하면 재현성은 꽤 높습니다(<strong class="text-white">5분 0.92, 알파 ICC 0.86~0.88</strong>). 측정이 틀린 것이 아니라 <strong class="text-white">조건이 달랐던 것</strong>이니, 조건 로그를 함께 봅니다.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-2">C · 잡음 해석형 — "고베타가 높으니 과로"</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                이마 부위 고베타에는 <strong class="text-white">이마근·턱 근긴장이 섞일 수 있습니다</strong>(곤차로바 등 2003). 측정 중 힘이 들어갔는지, 눈 깜박임이 많았는지 먼저 확인하고, 근긴장을 뺀 구간에서 다시 읽습니다.
+              </p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            ※ 위 세 유형은 상담 현장에서 흔히 보는 패턴을 일상 언어로 옮긴 것으로, 진단적 분류가 아닙니다. 같은 사람도 그날의 수면과 카페인, 측정 조건에 따라 유형을 오갑니다. 발작·의식 소실·지속되는 두통이나 어지럼처럼 <strong class="text-slate-300">뇌파 검사가 필요한 증상</strong>이 있으면 측정을 조정하기 전에 <strong class="text-slate-300">진료</strong>가 먼저입니다.
+          </p>
+
+          <div class="p-5 rounded-2xl bg-brand-navy border border-brand-blue/30 my-6">
+            <h4 class="text-sm font-bold text-cyan-300 mb-2">🔍 최근 한 달 30초 셀프 체크 — 오늘 측정 조건 점검</h4>
+            <p class="text-xs text-slate-300 leading-relaxed mb-2">
+              아래 세 문장 중 <strong class="text-white">두 개 이상</strong>이 해당된다면, 오늘 숫자는 '기준선'이 아니라 <strong class="text-white">오늘의 스냅샷</strong>으로 읽고, 같은 조건 4주 뒤 재측정으로 비교하는 것이 순서입니다.
+            </p>
+            <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-5">
+              <li><strong>① 오늘 측정 시간이 평소와 다르거나, 어젯밤 잠든 시각이 평소보다 1시간 이상 달라졌다.</strong> 시간대와 수면은 세타·알파를 움직입니다. 가능하면 같은 시간대에 다시 재세요.</li>
+              <li><strong>② 측정 3시간 안에 커피·에너지드링크를 마셨거나 30분 안에 식사를 마쳤다.</strong> 카페인은 알파 파워를 낮추고 알파 주파수를 올립니다(배리 등 2005).</li>
+              <li><strong>③ 측정 중 눈을 자주 깜박였거나 턱·이마·어깨에 힘이 들어간 순간이 있었다.</strong> 눈 깜박임은 델타·세타에, 이마근 긴장은 20~30Hz 고베타에 섞입니다.</li>
+            </ul>
+            <p class="text-xs text-slate-400 pt-2">
+              ※ 이 항목들은 질환의 증상이 아니라 <strong class="text-slate-300">측정 조건을 점검할 지점</strong>입니다. 카페인·수면·약 복용에 대해 궁금한 점은 상담에서 함께 정리합니다.
+            </p>
+          </div>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-2xl font-bold text-white flex items-start gap-3 border-b border-white/10 pb-3">
+            <span class="text-brand-gold shrink-0">정리</span> <span>· 오늘 기억할 세 문장</span>
+          </h2>
+          <div class="grid grid-cols-1 gap-4 my-2">
+            <div class="p-5 rounded-2xl bg-brand-navy border border-brand-gold/30">
+              <p class="text-sm text-slate-200 leading-relaxed">
+                <strong class="text-white">① 뇌파 숫자는 혈액형이 아니라 그날 조건의 스냅샷입니다.</strong> 실제 상태 변동(수면·카페인·일주기·스트레스), 비뇌파 잡음(눈 깜박임 EOG·근긴장 EMG), 측정 조건(임피던스·기준 전극·기록 길이) 세 층이 겹칩니다. 안정 시 눈 깜박임은 평균 17회/분, 이마근 15% 수축만으로도 20~30Hz 근긴장이 검출됩니다(벤티보글리오 등 1997; 곤차로바 등 2003).
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brand-navy border border-white/10">
+              <p class="text-sm text-slate-200 leading-relaxed">
+                <strong class="text-white">② 그런데도 조건을 고정하면 꽤 재현됩니다.</strong> 19명을 5분 간격과 12~16주 간격으로 잰 광대역 상관계수는 0.92 → 0.84(살린스키 등 1991), 90명 약 2주 간격 ICC는 델타 0.66~알파 0.88(지오가스 등 2026), 세타·알파·베타는 4회 세션에서 ICC 0.84~0.97(이프 등 2018)이었습니다. 델타와 감마가 가장 흔들리고, 비율 지표와 알파 피크 주파수는 더 안정적입니다.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brand-navy border border-white/10">
+              <p class="text-sm text-slate-200 leading-relaxed">
+                <strong class="text-white">③ 기준선은 한 번의 점수가 아니라 같은 조건 여러 번의 분포입니다.</strong> 같은 시간대·비슷한 컨디션·4주 단위 재측정으로 쌓습니다. 이마 좌우(FP1·FP2) 뇌파측정은 각성 방향과 이완 전환을 보지, 질환이나 고정된 성격을 판정하지 않습니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-2xl font-bold text-white flex items-start gap-3">
+            <span class="text-brand-gold shrink-0">04.</span> <span>정확한 기준선을 남기는 측정 전후 4단계 루틴 — 전날·직전·측정 중·측정 후</span>
+          </h2>
+          <p>
+            여기까지 읽고 나면 질문이 남습니다. <strong class="text-white">"그래서 측정할 때 뭘 어떻게 준비하나?"</strong> 오늘의 4단계는 뇌파 값을 '더 좋게' 만드는 요령이 아니라, <strong class="text-white">어제와 오늘의 차이를 해석할 수 있게 조건을 고정하는 절차</strong>입니다. 02에서 확인한 연구들의 통제 조건(각성 유지, 깜박임 제거, 같은 시간대, 충분한 기록 길이)을 그대로 가져왔습니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">① 전날 — 잠든 시각·카페인·약을 3줄로 적기</h3>
+          <p>
+            측정 전날 밤부터 기록은 시작됩니다. <strong class="text-white">잠든 시각과 기상 시각, 마지막 카페인 섭취 시각, 복용 중인 약과 음주 여부</strong>를 세 줄로 적습니다. 측정 당일에는 운영 기준으로 <strong class="text-white">3시간 전부터 카페인을 피하고</strong>(배리 등 2005에서 250mg 후 약 30분에 알파 변화), 2시간 전에는 과식·격한 운동·과음을 피합니다. '평소와 같게'가 원칙이고, 일부러 특별하게 바꾸지 않습니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">② 직전 — 10분 앉아 턱·이마·어깨 힘 빼기</h3>
+          <p>
+            측정 직전에는 <strong class="text-white">10분 정도 앉아 안정</strong>을 취합니다. 의자에 등을 대고 발을 바닥에 붙이고, <strong class="text-white">치아를 가볍게 떼고 혀는 입천장에 가볍게 둡니다</strong>. 어깨를 한 번 올렸다 내리며 힘을 빼고, 이마와 눈가의 힘을 풉니다. 머리카락을 정리하고 전극이 이마에 잘 닿았는지, 접촉 상태가 고른지 확인합니다. 휴대폰은 무음으로 두고, 잠시 눈을 감아 호흡을 고릅니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">③ 측정 중 — 같은 순서로, 힘주지 않고, 흔들린 구간은 표시</h3>
+          <p>
+            측정은 늘 <strong class="text-white">같은 순서</strong>로 진행합니다. 예를 들어 <strong class="text-white">개안 1분 → 폐안 1분 → 폐안 3분(또는 집중 과제 2분)</strong>처럼 순서를 고정합니다. 눈을 감은 상태에서도 안구는 가만히 있지 않으니, 눈을 굴리지 말고 편하게 둡니다. 삼키거나 크게 움직인 구간은 <strong class="text-white">표시해 두거나 제외</strong>합니다. 눈 깜박임이 많았던 구간, 턱에 힘이 들어간 구간은 '나쁜 기록'이 아니라 '이 구간은 근긴장이 섞였음'을 알려 주는 정보입니다. 한 번에 여러 번 재지 않고, 필요하면 잠시 쉬었다 다시 잽니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">④ 측정 후 — 3항목만 고르기, 그리고 4주 뒤 같은 조건</h3>
+          <p>
+            결과지를 받으면 모든 항목을 같은 무게로 읽지 않습니다. 먼저 <strong class="text-white">세 가지</strong>만 고릅니다. <strong class="text-white">① 개안에서 폐안으로 갈 때 알파가 얼마나 올라가는지 ② 세타·SMR·고베타의 상대 세기 ③ 좌우 진폭과 동조</strong>입니다. 그다음 <strong class="text-white">수면 시간, 카페인, 스트레스 1~5</strong>를 함께 적습니다. 4주 뒤 <strong class="text-white">같은 요일·같은 시간대</strong>에 다시 재서, 달라진 항목과 그대로인 항목을 나눕니다. '한 번의 점수'로 단정하지 않고 <strong class="text-white">방향</strong>만 읽습니다.
+          </p>
+
+          <div class="p-5 rounded-2xl bg-brand-navy border border-brand-blue/30 my-6">
+            <h4 class="text-sm font-bold text-cyan-300 mb-2">⏱ 왜 '폐안 3분·4주'인가 — 연구가 정한 절대값이 아니라 운영 기준입니다</h4>
+            <p class="text-xs text-slate-300 leading-relaxed mb-2">
+              연구들을 보면 60초 기록이 20초보다 안정적이고(살린스키 등 1991), 40초까지 안정성이 올라가 그 뒤로는 평평해집니다(구드문드손 등 2007). 그래서 미나월드는 짧은 몇 초 대신 <strong class="text-white">분 단위 안정 구간</strong>을 잡습니다. 4주 간격은 뇌파 검사-재검사 연구의 간격(2주~2개월)과 상담 리듬을 바탕으로 한 <strong class="text-white">운영 기준</strong>이며, 연구가 정한 절대값은 아닙니다. 나이·약·수면 상태·일정에 맞춰 조정합니다.
+            </p>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              폐안 3분, 개안 1분, 과제 2분, 측정 3시간 전 카페인 금지는 모두 <strong class="text-slate-300">연구 프로토콜과 상담에서 쓰는 운영 기준</strong>입니다. 컨디션이나 약 복용에 따라 조정하며, 증상이 있으면 측정보다 진료가 먼저입니다.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+            <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-2">⏱ 바쁜 날 — 최소 버전</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                측정 전날 기록은 <strong class="text-white">잠든 시각 한 줄</strong>이면 충분합니다. 측정 당일 카페인만 3시간 피하고, 직전 10분 앉아 턱 힘만 빼세요. 결과는 <strong class="text-white">알파 전환·세타·고베타</strong> 세 항목만 봅니다. 기록이 끊기면 비교할 기준이 사라지니, <strong class="text-white">측정일 한 줄</strong>을 목표로 하세요.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white/5 border border-brand-gold/30">
+              <h4 class="text-sm font-bold text-brand-gold mb-2">🧠 뇌파측정 회차가 있는 주</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                측정 전날부터 <strong class="text-white">잠든 시각, 마지막 카페인, 약·음주</strong>를 적어 오세요. 측정 당일에는 평소와 같은 아침을 보내고, 일부러 커피를 더 마시거나 굶지 않습니다. 측정 중에는 눈 깜박임·삼킴을 참으려 애쓰지 않되, 크게 움직인 순간은 말해 주세요.
+              </p>
+            </div>
+          </div>
+
+          <h3 class="text-lg font-bold text-white pt-2">세 자리 — 각각 다르게 씁니다</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-2">직장인</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                문제는 <strong class="text-white">시간과 일정</strong>입니다. 점심시간 측정이라면 점심 전 커피 한 잔을 참거나, 마지막 섭취 시각을 적어 두세요. 회의가 몰린 주에는 측정 일정을 미루거나 그날 결과를 <strong class="text-white">'오늘의 상태'로만</strong> 읽습니다. 같은 요일·같은 시간대 4주 간격을 지키는 편이, 컨디션 좋은 날 한 번 더 재는 것보다 낫습니다.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-2">학생·수험생</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                시험 기간에는 <strong class="text-white">밤새운 날 측정을 피하고</strong>, 수면·카페인을 평소대로 유지한 날 잡습니다(수면 부족은 세타·델타를 움직입니다). 측정 결과를 시험이나 성적의 예측으로 쓰지 않습니다. 측정 전날 잠든 시각과 카페인 마지막 시각만 적어도 해석이 쉬워집니다.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-2">부모·시니어</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                아이는 <strong class="text-white">보호자 동의와 동반</strong>이 필요하고, 측정 전 잠과 식사를 확인합니다. 시니어는 복용 중인 약(특히 수면제·진정제)과 어지럼 여부를 미리 알려 주세요. 청력·시력 보조 기구는 평소처럼 착용한 채로 오시면 됩니다. 어지럼이나 낙상 위험이 있으면 자세를 먼저 확인합니다.
+              </p>
+            </div>
+          </div>
+
+          <h3 class="text-lg font-bold text-white pt-2">4주 확인 설계 — 약속하는 대신, 데이터를 만드는 방법</h3>
+          <p>
+            '요즘 머리가 좀 맑다'로 끝내지 않으려면, 같은 조건에서 비교할 수 있어야 합니다. 아래 지표는 종이나 메모에 1분이면 적을 수 있는 것들입니다.
+          </p>
+          <div class="overflow-x-auto my-6">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="bg-white/5 text-slate-200">
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">지표</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">어떻게 적나</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">무엇을 알 수 있나</th>
+                </tr>
+              </thead>
+              <tbody class="text-slate-300">
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">측정 조건 일지</td>
+                  <td class="px-3 py-2.5 border border-white/10">잠든 시각·마지막 카페인·약 3줄</td>
+                  <td class="px-3 py-2.5 border border-white/10">값 차이를 <strong class="text-white">상태 변동</strong>과 구분할 근거</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">개안→폐안 알파 변화</td>
+                  <td class="px-3 py-2.5 border border-white/10">측정마다 같은 순서로</td>
+                  <td class="px-3 py-2.5 border border-white/10">이완 전환의 폭이 커지는지</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">상대 대역 비율</td>
+                  <td class="px-3 py-2.5 border border-white/10">세타·SMR·고베타 상대 세기</td>
+                  <td class="px-3 py-2.5 border border-white/10">과각성·저각성 <strong class="text-white">방향의 추세</strong></td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">주관 스트레스·집중 1~5</td>
+                  <td class="px-3 py-2.5 border border-white/10">측정일 오전·오후 한 번씩</td>
+                  <td class="px-3 py-2.5 border border-white/10">뇌파 값과 주관 느낌의 방향 일치 여부</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">한 문장</td>
+                  <td class="px-3 py-2.5 border border-white/10">본인이 직접 쓰는 한 문장</td>
+                  <td class="px-3 py-2.5 border border-white/10">숫자로 안 잡히는 단서. 다음 4주의 재료</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="p-5 rounded-2xl bg-brand-navy border border-brand-blue/30 my-6">
+            <h4 class="text-sm font-bold text-cyan-300 mb-2">📋 비교할 때 지킬 네 가지</h4>
+            <ul class="text-xs text-slate-300 leading-relaxed space-y-2 list-disc pl-5">
+              <li><strong class="text-white">같은 요일·같은 시간대에 잽니다.</strong> 오전과 저녁은 같은 조건이 아닙니다(커밍스 등 2000).</li>
+              <li><strong class="text-white">카페인·수면·스트레스를 조건과 함께 적습니다.</strong> 조건 없는 비교는 해석할 수 없습니다.</li>
+              <li><strong class="text-white">한 번으로 판정하지 않습니다.</strong> 4주에 세 번 이상 쌓아 보세요.</li>
+              <li><strong class="text-white">같은 장치·같은 순서·같은 기록 길이를 유지합니다.</strong> 전처리 방법에 따라 ICC가 크게 달라집니다(수아레스-레벨로 등 2016).</li>
+            </ul>
+          </div>
+
+          <h3 class="text-lg font-bold text-white pt-2">미나월드의 진행 순서</h3>
+          <div class="overflow-x-auto my-6">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="bg-white/5 text-slate-200">
+                  <th class="px-3 py-2.5 border border-white/10 font-bold whitespace-nowrap">단계</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">무엇을 하나</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">무엇이 남는가</th>
+                </tr>
+              </thead>
+              <tbody class="text-slate-300">
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">① 뇌파측정<br><span class="text-[11px] font-normal text-slate-400">기준선 확인</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">무선 EEG(이마 좌우 FP1·FP2)로 개안·폐안·이완 구간을 측정하고 알파·세타·SMR·고베타 상대 세기를 확인. 눈 깜박임·근긴장 구간은 표시</td>
+                  <td class="px-3 py-2.5 border border-white/10">각성 기준선 결과지(간편 8항목·종합 10항목)</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">② 프로토콜 설계</td>
+                  <td class="px-3 py-2.5 border border-white/10">과각성·저각성 방향과 대역 비율을 보고 훈련 목표와 난이도를 정함. 측정 조건 로그를 함께 검토</td>
+                  <td class="px-3 py-2.5 border border-white/10">이번 회차에 무엇을 보상할지 정한 훈련 설계</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">③ 1:1 피드백 훈련<br><span class="text-[11px] font-normal text-slate-400">1회 약 40분</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">화면·소리 피드백을 보며 훈련. 눈 움직임이 커지면 피드백이 잠시 꺼지는 방식으로 값을 보호</td>
+                  <td class="px-3 py-2.5 border border-white/10">MINA WORLD 앱에 쌓이는 회차 기록과 추이</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">④ 재측정<br><span class="text-[11px] font-normal text-slate-400">4주 단위</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">같은 조건(같은 요일·시간대, 비슷한 수면·카페인)으로 다시 측정하고 이전 결과와 나란히 비교</td>
+                  <td class="px-3 py-2.5 border border-white/10">달라진 항목·그대로인 항목의 구분, 다음 4주 계획</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            기록은 <strong class="text-white">MINA WORLD</strong> 앱의 <strong class="text-white">NEURO TRAINING</strong>에 회차별로 쌓이고, 측정 결과지는 <strong class="text-white">MY BRAIN</strong>에서 이전 결과와 나란히 비교됩니다. 뇌파 대역이 각각 무엇을 뜻하는지는 <a href="article-2026-11-21-alpha-smr-beta-brainwaves.html" class="text-brand-blue hover:underline">알파파·SMR파·하이베타파 편</a>에, 결과지 8항목의 의미는 <a href="article-2026-11-25-eeg-measurement-guide.html" class="text-brand-blue hover:underline">뇌파측정 안내 편</a>에, 훈련의 원리와 진행 방식은 <a href="article-2026-11-26-neurofeedback-complete-guide.html" class="text-brand-blue hover:underline">뉴로피드백 완벽 가이드</a>에 더 자세히 정리해 두었습니다. 좌우 차이 지표의 신뢰도와 참조 전극 문제는 <a href="article-2026-12-12-frontal-alpha-asymmetry-balance.html" class="text-brand-blue hover:underline">전두엽 알파 비대칭 편</a>에 이어집니다.
+          </p>
+          <p class="text-xs text-slate-400 leading-relaxed bg-white/5 border border-white/10 rounded-xl p-4">
+            ※ 여기서 분명히 해 두겠습니다. <strong class="text-slate-300">뇌파로 '뇌 나이'나 '뇌 건강 점수'를 판정하거나, 뇌전증·치매 같은 질환을 진단한다고 약속하지 않습니다.</strong> 02에서 본 연구들은 건강한 성인을 대상으로 한 검사-재검사 신뢰도·잡음·상태 변동 연구이고, 임상 진단 연구가 아닙니다. 뇌파 검사가 필요한 증상(발작, 의식 소실, 두부 외상 후 변화 등)이 있으면 의료기관의 진료가 먼저입니다. 미나월드가 약속하는 것은 ① 측정 시점의 대역·좌우 상태 확인 ② 그 방향에 맞춘 훈련 설계 ③ 회차 기록 ④ 4주 단위 재측정까지입니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">자주 묻는 질문</h3>
+          <div class="space-y-3 my-6">
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-1.5">Q1. 어제와 오늘 숫자가 다른데, 측정을 잘못한 건가요?</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                대부분 측정 오류가 아니라 조건 차이입니다. 수면·카페인·시간대·스트레스가 뇌파를 바꾸고(02), 눈 깜박임·근긴장·전극 접촉도 값을 흔듭니다. 오늘의 조건(잠든 시각·카페인·측정 시각)을 함께 보면 설명되는 경우가 많습니다. 같은 조건으로 4주 뒤 재측정해 보는 것이 가장 정확한 확인입니다.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-1.5">Q2. 뇌파는 타고난 성격이나 유형을 보여주나요?</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                아니요. 뇌파는 현재 각성 상태의 전기 리듬입니다. 성인 90명을 약 2주 뒤 다시 잰 연구에서 알파 ICC는 0.88이었지만(지오가스 등 2026), 이는 '순위가 꽤 유지된다'는 뜻이지 한 번의 값으로 성격이나 유형을 정할 수 있다는 뜻이 아닙니다. 미나월드는 좌뇌형·우뇌형 같은 성격 유형을 결과지에 쓰지 않습니다.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-1.5">Q3. 눈 깜박임·턱 힘은 어떻게 줄이나요?</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                참으려 애쓰지 않는 것이 원칙입니다. 눈을 감고 안구를 편하게 두며, 치아를 가볍게 떼고 혀를 입천장에 가볍게 둡니다. 삼킴이나 큰 움직임은 말해 주시면 그 구간을 표시해 다시 봅니다. 훈련 중에는 눈 움직임이 커지면 피드백이 잠시 꺼지는 방식으로 값을 보호합니다.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-1.5">Q4. 카페인은 얼마나 쉬어야 하나요?</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                운영 기준은 측정 3시간 전부터입니다. 연구에서는 250mg 카페인이 약 30분 뒤 알파 파워를 떨어뜨리고 알파 주파수를 올렸습니다(배리 등 2005). 카페인 반감기와 개인 내성은 다르므로(<a href="article-2026-11-19-adenosine-caffeine-circadian.html" class="text-brand-blue hover:underline">아데노신·카페인 편</a>), 평소 습관을 답답하게 바꾸기보다 '평소대로, 다만 마지막 섭취 시각을 기록'하는 편을 권합니다.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-1.5">Q5. 뇌파로 질환이나 치매를 알 수 있나요?</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                알 수 없습니다. 미나월드의 뇌파측정은 비의료 웰니스 서비스이고, 뇌전증·치매·수면장애 등의 진단은 의료기관의 뇌파 검사와 진료 영역입니다. 저희가 보는 것은 각성의 방향, 이완 전환의 폭, 4주 추세입니다.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-1.5">Q6. 어떤 경우 진료를 먼저 받아야 하나요?</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                발작 또는 의심되는 발작, 의식 소실, 두부 외상 뒤의 변화, 지속되는 심한 두통·어지럼, 2주 이상 이어지는 심한 불면이나 낮 졸림, 약물·알코올 관련 문제가 있으면 뇌파측정 전에 의료기관에서 진료를 받으세요. 미나월드의 뇌파측정과 뉴로피드백은 그 진단과 치료를 대신하지 않습니다.
+              </p>
+            </div>
+          </div>
+
+          <h3 class="text-lg font-bold text-white pt-2">이용 안내</h3>
+          <p>
+            뇌파측정과 뉴로피드백은 <strong class="text-white">1회 단회</strong>부터 <strong class="text-white">10·20·30회</strong> 단위로 진행합니다. 1회는 약 40분, 권장 리듬은 주 1~2회, 변화 확인은 4주 단위 재측정으로 합니다. 처음 오시는 날에는 <strong class="text-white">최근 받은 결과지(있다면)</strong>, <strong class="text-white">지난 3일의 잠든 시각과 마지막 카페인·복용 약</strong>, <strong class="text-white">측정을 받게 된 이유</strong>를 메모해 오시면 해석이 훨씬 구체해집니다. 기업·기관의 워크숍은 인원과 장소에 따라 별도로 안내드립니다.
+          </p>
+
+          <div class="p-5 rounded-2xl bg-brand-navy border border-brand-gold/30 my-6">
+            <h4 class="text-sm font-bold text-brand-gold mb-2">💬 예약·비용 안내</h4>
+            <p class="text-xs text-slate-300 leading-relaxed mb-3">
+              <strong class="text-white">금액과 구성은 1:1 상담 및 예약 시 안내해 드립니다.</strong> 상담에서는 요즘의 수면 시간과 카페인 습관, 복용 중인 약, 최근 받은 결과지의 대역 항목, 측정을 받게 된 이유를 먼저 듣고 그에 맞춰 회차 구성을 함께 정합니다.
+            </p>
+            <a href="contact.html" class="inline-block px-5 py-2 rounded-full bg-brand-accent hover:bg-brand-accentHover text-white text-xs font-bold transition">1:1 상담·예약 문의하기</a>
+          </div>
+
+          <!-- 하단 비의료 고지 (필수) -->
+          <div class="p-5 rounded-2xl bg-brand-accent/10 border border-brand-accent/40 my-6">
+            <p class="text-xs text-slate-200 leading-relaxed">
+              ⚠️ <strong class="text-white">본 글은 뇌과학 연구 동향과 비의료 웰니스 훈련 정보를 안내하는 글입니다.</strong>
+            </p>
+            <p class="text-xs text-slate-300 leading-relaxed mt-2">
+              미나월드의 뇌파측정과 뉴로피드백은 의료기관의 진단·치료를 대체하지 않는 <strong class="text-white">비의료 두뇌 훈련·뇌 컨디션 관리 서비스</strong>입니다. 뇌파의 변화에는 수면 부족·카페인·복용 중인 약·스트레스·질환 등 여러 원인이 있을 수 있고, 뇌전증·뇌졸중·수면장애·두부 손상 등 뇌파 검사가 필요한 질환의 판정과 치료는 의료기관의 영역입니다. 발작이나 의식 소실이 있었거나 두부 외상 뒤 변화가 있거나, 지속되는 두통·어지럼·수면 문제가 있다면 의료기관에서 진료를 받으시길 권합니다. 본 프로그램은 약물 복용의 대체나 조절을 목적으로 하지 않으며, 뇌파로 질환·치매 위험·고정된 성격을 판정한다고 약속하지 않습니다.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 my-6">
+            <a href="diagnostic.html" class="p-4 rounded-2xl bg-brand-card/70 border border-white/10 hover:border-brand-accent/50 transition block">
+              <span class="text-[11px] font-bold text-brand-accent block mb-1">1분 자가진단</span>
+              <span class="text-sm font-bold text-white block mb-1">내 뇌 컨디션 먼저 확인</span>
+              <span class="text-[11px] text-slate-400">수면·스트레스·집중·번아웃 유형</span>
+            </a>
+            <a href="programs.html" class="p-4 rounded-2xl bg-brand-card/70 border border-white/10 hover:border-brand-blue/50 transition block">
+              <span class="text-[11px] font-bold text-brand-blue block mb-1">PROGRAM</span>
+              <span class="text-sm font-bold text-white block mb-1">프로그램 전체 보기</span>
+              <span class="text-[11px] text-slate-400">1:1 코칭 · 기업 워크숍 · 시니어 케어</span>
+            </a>
+            <a href="contact.html" class="p-4 rounded-2xl bg-brand-accent/15 border border-brand-accent/40 hover:bg-brand-accent/25 transition block">
+              <span class="text-[11px] font-bold text-brand-accent block mb-1">CONTACT</span>
+              <span class="text-sm font-bold text-white block mb-1">상담·방문 문의</span>
+              <span class="text-[11px] text-slate-300">카카오톡 · 전화 010-5424-0807</span>
+            </a>
+          </div>
+
+          <div class="mt-4 p-5 rounded-2xl bg-brand-card border border-brand-blue/40 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <h4 class="text-base font-bold text-white mb-1">🧠 1:1 뇌파측정 &amp; 뉴로피드백 체험</h4>
+              <p class="text-xs text-slate-400">기준선 측정 + 맞춤 프로토콜 훈련 + 4주 단위 변화 추적</p>
+            </div>
+            <a href="contact.html" class="px-6 py-2.5 rounded-full bg-brand-accent hover:bg-brand-accentHover text-white text-xs font-bold shrink-0 transition">
+              상담 신청하기
+            </a>
+          </div>
+        </section>
+
+      </div>
+    </article>
+
+    <!-- 공유 및 하단 내비게이션 -->
+    <div class="py-8 border-t border-b border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-semibold">
+      <div class="flex items-center gap-3">
+        <span class="text-slate-400">아티클 공유하기:</span>
+        <button onclick="copyCurrentUrl()" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-white border border-white/10 transition flex items-center gap-1.5">
+          <span>🔗 링크 복사</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="community.html" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition">
+          목록으로 돌아가기
+        </a>
+        <a href="contact.html" class="px-5 py-2 rounded-xl bg-brand-accent hover:bg-brand-accentHover text-white shadow-md transition">
+          1:1 프로그램 상담 신청
+        </a>
+      </div>
+    </div>
+
+        <!-- 다른 요일의 '하루 한 스푼, 뇌과학' 추천 링크 -->
+    <section class="mt-16">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-xl font-bold text-white flex items-center gap-2">
+          <span>✨</span> 함께 읽으면 좋은 뇌과학 인사이트
+        </h3>
+        <a href="community.html" class="text-xs text-brand-accent hover:underline">전체보기 →</a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <a href="article-2026-12-12-frontal-alpha-asymmetry-balance.html" class="p-5 rounded-2xl bg-brand-card/60 hover:bg-brand-card border border-white/10 hover:border-emerald-400/40 transition block group">
+          <div class="text-[11px] text-emerald-300 font-bold mb-1">토요일 · 뉴로피드백 · 뇌파 과학</div>
+          <h4 class="text-sm font-bold text-white group-hover:text-emerald-300 transition mb-1">
+            좌뇌형·우뇌형은 없다는데 왜 좌우 뇌파를 잴까 — 전두엽 알파 비대칭(FAA)과 뇌파 균형의 과학
+          </h4>
+          <p class="text-xs text-slate-400 line-clamp-2">좌우 차이 지표의 신뢰도와 참조 전극 문제가 궁금할 때</p>
+        </a>
+
+        <a href="article-2026-11-25-eeg-measurement-guide.html" class="p-5 rounded-2xl bg-brand-card/60 hover:bg-brand-card border border-white/10 hover:border-cyan-400/40 transition block group">
+          <div class="text-[11px] text-cyan-300 font-bold mb-1">수요일 · 뇌파측정 안내</div>
+          <h4 class="text-sm font-bold text-white group-hover:text-cyan-300 transition mb-1">
+            뇌파측정, 왜 해야 할까요? — 뇌파검사로 알 수 있는 것들 총정리
+          </h4>
+          <p class="text-xs text-slate-400 line-clamp-2">결과지 8항목과 측정 항목의 의미가 궁금할 때</p>
+        </a>
+
+        <a href="article-2026-11-21-alpha-smr-beta-brainwaves.html" class="p-5 rounded-2xl bg-brand-card/60 hover:bg-brand-card border border-white/10 hover:border-emerald-400/40 transition block group">
+          <div class="text-[11px] text-emerald-300 font-bold mb-1">토요일 · 알파·SMR·베타 대역</div>
+          <h4 class="text-sm font-bold text-white group-hover:text-emerald-300 transition mb-1">
+            눈만 감았는데 뇌파가 바뀐다 — 알파파·SMR파·하이베타파로 읽는 내 뇌의 컨디션 스위치
+          </h4>
+          <p class="text-xs text-slate-400 line-clamp-2">각 대역의 뜻을 먼저 알고 싶을 때</p>
+        </a>
+
+        <a href="article-2026-11-26-neurofeedback-complete-guide.html" class="p-5 rounded-2xl bg-brand-card/60 hover:bg-brand-card border border-white/10 hover:border-cyan-400/40 transition block group">
+          <div class="text-[11px] text-cyan-300 font-bold mb-1">목요일 · 뉴로피드백 가이드</div>
+          <h4 class="text-sm font-bold text-white group-hover:text-cyan-300 transition mb-1">
+            뉴로피드백 완벽 가이드 — 원리부터 진행 과정·대상별 활용까지
+          </h4>
+          <p class="text-xs text-slate-400 line-clamp-2">측정과 훈련이 어떻게 진행되는지 궁금할 때</p>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 푸터 (아임웹 정보 100% 반영) -->
+  <footer class="py-14 border-t border-white/10 text-xs text-slate-400 bg-brand-dark/95">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+        <!-- 1열: 브랜드 로고 및 저작권 -->
+        <div>
+          <h4 class="text-base font-bold text-white tracking-wider mb-2 font-serif">MINA WORLD</h4>
+          <p class="text-slate-500 text-xs">© 2026 Make.</p>
+        </div>
+
+        <!-- 2열: SITEMAP -->
+        <div>
+          <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-3">SITEMAP</h4>
+          <ul class="space-y-2 text-slate-400">
+            <li><a href="about.html" class="hover:text-white transition">ABOUT US</a></li>
+            <li><a href="programs.html" class="hover:text-white transition">PROGRAM</a></li>
+            <li><a href="community.html" class="hover:text-white transition">COMMUNITY</a></li>
+            <li><a href="contact.html" class="hover:text-white transition">CONTACT</a></li>
+          </ul>
+        </div>
+
+        <!-- 3열: SERVICE & BANK -->
+        <div>
+          <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">SERVICE</h4>
+          <p class="text-slate-300 font-medium mb-1">010-5424-0807</p>
+          <p class="text-slate-500 mb-0.5">Mon - Fri AM 09:00 - 18:00</p>
+          <p class="text-slate-500 mb-4">Sat.Sun.Red-Day Off</p>
+
+          <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">BANK</h4>
+          <p class="text-slate-400">KAKAO BANK 3333-37-1190044</p>
+        </div>
+
+        <!-- 4열: INSTAGRAM, NAVER, KAKAO TALK -->
+        <div>
+          <div class="mb-3">
+            <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">INSTAGRAM</h4>
+            <a href="https://www.instagram.com/wellnessworld.zip" target="_blank" class="text-slate-400 hover:text-brand-accent transition break-all">https://www.instagram.com/wellnessworld.zip</a>
+          </div>
+          <div class="mb-3">
+            <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">NAVER</h4>
+            <a href="https://naver.me/xhPGBxC0" target="_blank" class="text-slate-400 hover:text-brand-accent transition break-all">https://naver.me/xhPGBxC0</a>
+          </div>
+          <div>
+            <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">KAKAO TALK</h4>
+            <a href="http://pf.kakao.com/_WxmhEX" target="_blank" class="text-slate-400 hover:text-brand-accent transition break-all">http://pf.kakao.com/_WxmhEX</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 구분선 -->
+      <div class="border-t border-white/10 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-slate-500 mb-6">
+        <div>
+          <span>Seoul, Korea</span>
+          <span class="mx-2">|</span>
+          <span>Biz License 893-53-00975</span>
+          <span class="mx-2">|</span>
+          <span>© 2026 MINA WORLD. All rights reserved</span>
+        </div>
+        <div class="flex gap-4">
+          <a href="#" class="hover:text-slate-300 transition">Terms of Use</a>
+          <span class="text-slate-600">|</span>
+          <a href="#" class="hover:text-slate-300 transition">Privacy</a>
+        </div>
+      </div>
+
+      <!-- 맨 하단 한 줄 사업자 상세 정보 -->
+      <div class="text-[11px] text-slate-600 leading-relaxed">
+        상호명: 미나월드 대표자: 이미나 사업장주소: 서울 송파구 오금로46길 41 (가락동) 2층 2567호 연락처: 01054240807 사업자등록번호: 893-53-00975 대표자 이메일: minawellnesslab@gmail.com
+      </div>
+    </div>
+  </footer>
+
+
+  <script>
+    // 읽기 진행률 표시
+    window.addEventListener('scroll', function() {
+      var winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+      var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      var scrolled = (winScroll / height) * 100;
+      var bar = document.getElementById('reading-bar');
+      if (bar) {
+        bar.style.width = scrolled + '%';
+      }
+    });
+
+    // 현재 URL 클립보드 복사
+    function copyCurrentUrl() {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(window.location.href).then(function() {
+          alert('아티클 링크가 복사되었습니다! 원하는 곳에 공유해보세요.');
+        });
+      } else {
+        alert('주소창의 링크를 복사해주세요: ' + window.location.href);
+      }
+    }
+  </script>
+</body>
+</html>
