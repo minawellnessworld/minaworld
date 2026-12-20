@@ -1563,6 +1563,18 @@
           btn.className = 'community-tab-btn px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/5 inline-flex items-center gap-1.5';
         }
       });
+
+      // 주소창 URL을 탭 전용 정적 경로로 맞춰, 주소를 복사·공유할 때 탭별 OG 미리보기가 뜨게 한다.
+      // (?tab= 파라미터는 초기 로드에만 쓰고, 이후에는 community-{tab}.html 경로로 정리)
+      if (window.history && history.replaceState) {
+        var nextPage = target === 'events' ? 'community.html' : 'community-' + target + '.html';
+        var currentPage = window.location.pathname.split('/').pop();
+        var keepHash = target === 'events' && window.location.hash === '#event-heroes';
+        var nextUrl = nextPage + (keepHash ? '#event-heroes' : '');
+        if (currentPage !== nextPage || window.location.search || (!keepHash && window.location.hash)) {
+          history.replaceState(null, '', nextUrl);
+        }
+      }
     }
 
     (function initCommunityTab() {
