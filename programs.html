@@ -33,14 +33,14 @@
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.minaworld.co.kr/programs.html" />
-  <meta property="og:title" content="아티스트를 위한 뇌 컨디션 케어 | MINA Wellness World" />
-  <meta property="og:description" content="쉼 없는 활동 속 번아웃과 무대·촬영 긴장을 다루는 비공개 1:1 뇌 컨디션 케어. 무선 뇌파측정(EEG)과 뉴로피드백 훈련으로 이완·집중 자기조절능력을 기릅니다. (비의료 웰니스 프로그램)" />
+  <meta property="og:title" content="맞춤형 뉴로웰니스 프로그램 · 기업강의·뇌파측정·뉴로피드백 | MINA Wellness World" />
+  <meta property="og:description" content="기업·단체 웰니스, 아티스트 뇌 컨디션 케어, 뉴로스포츠, 맞춤 두뇌 케어, 1:1 뇌파측정·뉴로피드백 코칭과 전문가 양성과정까지 한눈에 안내합니다." />
   <meta property="og:image" content="https://www.minaworld.co.kr/assets/og-mina-logo.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="아티스트를 위한 뇌 컨디션 케어 | MINA Wellness World" />
-  <meta name="twitter:description" content="쉼 없는 활동 속 번아웃과 무대·촬영 긴장을 다루는 비공개 1:1 뇌 컨디션 케어. 무선 뇌파측정(EEG)과 뉴로피드백 훈련으로 이완·집중 자기조절능력을 기릅니다. (비의료 웰니스 프로그램)" />
+  <meta name="twitter:title" content="맞춤형 뉴로웰니스 프로그램 · 기업강의·뇌파측정·뉴로피드백 | MINA Wellness World" />
+  <meta name="twitter:description" content="기업·단체 웰니스, 아티스트 뇌 컨디션 케어, 뉴로스포츠, 맞춤 두뇌 케어, 1:1 뇌파측정·뉴로피드백 코칭과 전문가 양성과정까지 한눈에 안내합니다." />
   <meta name="twitter:image" content="https://www.minaworld.co.kr/assets/og-mina-logo.png" />
   <script type="application/ld+json">
   {
@@ -1328,6 +1328,16 @@
           btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
           btn.className = isActive ? ACTIVE_CLASS : IDLE_CLASS;
         });
+
+        // 주소창 URL을 탭 전용 정적 경로로 맞춰, 주소를 복사·공유할 때 탭별 OG 미리보기가 뜨게 한다.
+        // (?tab= 파라미터는 초기 로드에만 쓰고, 이후에는 programs-{tab}.html 경로로 정리)
+        if (window.history && history.replaceState) {
+          var nextPage = target === 'all' ? 'programs.html' : 'programs-' + target + '.html';
+          var currentPage = window.location.pathname.split('/').pop();
+          if (currentPage !== nextPage || window.location.search) {
+            history.replaceState(null, '', nextPage);
+          }
+        }
       };
 
       var initial = new URLSearchParams(window.location.search).get('tab');
