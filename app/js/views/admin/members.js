@@ -1,15 +1,15 @@
 /* 관리자 → 회원 관리: 통합 상세 뷰(가입·프로그램·예약·결제·검사·훈련·상담) + 상태 관리 */
-import { ROLES, GRADES, PROFILE_STATUS, CHECK_TYPES, BOOKING_STATUS, POINT_REASONS } from '../../config.js?v=2.0.55';
+import { ROLES, GRADES, PROFILE_STATUS, CHECK_TYPES, BOOKING_STATUS, POINT_REASONS } from '../../config.js?v=2.0.56';
 import {
   state, listProfiles, adminUpdateProfile, listBookings, listResults, listSessions,
   listPayments, listNotes, listPackages, listOrganizations, friendlyError, getPointSettings, listPointTransactions,
   formatBirthDate, healthSummary, parseHealthFlag, cleanHealthDetail, HEALTH_DETAIL_MAX
-} from '../../store.js?v=2.0.55';
-import { listMembershipsForUser } from '../../store-org.js?v=2.0.55';
-import { logAudit } from '../../store-security.js?v=2.0.55';
+} from '../../store.js?v=2.0.56';
+import { listMembershipsForUser } from '../../store-org.js?v=2.0.56';
+import { logAudit } from '../../store-security.js?v=2.0.56';
 import {
   icon, esc, fmtKRW, fmtDate, fmtDateTime, toast, badge, openSheet, closeSheet, noticeBox, loadingBlock, setBusy
-} from '../../ui.js?v=2.0.55';
+} from '../../ui.js?v=2.0.56';
 
 function opt(value, label, selected) {
   return '<option value="' + esc(value) + '"' + (selected === value ? ' selected' : '') + '>' + esc(label) + '</option>';
@@ -31,7 +31,7 @@ function emptyRow(cols, text) {
   return '<tr><td colspan="' + cols + '" class="table-empty">' + esc(text) + '</td></tr>';
 }
 
-/* ------------------------------------------------- 상담용 건강정보 (v2.0.55)
+/* ------------------------------------------------- 상담용 건강정보 (v2.0.56)
    관리자 목록·상세에서 질병·복용약을 배지 + 요약으로 보여 줍니다. */
 function healthBadge(summary) {
   if (summary === '-') return '<span class="muted small">미입력</span>';
@@ -47,7 +47,7 @@ function healthLine(label, has, detail) {
     (shortText ? ' <span class="muted small" title="' + esc(text) + '">' + esc(shortText) + '</span>' : '');
 }
 
-/* ------------------------------------------- 질병·복용약 수정 탭 (v2.0.55)
+/* ------------------------------------------- 질병·복용약 수정 탭 (v2.0.56)
    통합 보기 시트에서 관리자가 질병·복용약 정보를 직접 입력·수정합니다.
    마이페이지(account.js)의 healthFieldHtml 과 같은 '없음/있음' 칩 라디오 구조를 씁니다. */
 function mdHealthFieldHtml(prefix, label, placeholder, has, detail) {

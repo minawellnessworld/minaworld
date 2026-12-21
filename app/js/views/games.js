@@ -1,4 +1,4 @@
-/* S11. BRAIN GAME — 두뇌게임 9종 + 최고기록·연속 출석(스트릭)
+/* S11. BRAIN GAME — 두뇌게임 10종 + 최고기록·연속 출석(스트릭)
    ---------------------------------------------------------------------
    · 저장·표시하는 값은 본인이 실제로 플레이한 기록뿐입니다.
      (최고기록 · 최근기록 · 오늘 완료 · 연속 플레이 일수 / 타인 비교·뇌나이 없음)
@@ -9,12 +9,12 @@
    · 게임 개수는 config.js 의 BRAIN_GAMES 길이를 그대로 따릅니다.
    · '오늘 챌린지' 완주 목표는 Math.min(4, 게임 수) — 게임이 늘어도 하루 부담은 4종.
    ===================================================================== */
-import { BRAIN_GAMES, brainGameMeta, brainGameScoreText } from '../config.js?v=2.0.55';
+import { BRAIN_GAMES, brainGameMeta, brainGameScoreText } from '../config.js?v=2.0.56';
 import {
   state, listBrainGameLogs, saveBrainGameLog, computeBrainGameStats, friendlyError, getBrainGameAttendanceToday
-} from '../store.js?v=2.0.55';
-import { icon, esc, toast, go, noticeBox } from '../ui.js?v=2.0.55';
-import { sfx, unlockSfx, sfxToggleHtml, bindSfxToggles } from '../game-sfx.js?v=2.0.55';
+} from '../store.js?v=2.0.56';
+import { icon, esc, toast, go, noticeBox } from '../ui.js?v=2.0.56';
+import { sfx, unlockSfx, sfxToggleHtml, bindSfxToggles } from '../game-sfx.js?v=2.0.56';
 
 var WEEK_SHORT = ['일', '월', '화', '수', '목', '금', '토'];
 
@@ -333,6 +333,36 @@ var GAME_PREVIEWS = {
         '<text x="' + (x + 8.5) + '" y="' + (y + 12.4) + '" text-anchor="middle" font-size="9.6" ' +
         'font-weight="800" fill="' + (gold ? '#241A02' : '#2A3550') + '">' + tiles[i][2] + '</text>';
     }
+    return out;
+  },
+  /* 10) 숨은그림 찾기 — 목표 아이콘 바 + 파스텔 타일 장면 + 골드로 강조된 돋보기 */
+  hidden_find: function () {
+    var cells = [
+      ['leaf', 1], ['clover', 0], ['mushroom', 0], ['pinecone', 0],
+      ['acorn', 0], ['flower', 0], ['mushroom', 0], ['acorn', 0],
+      ['butterfly', 0], ['leaf', 0], ['snail', 0], ['clover', 0]
+    ];
+    var tones = ['#F5FAEE', '#EAF4DF', '#FBF5E4', '#EFF6EA'];
+    var bar = [['mushroom', 2], ['acorn', 1], ['leaf', 2]];
+    var out = '';
+    for (var b = 0; b < bar.length; b++) {
+      var bx = 7 + b * 24;
+      out += '<rect x="' + bx + '" y="2.6" width="22" height="10.4" rx="5" fill="#FFFFFF" stroke="#E3D3AC" stroke-width=".8"/>' +
+        '<svg x="' + (bx + 2.2) + '" y="4.2" width="7.2" height="7.2" viewBox="0 0 32 32">' + (HF_ICONS[bar[b][0]] || '') + '</svg>' +
+        '<text x="' + (bx + 17.2) + '" y="10.2" text-anchor="middle" font-size="5.8" font-weight="800" fill="#7A5B12">' + bar[b][1] + '</text>';
+    }
+    for (var i = 0; i < cells.length; i++) {
+      var r = Math.floor(i / 4);
+      var c = i % 4;
+      var x = 8 + c * 17.5;
+      var y = 17.5 + r * 17;
+      var hot = cells[i][1] === 1;
+      out += '<rect x="' + x + '" y="' + y + '" width="15.5" height="15.5" rx="4.5" fill="' + (hot ? '#FDE7A8' : tones[(i + r) % tones.length]) + '"' +
+        (hot ? ' stroke="#E0A82E" stroke-width="1.3"' : ' stroke="rgba(7,13,30,.07)" stroke-width=".6"') + '/>' +
+        '<svg x="' + (x + 2.4) + '" y="' + (y + 2.4) + '" width="10.7" height="10.7" viewBox="0 0 32 32">' + (HF_ICONS[cells[i][0]] || '') + '</svg>';
+    }
+    out += '<circle cx="15.8" cy="25.2" r="10.2" fill="none" stroke="#C9A96E" stroke-width="1.8"/>' +
+      '<path d="M23.4 32.8 29 38.6" stroke="#C9A96E" stroke-width="2.6" stroke-linecap="round"/>';
     return out;
   }
 };
@@ -3710,6 +3740,539 @@ function runWordPuzzle(playEl, done) {
   }, 350);
 }
 
+/* ----------------------------------------- 10) 숨은그림 찾기 (hidden_find)
+   · 60초 동안 5개 스테이지(5×5 → 5×6 → 6×6 → 6×6 → 6×7) 타일 장면에서
+     위쪽 목표 아이콘 바에 표시된 그림을 모두 찾아 탭하는 시각 탐색 게임입니다.
+   · 타일은 테마별 인라인 SVG 일러스트 아이콘 · 파스텔 타일 색조 · 살짝씩 다른
+     회전/크기로 채우고, 목표와 색감·실루엣이 비슷한 방해 아이콘을 섞었습니다.
+   · 점수 = 찾은 목표 ×15 + 연속 콤보(+5씩, 최대 +20)
+            + 스테이지 올 클리어 +25 + (5스테이지 완주 시) 남은 시간 ×2
+   · 오답: shake + 실수 +1 + 콤보 초기화 + 남은 시간 2초 차감 (점수는 내려가지 않음)
+   · 힌트 3회: 아직 못 찾은 목표 타일 하나를 반짝 강조
+   · 기록: score(점) · metric_ms(플레이 ms) · accuracy = 맞힘 ÷ (맞힘 + 실수) */
+var HF_TIME = 60000;
+var HF_WRONG_PENALTY = 2000;
+var HF_HINTS = 3;
+var HF_POINT = 15;
+var HF_COMBO_POINT = 5;
+var HF_COMBO_MAX = 4;
+var HF_ROUND_BONUS = 25;
+var HF_TIME_BONUS = 2;       /* 완주 시 남은 시간 1초당 점수 */
+
+/* 테마별 인라인 SVG 일러스트 아이콘 (viewBox 0 0 32 32) */
+var HF_ICONS = {
+  /* 숲속 산책 */
+  leaf: '<path d="M6.5 25.5C6 14.5 12.5 7.5 25.5 6.5c1 11.5-5.5 19-17 19Z" fill="#57A85E"/>' +
+    '<path d="M6.5 25.5C12 19 18.5 13 25 8" fill="none" stroke="#2F7B45" stroke-width="1.7" stroke-linecap="round"/>' +
+    '<path d="M12.5 20c2-4.2 5.2-7.2 9.4-8.7M15 17.4c-1.4 2.4-1.6 4.8-1.2 7.2" fill="none" stroke="#2F7B45" stroke-width="1.15" stroke-linecap="round"/>',
+  clover: '<circle cx="10.6" cy="10.6" r="5.4" fill="#74C476"/><circle cx="21.4" cy="10.6" r="5.4" fill="#63B56A"/>' +
+    '<circle cx="10.6" cy="21.4" r="5.4" fill="#63B56A"/><circle cx="21.4" cy="21.4" r="5.4" fill="#74C476"/>' +
+    '<circle cx="16" cy="16" r="2.6" fill="#3E8E4E"/>' +
+    '<path d="M16 18c0 4.5-.8 7.4-2.6 10" fill="none" stroke="#3E8E4E" stroke-width="1.9" stroke-linecap="round"/>',
+  mushroom: '<path d="M4.8 17.4C4.8 10.6 9.8 5.6 16 5.6s11.2 5 11.2 11.8Z" fill="#D9584F"/>' +
+    '<circle cx="10.6" cy="12.6" r="1.9" fill="#FFF3E0"/><circle cx="17.6" cy="9.4" r="1.5" fill="#FFF3E0"/><circle cx="22.4" cy="13.8" r="1.7" fill="#FFF3E0"/>' +
+    '<path d="M12.3 17.4h7.4v6.2c0 1.9-1.6 3.2-3.7 3.2s-3.7-1.3-3.7-3.2Z" fill="#F3E3C3"/>' +
+    '<path d="M12.3 17.4h7.4v2.1h-7.4Z" fill="#E2CEA6"/>',
+  pinecone: '<path d="M16 5.6c4.4 0 7.4 3.6 7.4 9.2 0 6.2-3 11.4-7.4 11.4s-7.4-5.2-7.4-11.4c0-5.6 3-9.2 7.4-9.2Z" fill="#A17B4D"/>' +
+    '<path d="M9.4 12.4c4 .6 9.2.6 13.2 0M8.7 17c4.8 1 9.8 1 14.6 0M10.2 21.8c3.8.8 7.8.8 11.6 0" fill="none" stroke="#6E5231" stroke-width="1.35" stroke-linecap="round"/>' +
+    '<path d="M16 5.6V3.4" stroke="#6E5231" stroke-width="2" stroke-linecap="round"/>',
+  acorn: '<path d="M10.2 13.4h11.6c.7 6.4-1.6 12.8-5.8 12.8s-6.5-6.4-5.8-12.8Z" fill="#C98B4B"/>' +
+    '<path d="M8.8 10.4c1.4-3.6 13-3.6 14.4 0 .6 1.7-.6 3-2.2 3H11c-1.6 0-2.8-1.3-2.2-3Z" fill="#8B5A2B"/>' +
+    '<path d="M16 7.4V4.6" stroke="#8B5A2B" stroke-width="2.2" stroke-linecap="round"/>' +
+    '<path d="M12.6 15c1 2.8 1.3 5.6.8 8.2" fill="none" stroke="#E5B77E" stroke-width="1.2" stroke-linecap="round"/>',
+  flower: '<circle cx="16" cy="6.6" r="4.1" fill="#F2A0B5"/><circle cx="21.2" cy="10.4" r="4.1" fill="#F2A0B5"/>' +
+    '<circle cx="19.2" cy="16.4" r="4.1" fill="#F2A0B5"/><circle cx="12.8" cy="16.4" r="4.1" fill="#F2A0B5"/>' +
+    '<circle cx="10.8" cy="10.4" r="4.1" fill="#F2A0B5"/><circle cx="16" cy="12" r="3.2" fill="#F5C24C"/>' +
+    '<path d="M16 17v10" stroke="#3E8E4E" stroke-width="1.9" stroke-linecap="round"/>' +
+    '<path d="M16 22c3-2.6 5.4-2.6 7-1.4-1.6 2.6-4 3.6-7 3Z" fill="#63B56A"/>' +
+    '<path d="M16 25c-3-2.6-5.4-2.6-7-1.4 1.6 2.6 4 3.6 7 3Z" fill="#57A85E"/>',
+  butterfly: '<path d="M15.4 15.4C12.4 8.6 6.6 6.4 5.2 10.2c-1.1 3 3 6.2 10.2 6.4Z" fill="#8E7CE0"/>' +
+    '<path d="M16.6 15.4c3-6.8 8.8-9 10.2-5.2 1.1 3-3 6.2-10.2 6.4Z" fill="#8E7CE0"/>' +
+    '<path d="M15.4 17.6c-5 1-8.6 3.6-7.4 6.4 1 2.4 5.4 1 7.4-3.6Z" fill="#A99BF0"/>' +
+    '<path d="M16.6 17.6c5 1 8.6 3.6 7.4 6.4-1 2.4-5.4 1-7.4-3.6Z" fill="#A99BF0"/>' +
+    '<path d="M16 12.6v9.6" stroke="#3B3355" stroke-width="2" stroke-linecap="round"/>' +
+    '<path d="M15 10.8c-1.4-1.6-2.6-2.2-3.8-2.4M17 10.8c1.4-1.6 2.6-2.2 3.8-2.4" stroke="#3B3355" stroke-width="1.2" fill="none" stroke-linecap="round"/>',
+  snail: '<path d="M4.6 25c0-3.6 3.4-5.4 8-5.4h9.8c3.4 0 5.4 2.2 5.4 5.4Z" fill="#E9D6A8"/>' +
+    '<circle cx="14.6" cy="16.4" r="7.6" fill="#C98B4B"/>' +
+    '<path d="M14.6 16.4c-2.6-1.4-2.4-5 .6-5.4 3.6-.5 5.2 3.8 2.6 6.2-2.8 2.6-7.4.2-6.4-3.6" fill="none" stroke="#8B5A2B" stroke-width="1.5" stroke-linecap="round"/>' +
+    '<path d="M25 21.2l2-5.6M23.4 21.2l-1-5.4" stroke="#B08A5B" stroke-width="1.3" stroke-linecap="round"/>' +
+    '<circle cx="27.2" cy="15" r="1.2" fill="#B08A5B"/><circle cx="22.2" cy="15.4" r="1.2" fill="#B08A5B"/>',
+
+  /* 카페 브런치 */
+  coffee: '<ellipse cx="15.4" cy="27.4" rx="10.4" ry="2.1" fill="#D9C6A8"/>' +
+    '<path d="M6.6 13.8h15.2v6.2a5.6 5.6 0 0 1-5.6 5.6h-4a5.6 5.6 0 0 1-5.6-5.6Z" fill="#FFFFFF" stroke="#B08A5B" stroke-width="1.5"/>' +
+    '<ellipse cx="14.2" cy="13.8" rx="7.6" ry="2.3" fill="#7A4A2C"/>' +
+    '<path d="M21.8 15.4h2.2a3.6 3.6 0 0 1 0 7.2h-2.2" fill="none" stroke="#B08A5B" stroke-width="2" stroke-linecap="round"/>' +
+    '<path d="M11.2 10c0-1.6 1.8-1.8 1.8-3.6M16.2 10c0-1.6 1.8-1.8 1.8-3.6" fill="none" stroke="#C9A96E" stroke-width="1.4" stroke-linecap="round"/>',
+  teapot: '<path d="M8.6 17.6c-2.4-.4-4.2-1.8-5.2-4.2 2 .2 3.6 1 5.2 2.6Z" fill="#8FB6D9"/>' +
+    '<path d="M24 15.8c3-.6 4.4.8 4.4 3s-1.6 3.6-4.4 3.6" fill="none" stroke="#7398BB" stroke-width="2" stroke-linecap="round"/>' +
+    '<path d="M8 17c0-4.6 3.4-7.6 8-7.6s8 3 8 7.6v3c0 3.4-3.4 5.4-8 5.4s-8-2-8-5.4Z" fill="#8FB6D9"/>' +
+    '<path d="M11 11.6c1.2-1.8 8.8-1.8 10 0-1.2 1.4-8.8 1.4-10 0Z" fill="#7398BB"/><circle cx="16" cy="9.4" r="1.7" fill="#7398BB"/>' +
+    '<path d="M11.6 16.2c.6-2 2-3.4 4-4" stroke="#C6DCEF" stroke-width="1.4" fill="none" stroke-linecap="round"/>',
+  croissant: '<path d="M5 20.6C5.4 12.6 10.4 6.8 17 6.8 22.8 6.8 26.8 11.4 27 17.4 24.4 15.2 21.2 14.2 17 14.2 12.6 14.2 9 16.2 5 20.6Z" fill="#E0A240"/>' +
+    '<path d="M12 12.6c1.4 1.6 1.8 3.4 1.4 5.4M17 11c.8 1.8.8 3.6 0 5.4M22 12.4c-.6 1.6-.8 3.2-.4 5" fill="none" stroke="#B9782A" stroke-width="1.35" stroke-linecap="round"/>' +
+    '<path d="M6.4 19.4c3.6-4 7.2-5.8 10.6-5.8" fill="none" stroke="#F2C67E" stroke-width="1.2" stroke-linecap="round"/>',
+  macaron: '<ellipse cx="16" cy="10.6" rx="9.2" ry="4.6" fill="#F29DB4"/>' +
+    '<rect x="7.4" y="12.2" width="17.2" height="5" rx="2" fill="#FFF2D8"/>' +
+    '<ellipse cx="16" cy="21.2" rx="9.2" ry="4.6" fill="#F29DB4"/>' +
+    '<path d="M8.8 13.8h14.4M8.8 16h14.4" stroke="#E7C9A0" stroke-width=".9" opacity=".8"/>' +
+    '<ellipse cx="12" cy="9.2" rx="3.2" ry="1.2" fill="#F9C6D4" opacity=".85"/>',
+  donut: '<circle cx="16" cy="16" r="10.8" fill="#E6B269"/>' +
+    '<circle cx="16" cy="16" r="9.2" fill="#F08CA8"/>' +
+    '<circle cx="16" cy="16" r="3.4" fill="#F6EFE2"/>' +
+    '<path d="M10.6 11.6l1.8-.8M18.4 9.6l1.6.8M22 12.8l1.4.6M20 19.6l1.4.6M11.6 20l1.6-.8M14 13l1.6-.6" stroke="#FFF6DC" stroke-width="1.6" stroke-linecap="round"/>',
+  toast: '<rect x="5.4" y="7.6" width="21.2" height="19.6" rx="6" fill="#D9A55E"/>' +
+    '<rect x="8" y="10.2" width="16" height="14.6" rx="3.6" fill="#F4DEB0"/>' +
+    '<rect x="12.4" y="14" width="7.2" height="6.6" rx="2" fill="#FBDC6E"/>' +
+    '<path d="M12 10.4c1.4-1 2.6-1 3.8 0s2.4 1 3.6 0" fill="none" stroke="#E3BD80" stroke-width="1.2" stroke-linecap="round"/>',
+  strawberry: '<path d="M16 27.2c-5.6 0-9.4-4.6-9.4-9.6 0-3.8 4-6.4 9.4-6.4s9.4 2.6 9.4 6.4c0 5-3.8 9.6-9.4 9.6Z" fill="#E4574F"/>' +
+    '<path d="M16 11.6c-1.6-2.6-4.4-3.6-7-2.8 1 2.2 2.8 3.6 5.2 4.2Z" fill="#57A85E"/>' +
+    '<path d="M16 11.6c1.6-2.6 4.4-3.6 7-2.8-1 2.2-2.8 3.6-5.2 4.2Z" fill="#57A85E"/>' +
+    '<path d="M16 11.4V5.8" stroke="#3E8E4E" stroke-width="1.8" stroke-linecap="round"/>' +
+    '<path d="M12 16l.7.8M16 15l.7.8M20 16l.7.8M14 19.6l.7.8M18 19.6l.7.8M16 23l.7.8" stroke="#FFE1A8" stroke-width="1.6" stroke-linecap="round"/>',
+  cake: '<rect x="7" y="15" width="18" height="5.4" rx="1.8" fill="#F7D9A8"/>' +
+    '<rect x="7" y="19.2" width="18" height="3.4" rx="1.5" fill="#FFFDF8"/>' +
+    '<rect x="7" y="21.4" width="18" height="5.6" rx="1.8" fill="#E7A95B"/>' +
+    '<path d="M7 15.6c3-3.8 6.6-5.6 9-5.6s6 1.8 9 5.6c-3 1.2-6 1.8-9 1.8s-6-.6-9-1.8Z" fill="#F29DB4"/>' +
+    '<circle cx="16" cy="8.8" r="2.7" fill="#D9433F"/>' +
+    '<path d="M16 6.4c.6-1.6 1.8-2.6 3-2.8" fill="none" stroke="#57A85E" stroke-width="1.3" stroke-linecap="round"/>',
+
+  /* 바다 여행 */
+  shell: '<path d="M16 25.6c-6.6 0-11.6-5-11.4-11.6C5 7.4 10 4.6 16 4.6s11 2.8 11.4 9.4C27.6 20.6 22.6 25.6 16 25.6Z" fill="#F6B8A0"/>' +
+    '<path d="M16 25.6V7M16 25.6 8.6 10.4M16 25.6l7.4-15.2M16 25.6 6 15.6M16 25.6l10-10" fill="none" stroke="#D98F76" stroke-width="1.3" stroke-linecap="round"/>' +
+    '<path d="M12.4 24.4h7.2l-3.6 3.2Z" fill="#E8A38C"/>',
+  starfish: '<path d="M16 6 18.82 13.12 26.46 13.6 20.57 18.48 22.47 25.9 16 21.8 9.53 25.9 11.43 18.48 5.54 13.6 13.18 13.12Z" fill="#F28C5B" stroke="#F28C5B" stroke-width="2" stroke-linejoin="round"/>' +
+    '<circle cx="16" cy="11" r="1" fill="#FBD3A8"/><circle cx="22" cy="15.6" r="1" fill="#FBD3A8"/><circle cx="19.4" cy="22.4" r="1" fill="#FBD3A8"/><circle cx="12.6" cy="22.4" r="1" fill="#FBD3A8"/><circle cx="10" cy="15.6" r="1" fill="#FBD3A8"/>',
+  fish: '<path d="M26.6 16l4.2-4.4v8.8Z" fill="#3F8DC2"/>' +
+    '<path d="M27 16c-3.8-5.6-9.4-8.2-14.2-8.2-5 0-8.8 3.8-8.8 8.2s3.8 8.2 8.8 8.2c4.8 0 10.4-2.6 14.2-8.2Z" fill="#5AA9DD"/>' +
+    '<path d="M14 13.6V8.2c2-1.4 4.2-1.4 6 0-1 2.2-2.8 3.8-5 4.6Z" fill="#3F8DC2"/>' +
+    '<path d="M12.6 11.6c1.2 2.6 1.2 6.2 0 8.8" fill="none" stroke="#3F8DC2" stroke-width="1.3" stroke-linecap="round"/>' +
+    '<circle cx="9.6" cy="14" r="1.8" fill="#12324F"/><circle cx="9.2" cy="13.4" r=".6" fill="#FFFFFF"/>',
+  wave: '<path d="M4 12.8c3-4 6.6-4 9.6 0s6.6 4 9.6 0 4.4-3 4.8-1.2" fill="none" stroke="#4A90D9" stroke-width="2.7" stroke-linecap="round"/>' +
+    '<path d="M4 19.6c3-4 6.6-4 9.6 0s6.6 4 9.6 0 4.4-3 4.8-1.2" fill="none" stroke="#6FB2EC" stroke-width="2.5" stroke-linecap="round"/>' +
+    '<path d="M4 26.2c3-4 6.6-4 9.6 0s6.6 4 9.6 0 4.4-3 4.8-1.2" fill="none" stroke="#A5D0F5" stroke-width="2.3" stroke-linecap="round"/>',
+  sailboat: '<path d="M16 5v15.4" stroke="#8B5A2B" stroke-width="1.8" stroke-linecap="round"/>' +
+    '<path d="M14.6 7.6 6.8 18.8h7.8Z" fill="#FFFFFF" stroke="#C9D3E3" stroke-width="1"/>' +
+    '<path d="M17.4 9.6l6.4 9.2h-6.4Z" fill="#F5C24C"/>' +
+    '<path d="M5.4 20.8h21.2l-3 5.6H8.4Z" fill="#B4473F"/>' +
+    '<path d="M4.4 28.8c2.4-1.4 4.8-1.4 7.2 0s4.8 1.4 7.2 0 4.8-1.4 7.2 0" fill="none" stroke="#5AA9DD" stroke-width="1.6" stroke-linecap="round"/>',
+  crab: '<path d="M7.6 14.8C5 13.2 3.6 10.6 4.4 8.2c2.4.4 4 2 4.8 4.2" fill="none" stroke="#E4635A" stroke-width="2.2" stroke-linecap="round"/>' +
+    '<path d="M24.4 14.8c2.6-1.6 4-4.2 3.2-6.6-2.4.4-4 2-4.8 4.2" fill="none" stroke="#E4635A" stroke-width="2.2" stroke-linecap="round"/>' +
+    '<path d="M8 23l-3 3M11 24.8l-1.6 3.2M24 23l3 3M21 24.8l1.6 3.2" stroke="#E4635A" stroke-width="1.8" stroke-linecap="round"/>' +
+    '<ellipse cx="16" cy="18" rx="9" ry="6.6" fill="#E4635A"/>' +
+    '<path d="M12.4 12.2V9.4M19.6 12.2V9.4" stroke="#E4635A" stroke-width="2" stroke-linecap="round"/>' +
+    '<circle cx="12.4" cy="8.4" r="1.9" fill="#FFFFFF"/><circle cx="19.6" cy="8.4" r="1.9" fill="#FFFFFF"/>' +
+    '<circle cx="12.4" cy="8.6" r=".9" fill="#2B2B33"/><circle cx="19.6" cy="8.6" r=".9" fill="#2B2B33"/>' +
+    '<path d="M13 19.6c1.6 1.8 4.4 1.8 6 0" fill="none" stroke="#B4473F" stroke-width="1.4" stroke-linecap="round"/>',
+  anchor: '<circle cx="16" cy="6.8" r="2.8" fill="none" stroke="#3F5D8C" stroke-width="2.4"/>' +
+    '<path d="M16 9.6v16.2M10 14h12" stroke="#3F5D8C" stroke-width="2.6" stroke-linecap="round"/>' +
+    '<path d="M5.6 18.6c0 5 4.6 8.4 10.4 8.4s10.4-3.4 10.4-8.4" fill="none" stroke="#3F5D8C" stroke-width="2.6" stroke-linecap="round"/>' +
+    '<path d="M3.4 17l2.2 3.8 3.8-1.6Z" fill="#3F5D8C"/><path d="M28.6 17l-2.2 3.8-3.8-1.6Z" fill="#3F5D8C"/>',
+  palm: '<path d="M13.6 28.4c.4-6.8 2-12 4.6-16" fill="none" stroke="#8B5A2B" stroke-width="3" stroke-linecap="round"/>' +
+    '<path d="M18.2 12.4c-3.8-4.2-8.6-4.8-12.2-2.2 3.6 2.6 7.8 3.2 12.2 2.2Z" fill="#4FA35B"/>' +
+    '<path d="M18.2 12.4c.8-5.4 4.2-8.8 8.6-9.2-.6 4.2-3.4 7.4-8.6 9.2Z" fill="#57A85E"/>' +
+    '<path d="M18.2 12.4c4.2-.6 8 1 10.4 4.4-4.2.8-7.8-.4-10.4-4.4Z" fill="#4FA35B"/>' +
+    '<path d="M18.2 12.4c-1.6 4-4.6 6.4-9 6.8.6-3.6 3.4-6.2 9-6.8Z" fill="#57A85E"/>' +
+    '<circle cx="18" cy="12.6" r="2" fill="#8B5A2B"/>',
+
+  /* 꽃밭 정원 */
+  tulip: '<path d="M9.4 9.4c0 8.6 2.6 14.4 6.6 14.4s6.6-5.8 6.6-14.4c-2 1.6-3.4 1.6-4.4 0-1.2 1.6-2.6 1.6-4.4 0-1 1.6-2.4 1.6-4.4 0Z" fill="#E8586B"/>' +
+    '<path d="M16 23.4v5.4" stroke="#3E8E4E" stroke-width="2" stroke-linecap="round"/>' +
+    '<path d="M16 22.6c-3-2.4-5.6-2.2-7.4-.6 1.6 2.6 4.2 3.4 7.4 2.6Z" fill="#57A85E"/>' +
+    '<path d="M16 25.6c3-2.4 5.6-2.2 7.4-.6-1.6 2.6-4.2 3.4-7.4 2.6Z" fill="#4FA35B"/>',
+  sunflower: '<circle cx="24.6" cy="13.4" r="3.4" fill="#F5C24C"/><circle cx="22.1" cy="19.5" r="3.4" fill="#F5C24C"/>' +
+    '<circle cx="16" cy="22" r="3.4" fill="#F5C24C"/><circle cx="9.9" cy="19.5" r="3.4" fill="#F5C24C"/>' +
+    '<circle cx="7.4" cy="13.4" r="3.4" fill="#F5C24C"/><circle cx="9.9" cy="7.3" r="3.4" fill="#F5C24C"/>' +
+    '<circle cx="16" cy="4.8" r="3.4" fill="#F5C24C"/><circle cx="22.1" cy="7.3" r="3.4" fill="#F5C24C"/>' +
+    '<circle cx="16" cy="13.4" r="5.6" fill="#7A4A2C"/>' +
+    '<path d="M16 22v6.6" stroke="#3E8E4E" stroke-width="2.2" stroke-linecap="round"/>' +
+    '<path d="M16 24.4c2.6-2 4.8-2 6.2-.8-1.4 2.2-3.4 3-6.2 2.4Z" fill="#57A85E"/>',
+  daisy: '<circle cx="16" cy="4.6" r="3.6" fill="#FFFFFF" stroke="#DDE4EE" stroke-width="1"/>' +
+    '<circle cx="22.1" cy="7" r="3.6" fill="#FFFFFF" stroke="#DDE4EE" stroke-width="1"/>' +
+    '<circle cx="24.6" cy="13" r="3.6" fill="#FFFFFF" stroke="#DDE4EE" stroke-width="1"/>' +
+    '<circle cx="22.1" cy="19" r="3.6" fill="#FFFFFF" stroke="#DDE4EE" stroke-width="1"/>' +
+    '<circle cx="16" cy="21.4" r="3.6" fill="#FFFFFF" stroke="#DDE4EE" stroke-width="1"/>' +
+    '<circle cx="9.9" cy="19" r="3.6" fill="#FFFFFF" stroke="#DDE4EE" stroke-width="1"/>' +
+    '<circle cx="7.4" cy="13" r="3.6" fill="#FFFFFF" stroke="#DDE4EE" stroke-width="1"/>' +
+    '<circle cx="9.9" cy="7" r="3.6" fill="#FFFFFF" stroke="#DDE4EE" stroke-width="1"/>' +
+    '<circle cx="16" cy="13" r="4.6" fill="#F5C24C"/>' +
+    '<path d="M16 21.4v6.8" stroke="#3E8E4E" stroke-width="2" stroke-linecap="round"/>' +
+    '<path d="M16 24.2c-2.6-2-4.8-2-6.2-.8 1.4 2.2 3.4 3 6.2 2.4Z" fill="#57A85E"/>',
+  rose: '<circle cx="16" cy="13.4" r="8.8" fill="#E06A85"/>' +
+    '<path d="M16 13.4c-2.6-1.6-2.4-5 .8-5.6 4-.8 6 3.6 3 6.4-3.2 3-8.6.6-7.8-4.2" fill="none" stroke="#B84A63" stroke-width="1.6" stroke-linecap="round"/>' +
+    '<path d="M16 22.2v6" stroke="#3E8E4E" stroke-width="2" stroke-linecap="round"/>' +
+    '<path d="M16 24.4c3-2.4 5.6-2.2 7.4-.6-1.6 2.6-4.2 3.4-7.4 2.6Z" fill="#4FA35B"/>' +
+    '<path d="M16 26.6c-3-2.4-5.6-2.2-7.4-.6 1.6 2.6 4.2 3.4 7.4 2.6Z" fill="#57A85E"/>',
+  lavender: '<ellipse cx="16" cy="8.4" rx="2.8" ry="5.2" fill="#9B7CD6"/><ellipse cx="12" cy="13.6" rx="2.3" ry="4.4" fill="#A98BE0"/><ellipse cx="20" cy="14.6" rx="2.3" ry="4.4" fill="#A98BE0"/>' +
+    '<path d="M16 12v15.6M12 17.4V27.6M20 18.4V27.6" stroke="#4E9B5B" stroke-width="1.8" stroke-linecap="round"/>' +
+    '<path d="M16 24.6c2.2-1.8 4.2-1.8 5.4-.6-1.2 2-3 2.6-5.4 2Z" fill="#57A85E"/>',
+  bee: '<ellipse cx="14.6" cy="8.6" rx="4.4" ry="2.8" transform="rotate(-24 14.6 8.6)" fill="#DCEBFA" opacity=".9"/>' +
+    '<ellipse cx="19.2" cy="8.2" rx="4.4" ry="2.8" transform="rotate(20 19.2 8.2)" fill="#DCEBFA" opacity=".9"/>' +
+    '<rect x="7.8" y="12.4" width="4.6" height="11.4" rx="2.3" fill="#F5C24C"/>' +
+    '<rect x="11.6" y="11.8" width="3.6" height="12.6" rx="1.8" fill="#3B3355"/>' +
+    '<rect x="14.4" y="11.4" width="4.2" height="13.4" rx="2.1" fill="#F5C24C"/>' +
+    '<rect x="17.8" y="11.8" width="3.6" height="12.6" rx="1.8" fill="#3B3355"/>' +
+    '<rect x="20.6" y="12.4" width="4.4" height="11.4" rx="2.2" fill="#F5C24C"/>' +
+    '<path d="M25 16.8l3.4 1.2-3 1.4Z" fill="#3B3355"/>' +
+    '<path d="M12 11.8c-.6-2-1.6-3.2-3-3.8M16 11.4c.2-2 .8-3.6 2-4.6" fill="none" stroke="#3B3355" stroke-width="1.2" stroke-linecap="round"/>' +
+    '<circle cx="9.6" cy="15.4" r="1.3" fill="#FFFFFF"/><circle cx="9.6" cy="15.4" r=".6" fill="#2B2B33"/>',
+  pot: '<path d="M8.6 15h14.8l-2 9.6c-.2 1.2-1.2 2-2.4 2h-6c-1.2 0-2.2-.8-2.4-2Z" fill="#D08A5C"/>' +
+    '<rect x="7" y="12.4" width="18" height="3.4" rx="1.7" fill="#B87446"/>' +
+    '<path d="M16 12.4c-4-4.6-8.4-5-11.4-2.6 3 3 6.8 4 11.4 2.6Z" fill="#57A85E"/>' +
+    '<path d="M16 12.4c4-4.6 8.4-5 11.4-2.6-3 3-6.8 4-11.4 2.6Z" fill="#4FA35B"/>' +
+    '<path d="M16 12.4V5.6" stroke="#3E8E4E" stroke-width="1.8" stroke-linecap="round"/>',
+
+  /* 별빛 우주 */
+  star: '<path d="M16 4.5 18.94 11.95 26.94 12.45 20.76 17.55 22.76 25.3 16 21 9.24 25.3 11.24 17.55 5.06 12.45 13.06 11.95Z" fill="#F5C24C" stroke="#E0A82E" stroke-width="1.6" stroke-linejoin="round"/>' +
+    '<circle cx="16" cy="14.4" r="1.6" fill="#FFF3C4"/>',
+  comet: '<path d="M14.6 10.6 29 4c-4 4.2-8.2 8-13.6 10.4Z" fill="#F7A04B"/>' +
+    '<path d="M13 15.4 26.6 12c-4.6 3.2-8.8 5.4-13.4 6.6Z" fill="#F5C24C" opacity=".85"/>' +
+    '<circle cx="11" cy="13" r="4.8" fill="#F5D76E" stroke="#E0A82E" stroke-width="1.4"/>' +
+    '<path d="M23.4 21.6l.6 1.8 1.8.6-1.8.6-.6 1.8-.6-1.8-1.8-.6 1.8-.6Z" fill="#F5E6A8"/>' +
+    '<path d="M6.4 22.4l.5 1.4 1.4.5-1.4.5-.5 1.4-.5-1.4-1.4-.5 1.4-.5Z" fill="#F5E6A8"/>',
+  moon: '<path d="M21 5.6a11.4 11.4 0 1 0 5.4 19.4A9.2 9.2 0 0 1 21 5.6Z" fill="#F5E6A8" stroke="#E0C975" stroke-width="1.3" stroke-linejoin="round"/>',
+  planet: '<circle cx="16" cy="15" r="8.4" fill="#8E7CE0"/>' +
+    '<path d="M8.2 12.6c4 1.8 11.6 1.8 15.6 0M8.4 17.6c4 1.6 11.2 1.6 15.2 0" fill="none" stroke="#6F5DC4" stroke-width="1.6"/>' +
+    '<ellipse cx="16" cy="16.4" rx="13.2" ry="4.2" transform="rotate(-20 16 16.4)" fill="none" stroke="#F5C24C" stroke-width="2.4"/>',
+  ufo: '<path d="M13 23.6 10.6 29.4h10.8L19 23.6Z" fill="#F5C24C" opacity=".28"/>' +
+    '<path d="M9.4 16.4c.6-4.8 3.2-7.6 6.6-7.6s6 2.8 6.6 7.6Z" fill="#BFE3F2"/>' +
+    '<ellipse cx="16" cy="18.6" rx="11.6" ry="4.4" fill="#9AA7BE"/>' +
+    '<circle cx="9.6" cy="18.8" r="1.3" fill="#F5C24C"/><circle cx="16" cy="19.6" r="1.3" fill="#E8586B"/><circle cx="22.4" cy="18.8" r="1.3" fill="#57C4A8"/>',
+  rocket: '<path d="M12.8 20.6c-2.8.8-4.6 2.6-5.4 5.4 2.4-.2 4.4-.8 6-2Z" fill="#E8586B"/>' +
+    '<path d="M19.2 20.6c2.8.8 4.6 2.6 5.4 5.4-2.4-.2-4.4-.8-6-2Z" fill="#E8586B"/>' +
+    '<path d="M14.4 24.6c0 2 .7 3.4 1.6 4.4.9-1 1.6-2.4 1.6-4.4Z" fill="#F5A623"/>' +
+    '<path d="M16 3.6c4 2.8 6.2 7 6.2 12 0 3.6-1.2 6.6-3 8.6h-6.4c-1.8-2-3-5-3-8.6 0-5 2.2-9.2 6.2-12Z" fill="#E6ECF5" stroke="#B9C6DB" stroke-width="1.2"/>' +
+    '<circle cx="16" cy="13" r="2.8" fill="#6FA8DC"/>',
+  satellite: '<rect x="3.6" y="13.2" width="7.4" height="5.6" rx="1.2" fill="#6FA8DC"/>' +
+    '<rect x="21" y="13.2" width="7.4" height="5.6" rx="1.2" fill="#6FA8DC"/>' +
+    '<path d="M7.4 13.2v5.6M3.6 16h7.4M24.6 13.2v5.6M21 16h7.4" stroke="#4C86B8" stroke-width=".9"/>' +
+    '<path d="M12.4 16h7.2" stroke="#9AA7BE" stroke-width="2"/>' +
+    '<rect x="12.2" y="12.6" width="7.6" height="6.8" rx="1.8" fill="#9AA7BE"/>' +
+    '<path d="M16 12.6V8.6" stroke="#9AA7BE" stroke-width="1.6"/>' +
+    '<path d="M12.6 9.4c1-2.6 5.8-2.6 6.8 0Z" fill="#E6ECF5" stroke="#9AA7BE" stroke-width="1.1"/>' +
+    '<circle cx="16" cy="10.6" r="1" fill="#E8586B"/>'
+};
+
+var HF_NAMES = {
+  leaf: '잎', mushroom: '버섯', acorn: '도토리',
+  coffee: '커피', croissant: '크루아상', macaron: '마카롱',
+  shell: '조개', starfish: '불가사리', fish: '물고기',
+  tulip: '튤립', sunflower: '해바라기', bee: '꿀벌',
+  star: '별', planet: '행성', rocket: '로켓'
+};
+
+/* 5개 스테이지 — 5×5 → 5×6 → 6×6 → 6×6 → 6×7 로 확장 */
+var HF_STAGES = [
+  {
+    name: '숲속 산책', theme: '자연 · 숲', rows: 5, cols: 5,
+    targets: ['leaf', 'mushroom', 'acorn'], need: [2, 2, 1],
+    extras: ['clover', 'pinecone', 'flower', 'butterfly', 'snail'],
+    tiles: ['#F4F9EE', '#EAF4E0', '#FBF5E4', '#EFF6EA', '#F6F1E2'],
+    board: 'linear-gradient(150deg, #DDEBD4 0%, #C9DFC0 100%)'
+  },
+  {
+    name: '카페 브런치', theme: '카페 · 브런치', rows: 5, cols: 6,
+    targets: ['coffee', 'croissant', 'macaron'], need: [2, 2, 2],
+    extras: ['teapot', 'donut', 'toast', 'strawberry', 'cake'],
+    tiles: ['#FBF4EA', '#F6EBDD', '#FFF9F0', '#F3ECDF', '#FAF0E4'],
+    board: 'linear-gradient(150deg, #EEDFC8 0%, #E3CDAE 100%)'
+  },
+  {
+    name: '바다 여행', theme: '바다 · 여행', rows: 6, cols: 6,
+    targets: ['shell', 'starfish', 'fish'], need: [2, 2, 2],
+    extras: ['wave', 'sailboat', 'crab', 'anchor', 'palm'],
+    tiles: ['#EFF6FC', '#E6F1FA', '#F3F8FD', '#E8F2F8', '#F7FBFE'],
+    board: 'linear-gradient(150deg, #CBE1F2 0%, #B3D2EA 100%)'
+  },
+  {
+    name: '꽃밭 정원', theme: '정원 · 꽃', rows: 6, cols: 6,
+    targets: ['tulip', 'sunflower', 'bee'], need: [2, 2, 2],
+    extras: ['daisy', 'rose', 'lavender', 'butterfly', 'pot'],
+    tiles: ['#FDF3F5', '#FAF0F6', '#FEF7F2', '#F3F7EE', '#FBF4F0'],
+    board: 'linear-gradient(150deg, #EEDCE8 0%, #DFC9DC 100%)'
+  },
+  {
+    name: '별빛 우주', theme: '별빛 · 우주', rows: 6, cols: 7,
+    targets: ['star', 'planet', 'rocket'], need: [3, 2, 2],
+    extras: ['moon', 'comet', 'ufo', 'satellite'],
+    tiles: ['#2A3358', '#232B4D', '#303A63', '#262F52', '#1F2745'],
+    board: 'linear-gradient(150deg, #101732 0%, #070D1E 100%)'
+  }
+];
+
+function hfShuffle(arr) {
+  for (var i = arr.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = arr[i];
+    arr[i] = arr[j];
+    arr[j] = t;
+  }
+  return arr;
+}
+
+function hfSvg(name, size) {
+  var inner = HF_ICONS[name] || '';
+  return '<svg viewBox="0 0 32 32" width="' + (size || 24) + '" height="' + (size || 24) + '" aria-hidden="true" focusable="false">' +
+    inner + '</svg>';
+}
+
+function runHiddenFind(playEl, done) {
+  var last = HF_STAGES.length - 1;
+  var stageIdx = 0;
+  var st = HF_STAGES[0];
+  var remaining = [];
+  var score = 0;
+  var combo = 0;
+  var hits = 0;
+  var mistakes = 0;
+  var hintsLeft = HF_HINTS;
+  var finished = false;
+  var locked = false;
+  var startedAt = Date.now();
+  var deadline = startedAt + HF_TIME;
+  var timeLeft = HF_TIME;
+
+  playEl.innerHTML =
+    '<div class="bg-hud">' +
+      '<span class="bg-hud-item">점수<strong id="bg-hf-score">0</strong>점</span>' +
+      '<span class="bg-hud-item">시간<strong id="bg-hf-time">60</strong>초</span>' +
+      '<span class="bg-hud-item">실수<strong id="bg-hf-miss">0</strong></span>' +
+      '<span class="bg-hud-item">힌트<strong id="bg-hf-hints">' + HF_HINTS + '</strong></span>' +
+    '</div>' +
+    '<div class="bg-hf-timer"><span class="bg-hf-timer-fill" id="bg-hf-timerfill"></span></div>' +
+    '<div class="bg-hf-stage"><b id="bg-hf-stageno">1/' + HF_STAGES.length + '</b>' +
+      '<span class="bg-hf-stage-name" id="bg-hf-stagename"></span>' +
+      '<span class="bg-hf-stage-theme" id="bg-hf-stagetheme"></span>' +
+      '<span class="bg-hf-combo" id="bg-hf-combo" hidden></span>' +
+    '</div>' +
+    '<div class="bg-hf-targets" id="bg-hf-targets" role="group" aria-label="찾을 목표 아이콘"></div>' +
+    '<div class="bg-hf-board" id="bg-hf-board" role="group" aria-label="숨은그림 타일 장면"></div>' +
+    '<div class="bg-hf-tools">' +
+      '<button type="button" class="bg-hf-tool" id="bg-hf-hintbtn">힌트</button>' +
+      '<button type="button" class="bg-hf-tool" id="bg-hf-quitbtn">여기서 마치기</button>' +
+    '</div>' +
+    '<p class="bg-status" id="bg-status">위 목표 아이콘을 타일 장면에서 찾아 탭하세요.</p>';
+
+  var boardEl = playEl.querySelector('#bg-hf-board');
+  var targetsEl = playEl.querySelector('#bg-hf-targets');
+  var scoreEl = playEl.querySelector('#bg-hf-score');
+  var timeEl = playEl.querySelector('#bg-hf-time');
+  var missEl = playEl.querySelector('#bg-hf-miss');
+  var hintCountEl = playEl.querySelector('#bg-hf-hints');
+  var fillEl = playEl.querySelector('#bg-hf-timerfill');
+  var stageNoEl = playEl.querySelector('#bg-hf-stageno');
+  var stageNameEl = playEl.querySelector('#bg-hf-stagename');
+  var stageThemeEl = playEl.querySelector('#bg-hf-stagetheme');
+  var comboEl = playEl.querySelector('#bg-hf-combo');
+  var statusEl = playEl.querySelector('#bg-status');
+  var hintBtn = playEl.querySelector('#bg-hf-hintbtn');
+  var quitBtn = playEl.querySelector('#bg-hf-quitbtn');
+
+  function paintHud() {
+    scoreEl.textContent = String(score);
+    timeEl.textContent = String(Math.max(0, Math.ceil(timeLeft / 1000)));
+    missEl.textContent = String(mistakes);
+    hintCountEl.textContent = String(hintsLeft);
+    var pct = Math.max(0, Math.min(100, (timeLeft / HF_TIME) * 100));
+    fillEl.style.width = pct.toFixed(1) + '%';
+    if (timeLeft <= 10000) fillEl.classList.add('is-low');
+    else fillEl.classList.remove('is-low');
+    hintBtn.disabled = finished || hintsLeft <= 0;
+    hintBtn.textContent = '힌트 (' + hintsLeft + ')';
+    if (combo >= 2) {
+      comboEl.hidden = false;
+      comboEl.textContent = '연속 ×' + combo;
+    } else {
+      comboEl.hidden = true;
+    }
+  }
+
+  function paintTargets() {
+    var html = '';
+    for (var i = 0; i < st.targets.length; i++) {
+      var name = st.targets[i];
+      var got = remaining[i] <= 0;
+      html += '<span class="bg-hf-target' + (got ? ' is-done' : '') + '" data-target="' + name + '">' +
+        '<span class="bg-hf-target-ico">' + hfSvg(name, 28) + '</span>' +
+        '<span class="bg-hf-target-name">' + esc(HF_NAMES[name] || name) + '</span>' +
+        '<span class="bg-hf-target-count">' + (got ? '✓' : remaining[i]) + '</span>' +
+      '</span>';
+    }
+    targetsEl.innerHTML = html;
+  }
+
+  function buildStage(idx) {
+    stageIdx = idx;
+    st = HF_STAGES[idx];
+    remaining = st.need.slice();
+    stageNoEl.textContent = (idx + 1) + '/' + HF_STAGES.length;
+    stageNameEl.textContent = st.name;
+    stageThemeEl.textContent = st.theme;
+    var total = st.rows * st.cols;
+    var kinds = [];
+    var i, j;
+    for (i = 0; i < st.targets.length; i++) {
+      for (j = 0; j < st.need[i]; j++) kinds.push(st.targets[i]);
+    }
+    var extras = st.extras.slice();
+    hfShuffle(extras);
+    var k = 0;
+    while (kinds.length < total) {
+      kinds.push(extras[k % extras.length]);
+      k += 1;
+    }
+    hfShuffle(kinds);
+
+    var html = '';
+    var lastTone = -1;
+    for (i = 0; i < total; i++) {
+      var toneIdx = Math.floor(Math.random() * st.tiles.length);
+      if (toneIdx === lastTone) toneIdx = (toneIdx + 1) % st.tiles.length;
+      lastTone = toneIdx;
+      var rot = (Math.random() * 10 - 5).toFixed(1);
+      var sc = (0.9 + Math.random() * 0.16).toFixed(2);
+      var kind = kinds[i];
+      html += '<button type="button" class="bg-hf-cell" data-idx="' + i + '" data-kind="' + kind + '" ' +
+        'style="background:' + st.tiles[toneIdx] + '" aria-label="타일 ' + (i + 1) + '">' +
+        '<span class="bg-hf-ico" style="--hf-rot:' + rot + 'deg;--hf-sc:' + sc + '">' + hfSvg(kind, 32) + '</span>' +
+      '</button>';
+    }
+    boardEl.style.background = st.board;
+    boardEl.style.gridTemplateColumns = 'repeat(' + st.cols + ', 1fr)';
+    if (st.cols >= 7) boardEl.classList.add('is-dense');
+    else boardEl.classList.remove('is-dense');
+    boardEl.innerHTML = html;
+    paintTargets();
+    paintHud();
+  }
+
+  function finish(reason) {
+    if (finished) return;
+    finished = true;
+    clearAllTimers();
+    timeLeft = Math.max(0, deadline - Date.now());
+    var bonus = 0;
+    if (reason === 'clear') {
+      bonus = Math.ceil(timeLeft / 1000) * HF_TIME_BONUS;
+      score += bonus;
+    }
+    var elapsed = Math.min(HF_TIME, Math.max(0, Date.now() - startedAt));
+    var trials = hits + mistakes;
+    var accuracy = trials > 0 ? Math.round((hits / trials) * 100) : 0;
+    paintHud();
+    hintBtn.disabled = true;
+    quitBtn.disabled = true;
+    if (reason === 'clear') statusEl.textContent = '5개 스테이지 완주! 남은 시간 보너스 +' + bonus + '점 · 총 ' + score + '점';
+    else if (reason === 'quit') statusEl.textContent = '여기서 마쳤어요 — ' + score + '점';
+    else statusEl.textContent = '시간 종료 — ' + score + '점';
+    sfx.chime();
+    later(function () {
+      done({ game_key: 'hidden_find', score: score, metric_ms: elapsed, accuracy: accuracy });
+    }, 650);
+  }
+
+  function stageClear() {
+    score += HF_ROUND_BONUS;
+    paintHud();
+    if (stageIdx >= last) {
+      finish('clear');
+      return;
+    }
+    locked = true;
+    statusEl.textContent = '스테이지 클리어! +' + HF_ROUND_BONUS + '점 — 다음 장면으로…';
+    sfx.chime();
+    later(function () {
+      if (finished) return;
+      locked = false;
+      buildStage(stageIdx + 1);
+      statusEl.textContent = '새 장면! 목표 아이콘 ' + st.targets.length + '종을 모두 찾아 보세요.';
+    }, 700);
+  }
+
+  function onCell(ev) {
+    if (finished || locked) return;
+    var btn = ev.target && ev.target.closest ? ev.target.closest('.bg-hf-cell') : null;
+    if (!btn || btn.classList.contains('is-found')) return;
+    var kind = btn.getAttribute('data-kind');
+    var ti = st.targets.indexOf(kind);
+    if (ti >= 0) {
+      btn.classList.remove('is-hint');
+      btn.classList.add('is-found');
+      remaining[ti] -= 1;
+      hits += 1;
+      combo += 1;
+      var bonus = Math.min(combo - 1, HF_COMBO_MAX) * HF_COMBO_POINT;
+      var gain = HF_POINT + bonus;
+      score += gain;
+      sfx.correct();
+      paintTargets();
+      paintHud();
+      var allDone = true;
+      for (var i = 0; i < remaining.length; i++) {
+        if (remaining[i] > 0) allDone = false;
+      }
+      if (allDone) {
+        stageClear();
+      } else {
+        statusEl.textContent = (HF_NAMES[kind] || kind) + ' 발견! +' + gain + '점' +
+          (bonus ? ' (연속 보너스 +' + bonus + ')' : '');
+      }
+    } else {
+      mistakes += 1;
+      combo = 0;
+      deadline -= HF_WRONG_PENALTY;
+      timeLeft = Math.max(0, deadline - Date.now());
+      btn.classList.add('is-wrong');
+      sfx.wrong();
+      paintHud();
+      later(function () { btn.classList.remove('is-wrong'); }, 380);
+      if (timeLeft <= 0) { finish('time'); return; }
+      statusEl.textContent = '다른 그림이에요 — 실수 +1 · 콤보 초기화 · 남은 시간 2초 감소';
+    }
+  }
+
+  function useHint() {
+    if (finished || locked) return;
+    if (hintsLeft <= 0) {
+      sfx.nope();
+      statusEl.textContent = '힌트를 모두 썼어요 — 남은 목표를 직접 찾아보세요.';
+      return;
+    }
+    var cells = boardEl.querySelectorAll('.bg-hf-cell');
+    var cand = [];
+    for (var i = 0; i < cells.length; i++) {
+      if (cells[i].classList.contains('is-found')) continue;
+      if (st.targets.indexOf(cells[i].getAttribute('data-kind')) >= 0) cand.push(cells[i]);
+    }
+    if (!cand.length) { sfx.nope(); return; }
+    var pick = cand[Math.floor(Math.random() * cand.length)];
+    hintsLeft -= 1;
+    pick.classList.remove('is-hint');
+    void pick.offsetWidth;
+    pick.classList.add('is-hint');
+    sfx.hint();
+    paintHud();
+    statusEl.textContent = '반짝이는 타일을 눌러 보세요 · 남은 힌트 ' + hintsLeft + '회';
+    later(function () { pick.classList.remove('is-hint'); }, 1700);
+  }
+
+  boardEl.addEventListener('click', onCell);
+  hintBtn.addEventListener('click', useHint);
+  quitBtn.addEventListener('click', function () { if (!finished) finish('quit'); });
+
+  every(function () {
+    if (finished) return;
+    timeLeft = Math.max(0, deadline - Date.now());
+    paintHud();
+    if (timeLeft <= 0) finish('time');
+  }, 100);
+
+  buildStage(0);
+  later(function () {
+    if (!finished) sfx.start();
+  }, 350);
+}
+
 /* ------------------------------------------------------------- 결과 저장 */
 function finishGame(playEl, key, meta, result, logs, refreshBoard, showHub, restart, attendanceState) {
   cancelActiveDrag();
@@ -3787,7 +4350,7 @@ export async function render(ctx) {
     '<header class="page-head">' +
       '<span class="page-eyebrow">' + icon('gamepad', 16) + ' BRAIN GAME</span>' +
       '<h1 class="page-title">오늘의 두뇌 워밍업</h1>' +
-      '<p class="page-desc">기억 · 집중 · 주의전환 · 조준 · 멀티태스킹 · 공간지각 · 논리 · 수리 · 어휘 ' + BRAIN_GAMES.length + '종을 1~2분씩 가볍게. 매일 한 판이면 기록이 이어집니다.</p>' +
+      '<p class="page-desc">기억 · 집중 · 주의전환 · 조준 · 멀티태스킹 · 공간지각 · 논리 · 수리 · 어휘 · 시각 탐색 ' + BRAIN_GAMES.length + '종을 1~2분씩 가볍게. 매일 한 판이면 기록이 이어집니다.</p>' +
     '</header>' +
 
     '<div id="bg-board" class="bg-board"></div>' +
@@ -3884,6 +4447,7 @@ function mountGames(el, logs, attendance) {
     else if (key === 'mini_sudoku') runMiniSudoku(playEl, done);
     else if (key === 'num_match') runNumMatch(playEl, done);
     else if (key === 'word_puzzle') runWordPuzzle(playEl, done);
+    else if (key === 'hidden_find') runHiddenFind(playEl, done);
   }
 
   el.addEventListener('pointerdown', function () { unlockSfx(); }, { once: true });

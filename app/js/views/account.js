@@ -8,17 +8,17 @@ import {
   friendlyError, passwordIssue, isValidMobilePhone, formatPhone, isSyntheticPhoneEmail,
   normalizeBirthDate, birthDateIssue, formatBirthDate,
   parseHealthFlag, cleanHealthDetail, healthSummary, HEALTH_DETAIL_MAX
-} from '../store.js?v=2.0.55';
-import { listMyMemberships, setShareBrainResults, requestOrgMembership, listOrganizationsFiltered } from '../store-org.js?v=2.0.55';
-import { CONSENT_ITEMS, CONSENT_LABELS, ROLES, PRIVACY_POLICY, privacyPolicyHtml, POINT_REASONS } from '../config.js?v=2.0.55';
+} from '../store.js?v=2.0.56';
+import { listMyMemberships, setShareBrainResults, requestOrgMembership, listOrganizationsFiltered } from '../store-org.js?v=2.0.56';
+import { CONSENT_ITEMS, CONSENT_LABELS, ROLES, PRIVACY_POLICY, privacyPolicyHtml, POINT_REASONS } from '../config.js?v=2.0.56';
 import {
   recordConsents, listMyConsents, changeMyPassword, withdrawMyAccount, logAudit
-} from '../store-security.js?v=2.0.55';
+} from '../store-security.js?v=2.0.56';
 import {
   icon, esc, fmtKRW, fmtDate, fmtDateTime, toast, emptyState, noticeBox, sectionHead,
   badge, openSheet, closeSheet, setBusy, go, timeAgo, paymentStatusTone, confirmDialog
-} from '../ui.js?v=2.0.55';
-import { bookingItemHtml, bindBookingActions } from '../booking.js?v=2.0.55';
+} from '../ui.js?v=2.0.56';
+import { bookingItemHtml, bindBookingActions } from '../booking.js?v=2.0.56';
 
 var GRADE_ORDER = ['Welcome', 'Mind', 'Neuro', 'Alignment'];
 var GRADE_DESC = {
@@ -28,7 +28,7 @@ var GRADE_DESC = {
   Alignment: '정기 관리 · 최상위 정렬 등급'
 };
 
-/* --------------------------------------------------- 상담용 건강정보 (v2.0.55)
+/* --------------------------------------------------- 상담용 건강정보 (v2.0.56)
    질병·복용약 '없음/있음' 라디오를 고르면 '있음'일 때만 내용 칸이 보입니다. */
 function healthFieldHtml(prefix, label, placeholder, has, detail) {
   var yes = has === true;
@@ -216,7 +216,7 @@ function authView(ctx) {
         });
       }
 
-      /* 상담용 건강정보 — '있음'을 고를 때만 내용 입력칸을 보여 줍니다 (v2.0.55) */
+      /* 상담용 건강정보 — '있음'을 고를 때만 내용 입력칸을 보여 줍니다 (v2.0.56) */
       bindHealthToggle(el, 'signup-disease', '#signup-disease-detail');
       bindHealthToggle(el, 'signup-medication', '#signup-medication-detail');
 
@@ -447,7 +447,7 @@ export async function render(ctx) {
       '<span class="badge badge-yellow">사용 가능</span></div>';
   }).join('');
 
-  /* 상담용 건강정보 — 한 번이라도 입력한 경우에만 상단에 요약을 보입니다 (v2.0.55) */
+  /* 상담용 건강정보 — 한 번이라도 입력한 경우에만 상단에 요약을 보입니다 (v2.0.56) */
   var myHasDisease = parseHealthFlag(profile.has_disease);
   var myHasMedication = parseHealthFlag(profile.has_medication);
   var healthHeadLine = (myHasDisease !== null || myHasMedication !== null)

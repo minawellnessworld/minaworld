@@ -43,7 +43,7 @@ export var CONFIG = {
   SUPABASE_SCHEMA: 'public',
   STORAGE_BUCKET: 'brain-results',
   GA_MEASUREMENT_ID: 'G-TTMVKBHNZM',
-  APP_VERSION: '2.0.55',
+  APP_VERSION: '2.0.56',
   SCHEMA_VERSION: 'v2',
   SITE_URL: 'https://www.minaworld.co.kr',
   CONTACT_EMAIL: 'minawellnessworld@gmail.com',
@@ -153,7 +153,7 @@ export var POINT_REASONS = {
 export var POINT_USE_CATEGORIES = ['brain_check', 'neuro_training'];
 
 /* =====================================================================
-   두뇌게임 9종 (BRAIN GAME)
+   두뇌게임 10종 (BRAIN GAME)
    - 매일 한 판씩 즐기는 웰니스 두뇌게임입니다.
    - 로그인 회원이 KST 하루에 게임을 1판 이상 완료하면 그날 최초 1회만
      두뇌게임 출석 포인트(+5P, point_settings.brain_game_reward_points)를 적립합니다.
@@ -270,6 +270,18 @@ export var BRAIN_GAMES = [
     unit: '점',
     ico: 'grid',
     tone: 'navy'
+  },
+  {
+    key: 'hidden_find',
+    title: '숨은그림 찾기',
+    en: 'HIDDEN FIND',
+    area: '시각 탐색 · 집중력',
+    desc: '풍성한 타일 장면 속에서 목표 아이콘을 빠르게 찾아내기',
+    howto: '60초 동안 5개 스테이지의 타일 장면에서 위쪽 목표 아이콘 바에 표시된 그림을 모두 찾아 탭하세요. 찾을 때마다 +15점, 연속으로 찾으면 콤보 보너스가 붙고, 스테이지를 다 찾으면 +25점 · 5개 스테이지 완주 시 남은 시간 보너스가 더해집니다. 잘못 누르면 실수 1회 · 콤보 초기화 · 남은 시간 2초가 줄어요. 막히면 힌트(3회)를 쓰세요.',
+    direction: 'higher',
+    unit: '점',
+    ico: 'target',
+    tone: 'gold'
   }
 ];
 

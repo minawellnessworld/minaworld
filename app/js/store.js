@@ -6,9 +6,9 @@
      · 프로그램·기수·쿠폰·기본 게시글만 시드로 보관
      · 개인 측정 데이터는 절대 임의 생성하지 않음 (빈 상태 표시)
    ===================================================================== */
-import { CONFIG, POINT_DEFAULTS, BRAIN_GAMES, brainGameMeta } from './config.js?v=2.0.55';
-import { ensureClient, clientSync, signedResultUrl } from './supabase.js?v=2.0.55';
-import { FALLBACK_PROGRAMS, FALLBACK_COHORTS, FALLBACK_COUPONS, FALLBACK_POSTS } from './catalog.js?v=2.0.55';
+import { CONFIG, POINT_DEFAULTS, BRAIN_GAMES, brainGameMeta } from './config.js?v=2.0.56';
+import { ensureClient, clientSync, signedResultUrl } from './supabase.js?v=2.0.56';
+import { FALLBACK_PROGRAMS, FALLBACK_COHORTS, FALLBACK_COUPONS, FALLBACK_POSTS } from './catalog.js?v=2.0.56';
 
 export var state = {
   mode: 'local',
@@ -115,7 +115,7 @@ export function isSyntheticPhoneEmail(email) {
   return /@phone\.minaworld\.co\.kr$/i.test(String(email || '').trim());
 }
 
-/* ------------------------------------------------- 생년월일 (v2.0.55)
+/* ------------------------------------------------- 생년월일 (v2.0.56)
    입력: 8자리 숫자(19910807) 또는 YYYY-MM-DD / YYYY.MM.DD
    저장: profiles.birth_date (date) → 'YYYY-MM-DD' */
 export function normalizeBirthDate(raw) {
@@ -155,7 +155,7 @@ export function formatBirthDate(raw) {
   return iso ? iso.replace(/-/g, '.') : '';
 }
 
-/* ------------------------------------ 상담용 건강정보 (v2.0.55)
+/* ------------------------------------ 상담용 건강정보 (v2.0.56)
    질병 유무·내용 / 복용 중인 약 유무·내용
    저장: profiles.has_disease (boolean, null = 미입력) · disease_detail (text)
          profiles.has_medication (boolean, null = 미입력) · medication_detail (text) */
@@ -1371,7 +1371,7 @@ export async function deleteWellness(id) {
 
 /* ------------------------------------------------------------ 두뇌게임
    로그인 회원은 public.brain_game_logs 에 저장합니다.
-   비로그인 방문자도 9종 게임을 바로 체험할 수 있도록
+   비로그인 방문자도 10종 게임을 바로 체험할 수 있도록
    이 기기의 localStorage(mina_brain_game_guest_v1)에만 기록합니다.
    로그인 회원은 KST 하루 최초 1판에 한해 두뇌게임 출석 포인트(+5P)가
    서버 트리거로 적립됩니다. 게스트는 포인트 미적립. */

@@ -1,8 +1,8 @@
 /* 관리자 → 운영 요약: 기간 필터 + 10대 실제 집계 + 월별 매출 차트 */
-import { BOOKING_STATUS, ROLES } from '../../config.js?v=2.0.55';
-import { state, friendlyError, todayStr, formatBirthDate } from '../../store.js?v=2.0.55';
-import { getPeriodMetrics, fetchMetricSource, monthlyRevenue, rangeFor } from '../../store-security.js?v=2.0.55';
-import { icon, esc, fmtKRW, fmtDate, badge, chartBaseOptions, noticeBox } from '../../ui.js?v=2.0.55';
+import { BOOKING_STATUS, ROLES } from '../../config.js?v=2.0.56';
+import { state, friendlyError, todayStr, formatBirthDate } from '../../store.js?v=2.0.56';
+import { getPeriodMetrics, fetchMetricSource, monthlyRevenue, rangeFor } from '../../store-security.js?v=2.0.56';
+import { icon, esc, fmtKRW, fmtDate, badge, chartBaseOptions, noticeBox } from '../../ui.js?v=2.0.56';
 
 function statCard(label, value, sub, tone) {
   return '<div class="stat-card tone-' + (tone || 'ivory') + '">' +
