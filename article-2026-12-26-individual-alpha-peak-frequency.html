@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TTMVKBHNZM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-TTMVKBHNZM');
+  </script>
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  <script>
+    if (location.protocol === 'http:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+      location.replace(location.href.replace('http:', 'https:'));
+    }
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>같은 알파파인데 왜 사람마다 속도가 다를까 — 개인 알파 정점 주파수(iAPF)와 뇌파 개인차의 과학 | 하루 한 스푼, 뇌과학 - MINA Wellness World</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+  <meta name="description" content="같은 '알파파 8~12Hz' 결과지인데 사람마다 알파의 박자가 다른 이유를 개인 알파 정점 주파수(iAPF) 연구로 정리했습니다. MEG 51명에서 알파 정점은 평균 10.3Hz·개인 간 SD 2.8Hz·개인 내 SD 0.9Hz로 7~14Hz 전체에 퍼졌고(헤이건스 등 2014), 6.6개월 뒤 검사-재검사 r=.89(청년)·.82(노인)와 쌍둥이 유전성 h² .81(스미트 등 2006; 포스트후마 등 2001 71%·83%, 판 베이스터벨트·판 바알 2002 메타 81%), 알파 정점과 일반 지능(g)의 잠재 상관 r=.40(그랜디 등 2013), 두 섬광 구별·소리-불빛 환상 같은 시간 해상도와의 상관 r≈.46(27개 실험 메타분석, 사마하·로메이 2024)을 담았습니다. 나이에 따라 어린 시절 올라 20대 후반에 정점을 이룬 뒤 완만히 느려지고(346명 6~76세, 터너 등 2023), 고정 10~12Hz 대역은 느린 알파의 노인에게 불리할 수 있으며(스캘리 등 2018), IAF를 기준으로 상위 알파 대역을 잡은 뉴로피드백 연구(조에펠 등 2011 등), 이마 좌우(FP1·FP2) 뇌파로 볼 수 있는 것과 없는 것, 4주 '기준·박자·개인화·확인' 4단계까지 담았습니다." />
+  <meta name="keywords" content="개인 알파 정점 주파수, iAPF, IAF, individual alpha peak frequency, 알파파, 8~12Hz, 알파 주파수, PAF, CoG, Savitzky-Golay, 헤이건스, 그랜디, 클리메시, 포스트후마, 스미트, 사마하, 체체레, 조에펠, 코코란, 미라우, 터너, 스캘리, 셰스나이테, 페레스-엘비라, 뉴로피드백, 상위 알파, 개인화 대역, 시간 해상도, 두 섬광 융합, 소리 유발 이중 섬광 환상, tACS, 뇌파측정, 무선 EEG, FP1, FP2, 뉴로웰니스, 미나월드" />
+  <meta name="robots" content="index, follow" />
+  <meta name="google-site-verification" content="Vi6kKPe24ViYvS4NbUpW02Nco_04PP_qHLX9UmNT3QM" />
+  <meta name="naver-site-verification" content="b397311e6eb26e5eec40f3994740c10e6a243a4a" />
+  <link rel="canonical" href="https://www.minaworld.co.kr/article-2026-12-26-individual-alpha-peak-frequency.html" />
+  <meta property="og:site_name" content="MINA Wellness World" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.minaworld.co.kr/article-2026-12-26-individual-alpha-peak-frequency.html" />
+  <meta property="og:title" content="같은 알파파인데 왜 사람마다 속도가 다를까 — 개인 알파 정점 주파수(iAPF)와 뇌파 개인차의 과학 | 하루 한 스푼, 뇌과학 - MINA Wellness World" />
+  <meta property="og:description" content="같은 '알파파 8~12Hz' 결과지인데 사람마다 알파의 박자가 다른 이유를 개인 알파 정점 주파수(iAPF) 연구로 정리했습니다. MEG 51명에서 알파 정점은 평균 10.3Hz·개인 간 SD 2.8Hz·개인 내 SD 0.9Hz로 7~14Hz 전체에 퍼졌고(헤이건스 등 2014), 6.6개월 뒤 검사-재검사 r=.89(청년)·.82(노인)와 쌍둥이 유전성 h² .81(스미트 등 2006; 포스트후마 등 2001 71%·83%, 판 베이스터벨트·판 바알 2002 메타 81%), 알파 정점과 일반 지능(g)의 잠재 상관 r=.40(그랜디 등 2013), 두 섬광 구별·소리-불빛 환상 같은 시간 해상도와의 상관 r≈.46(27개 실험 메타분석, 사마하·로메이 2024)을 담았습니다. 나이에 따라 어린 시절 올라 20대 후반에 정점을 이룬 뒤 완만히 느려지고(346명 6~76세, 터너 등 2023), 고정 10~12Hz 대역은 느린 알파의 노인에게 불리할 수 있으며(스캘리 등 2018), IAF를 기준으로 상위 알파 대역을 잡은 뉴로피드백 연구(조에펠 등 2011 등), 이마 좌우(FP1·FP2) 뇌파로 볼 수 있는 것과 없는 것, 4주 '기준·박자·개인화·확인' 4단계까지 담았습니다." />
+  <meta property="og:image" content="https://www.minaworld.co.kr/assets/og-mina-logo.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.minaworld.co.kr/assets/og-mina-logo.png" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts & Pretendard -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', 'sans-serif'],
+            serif: ['Cinzel', 'serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#070D1E',
+              navy: '#0B1633',
+              card: '#122046',
+              accent: '#FF7E95',
+              accentHover: '#FF607D',
+              gold: '#E5C07B',
+              mint: '#3CD070',
+              blue: '#4A90E2',
+              purple: '#A855F7'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #070D1E;
+      color: #E2E8F0;
+      font-family: 'Pretendard', sans-serif;
+    }
+    .card-glow {
+      box-shadow: 0 10px 30px -10px rgba(11, 22, 51, 0.7);
+    }
+    #reading-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(to right, #4A90E2, #22D3EE, #3CD070);
+      width: 0%;
+      z-index: 100;
+      transition: width 0.1s ease-out;
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col justify-between selection:bg-brand-accent selection:text-white">
+
+  <!-- 상단 읽기 진행률 바 -->
+  <div id="reading-bar"></div>
+
+  <!-- 헤더 / 내비게이션 바 -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-brand-dark/85 border-b border-white/10 transition-all">
+    <div class="max-w-5xl mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <span class="font-serif font-bold text-xl tracking-wider text-white group-hover:text-brand-accent transition">MINA</span>
+        <span class="text-xs uppercase tracking-widest text-brand-accent font-semibold">Wellness World</span>
+      </a>
+
+      <div class="flex items-center gap-4 text-xs font-semibold">
+        <a href="community.html" class="hidden sm:inline-flex items-center gap-1.5 text-slate-300 hover:text-white px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition">
+          <span>📚 하루 한 스푼 뇌과학 목록</span>
+        </a>
+        <a href="index.html" class="inline-flex items-center gap-1 text-slate-300 hover:text-brand-accent transition">
+          <span>← 메인 홈으로</span>
+        </a>
+        <a href="contact.html" class="px-4 py-2 rounded-full bg-brand-accent hover:bg-brand-accentHover text-white shadow-md shadow-brand-accent/20 transition">
+          상담/제휴 문의
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 아티클 본문 영역 -->
+  <main class="max-w-4xl mx-auto px-6 py-12 md:py-16 w-full">
+
+    <!-- 빵부스러기 내비게이션 -->
+    <nav class="flex items-center gap-2 text-xs text-slate-400 mb-8 overflow-x-auto no-scrollbar">
+      <a href="index.html" class="hover:text-white transition">홈</a>
+      <span>/</span>
+      <a href="community.html" class="hover:text-white transition">하루 한 스푼, 뇌과학</a>
+      <span>/</span>
+      <span class="text-brand-gold font-medium">토요일 · 개인 알파 정점 주파수(iAPF)</span>
+    </nav>
+
+    <!-- 아티클 헤더 -->
+    <header class="mb-12">
+      <div class="flex flex-wrap items-center gap-3 mb-4 text-xs">
+        <span class="px-3 py-1 rounded-full font-bold bg-brand-gold/15 text-brand-gold border border-brand-gold/30">토요일 · 뉴로피드백 · 뇌파 과학</span>
+        <span class="text-slate-400">2026.12.26</span>
+        <span class="text-slate-500">·</span>
+        <span class="text-slate-400">24분 완독</span>
+      </div>
+
+      <h1 class="text-3xl md:text-5xl font-extrabold text-white leading-tight mb-4 tracking-tight" style="word-break: keep-all;">
+        같은&nbsp;알파파인데&nbsp;왜&nbsp;사람마다&nbsp;속도가&nbsp;다를까&nbsp;— <span style="white-space: nowrap;">개인&nbsp;알파&nbsp;정점&nbsp;주파수(iAPF)와</span> <span style="white-space: nowrap;">뇌파&nbsp;개인차의&nbsp;과학</span>
+      </h1>
+
+      <p class="text-base md:text-xl text-slate-300 font-medium leading-relaxed mb-8" style="word-break: keep-all;">
+        같은 '알파파 8~12Hz' 결과지인데 사람마다 알파의 박자가 다른 이유를 개인 알파 정점 주파수(iAPF) 연구로 정리했습니다. MEG 51명에서 알파 정점은 평균 10.3Hz·개인 간 SD 2.8Hz·개인 내 SD 0.9Hz로 7~14Hz 전체에 퍼졌고(헤이건스 등 2014), 6.6개월 뒤 검사-재검사 r=.89(청년)·.82(노인)와 쌍둥이 유전성 h² .81(스미트 등 2006; 포스트후마 등 2001 71%·83%, 판 베이스터벨트·판 바알 2002 메타 81%), 알파 정점과 일반 지능(g)의 잠재 상관 r=.40(그랜디 등 2013), 두 섬광 구별·소리-불빛 환상 같은 시간 해상도와의 상관 r≈.46(27개 실험 메타분석, 사마하·로메이 2024)을 담았습니다. 나이에 따라 어린 시절 올라 20대 후반에 정점을 이룬 뒤 완만히 느려지고(346명 6~76세, 터너 등 2023), 고정 10~12Hz 대역은 느린 알파의 노인에게 불리할 수 있으며(스캘리 등 2018), IAF를 기준으로 상위 알파 대역을 잡은 뉴로피드백 연구(조에펠 등 2011 등), 이마 좌우(FP1·FP2) 뇌파로 볼 수 있는 것과 없는 것, 4주 '기준·박자·개인화·확인' 4단계까지 담았습니다.
+      </p>
+
+      <!-- 작성자 정보 -->
+      <div class="flex items-center gap-4 py-4 px-5 rounded-2xl bg-brand-card/70 border border-white/10">
+        <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-brand-gold to-brand-accent flex items-center justify-center text-lg font-bold text-white shadow-md">
+          M
+        </div>
+        <div>
+          <div class="text-sm font-bold text-white flex items-center gap-2">
+            이미나 대표
+            <span class="text-[11px] font-normal text-slate-400">| 뇌교육상담사 · MINA Wellness World</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-0.5">
+            뇌과학 기반 뉴로웰니스 솔루션으로 건강한 뇌 컨디션을 함께 만듭니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- 핵심 요약 콜아웃 박스 -->
+      <div class="mt-8 p-6 rounded-2xl bg-brand-navy border-l-4 border-brand-gold border-r border-t border-b border-white/10 card-glow">
+        <div class="flex items-center gap-2 text-brand-gold font-bold text-xs uppercase tracking-wider mb-2">
+          <span>💡 30초 핵심 요약 (Executive Summary)</span>
+        </div>
+        <p class="text-sm text-slate-200 leading-relaxed">
+          같은 <strong class="text-white">'알파파'</strong>라고 적힌 결과지라도 사람마다 알파의 <strong class="text-white">박자(주파수)</strong>는 다릅니다. <strong class="text-white">개인 알파 정점 주파수(iAPF)</strong>는 눈을 감고 쉬는 동안 후두·두정에서 가장 잘 보이는 알파 대역 최고점입니다. MEG로 51명을 잰 연구에서 알파 정점은 평균 <strong class="text-white">10.3Hz</strong>였지만 개인 간 SD <strong class="text-white">2.8Hz</strong>·개인 내 SD 0.9Hz로 7~14Hz 전체에 퍼졌습니다(헤이건스 등 2014). 이 박자는 6.6개월 뒤에도 순위가 유지되고(검사-재검사 r=.89 청년·.82 노인, 그랜디 등 2013), 쌍둥이 유전성 <strong class="text-white">h² .81</strong>로 높습니다(스미트 등 2006). 그러나 고정값은 아닙니다 — N-back 같은 작업 부하에서 알파 정점이 올라가고(헤이건스 등 2014), 나이가 들며 느려집니다(청년 10.04Hz vs 노인 8.78Hz, 스캘리 등 2018; 20대 후반 정점 뒤 10년당 약 0.54Hz, 페레스-엘비라 등 2026). 높은 iAPF는 두 섬광 구별·소리-불빛 환상 같은 <strong class="text-white">지각의 시간 해상도</strong>와 중간~큰 상관(r≈.46, 27개 실험 메타분석)을 보이지만, IQ와의 유전적 상관은 없고(포스트후마 등 2001) 개별 과제 상관은 평균 r=.16로 약합니다 — <strong class="text-white">'높으면 머리가 좋다'는 성립하지 않습니다</strong>. 고정 8~12Hz 대역 대신 IAF를 기준으로 대역을 잡자는 제안(클리메시 1999)과 IAF~IAF+2Hz 개인화 뉴로피드백 연구(조에펠 등 2011; 왕 등 2026)를 소개하고, 이마 좌우(FP1·FP2) 뇌파로는 iAPF를 측정하지 않으며 <strong class="text-white">각성·이완 방향과 개인 기준선</strong>만 본다는 점을 정직하게 구분했습니다.
+        </p>
+      </div>
+
+      <!-- 상단 비의료 고지 (필수) -->
+      <div class="mt-4 p-5 rounded-2xl bg-brand-accent/10 border border-brand-accent/40">
+        <p class="text-xs text-slate-200 leading-relaxed">
+          ⚠️ <strong class="text-white">본 글은 뇌과학 연구 동향과 비의료 웰니스 훈련 정보를 안내하는 글입니다.</strong> 미나월드의 뇌파측정과 뉴로피드백은 의료기관의 <strong class="text-white">진단·치료를 대체하지 않는 비의료 두뇌 훈련·뇌 컨디션 관리 서비스</strong>입니다. 이 글은 '알파 주파수가 높으면 머리가 좋다'거나 '느리면 치매다'라는 단정·공포를 전하는 글이 아니라, 개인 알파 정점 주파수(iAPF) 연구가 어떤 방법으로 어떤 숫자를 확인했고 어디까지 말할 수 있는지를 정리한 글입니다. 뇌전증 의심 발작·의식 소실, 두부 외상 뒤의 변화, 갑작스러운 기억 저하·언어·계산 문제·혼동, 지속되는 두통·어지럼이 있다면 뇌파 검사를 포함한 진료가 먼저이며, 이 글의 내용은 그 진단을 대신하지 않습니다.
+        </p>
+      </div>
+    </header>
+
+    <!-- 상세 본문 -->
+    <article class="mb-16">
+      <div class="prose prose-invert max-w-none text-slate-300 space-y-8 text-base leading-relaxed">
+        <section class="space-y-4">
+          <h2 class="text-2xl font-bold text-white flex items-start gap-3 border-b border-white/10 pb-3">
+            <span class="text-brand-gold shrink-0">01.</span> <span>같은 알파파인데 왜 사람마다 속도가 다를까 — '박자'는 유전·안정·상태 세 층으로 읽습니다</span>
+          </h2>
+          <p>
+            같은 날, 같은 기기로 이마 좌우(<strong class="text-white">FP1·FP2</strong>) 뇌파측정을 받은 두 사람이 있습니다. 결과지의 알파 대역(8~12Hz) 상대 세기는 둘 다 '보통 이상'으로 적혔습니다. 그런데 A님은 눈을 감고 20초도 안 돼 알파가 올라오는데, B님은 1분이 지나도 세타와 저베타가 섞여 있습니다. 같은 '알파'라고 적혔지만 두 사람의 알파는 <strong class="text-white">박자(주파수)</strong>와 <strong class="text-white">전환 속도</strong>가 다를 수 있습니다.
+          </p>
+          <p>
+            연구실에서 눈을 감고 쉬는 동안의 뇌파 스펙트럼을 보면 차이가 더 분명합니다. 어떤 사람의 알파 봉우리는 <strong class="text-white">9.2Hz</strong>에, 다른 사람은 <strong class="text-white">11.0Hz</strong>에 서 있습니다. 둘 다 '알파 대역 8~12Hz'에 들어가지만, 한 주기의 길이는 각각 약 <strong class="text-white">109ms</strong>와 약 <strong class="text-white">91ms</strong>로 18ms 가까이 차이 납니다. 눈 깜빡임보다 짧은 이 차이가, 두 자극을 '하나'로 볼지 '둘'로 볼지의 경계에서 10ms 넘는 차이로 나타난다는 것이 최근 10년 뇌파 연구의 흥미로운 주제입니다.
+          </p>
+          <p>
+            여기에 흔히 두 가지 설명이 붙습니다. 하나는 <strong class="text-white">"알파파는 8~12Hz로 다 똑같다"</strong>, 다른 하나는 <strong class="text-white">"알파 주파수가 높으면 머리가 좋다"</strong>입니다. 둘 다 절반만 맞습니다. 8~12Hz는 오래된 관례적 구간일 뿐 사람마다 알파는 그 안팎에 퍼져 있고, 알파 주파수가 높은 사람이 두 섬광을 더 잘 구별하는 경향은 여러 연구에서 반복됐습니다. 그러나 그것이 곧 지능이나 '더 좋은 뇌'를 뜻하지는 않습니다 — IQ와 알파 주파수 사이의 유전적 상관은 발견되지 않았고(포스트후마 등 2001), 개별 인지 과제와의 상관은 평균 r=.16로 약했습니다(그랜디 등 2013).
+          </p>
+          <p>
+            오늘의 뼈대는 세 층입니다. <strong class="text-white">첫째 층은 개인의 알파 정점 주파수(iAPF)</strong>입니다. 눈을 감고 쉬는 상태의 뇌파 스펙트럼에서 알파 대역 안에 파워가 가장 높은 주파수로, 유전성이 높고 몇 달이 지나도 순위가 유지되는 '박자'입니다. <strong class="text-white">둘째 층은 그 박자가 상태에 따라 움직인다는 것</strong>입니다. 일을 하거나(N-back) 힘든 운동을 하면 알파 정점이 올라가고, 나이가 들면 느려지며, 명상 중에는 내려갑니다. <strong class="text-white">셋째 층은 그래서 대역을 어떻게 잡을 것인가</strong>입니다. 고정 8~12Hz 대역으로 10.6Hz인 사람과 9.0Hz인 사람을 같은 잣대로 재면 해석이 어긋나므로, 클리메시(1999)는 개인 알파 주파수를 기준점(anchor)으로 알파·세타 구간을 개인별로 조정할 것을 제안했고, 뉴로피드백에서도 IAF~IAF+2Hz '상위 알파' 대역을 개인에 맞춰 훈련하는 연구가 이어집니다.
+          </p>
+          <p>
+            세 층을 나누는 이유는 실용적입니다. 세 층을 하나로 뭉개면 <strong class="text-white">"알파 세기가 어제보다 낮으니 뇌가 나빠졌다"</strong>거나, 반대로 <strong class="text-white">"내 알파는 10.5Hz라 남보다 빠르니 머리가 좋다"</strong>는 결론이 나옵니다. 실제로 첫째 층은 <strong class="text-white">거의 타고나는 박자</strong>, 둘째 층은 <strong class="text-white">그날의 컨디션을 반영하는 흔들림</strong>, 셋째 층은 <strong class="text-white">측정과 해석의 방법 문제</strong>입니다. 셋을 구분해야 "한 번의 숫자"가 아니라 "같은 조건에서 쌓은 변화"를 볼 수 있습니다.
+          </p>
+          <p>
+            그리고 방법에 관한 한 가지 약속을 먼저 적어 둡니다. iAPF는 주로 <strong class="text-white">후두엽·두정엽(예: O1·O2·Pz·Oz 주변)의 여러 전극에서, 눈을 감은 상태로</strong> 가장 뚜렷하게 잡힙니다. 미나월드의 이마 좌우(FP1·FP2) 무선 EEG는 눈과 이마 근육에 가장 가까운 두 지점만 읽으므로, 연구용 다전극 후두엽 정점 지도를 대체하지 않습니다. 이마 좌우 뇌파로 보는 것은 <strong class="text-white">알파 대역의 상대 세기와 개안→폐안 전환, 좌우 진폭·동조 — 즉 각성·이완의 방향과 개인 기준선의 변화</strong>입니다. 03에서 이 구분을 표로 정리합니다.
+          </p>
+
+          <div class="p-5 rounded-2xl bg-brand-navy border border-brand-blue/30 my-6">
+            <h4 class="text-sm font-bold text-cyan-300 mb-2">📖 먼저 용어 정리 — iAPF·IAF·PAF·CoG</h4>
+            <ul class="text-xs text-slate-300 leading-relaxed space-y-2 list-disc pl-5">
+              <li><strong class="text-white">iAPF(individual alpha peak frequency)</strong> — 개인 알파 정점 주파수. 휴식(주로 폐안) 뇌파의 파워 스펙트럼에서 알파 대역 안에 가장 높은 봉우리가 선 주파수입니다. 이 글에서는 iAPF로 통일합니다.</li>
+              <li><strong class="text-white">IAF(individual alpha frequency)</strong> — 문헌에서 iAPF와 같은 뜻으로 가장 많이 쓰는 말입니다. 클리메시 계열 논문과 뉴로피드백 연구가 주로 이 표기를 씁니다.</li>
+              <li><strong class="text-white">PAF(peak alpha frequency)</strong> — 스무딩한 스펙트럼에서 국소 최댓값으로 구한 '피크' 추정치(코코란 등 2018).</li>
+              <li><strong class="text-white">CoG(center of gravity)</strong> — 개인 알파 대역 안에서 파워의 무게중심으로 구한 추정치입니다. 피크와 값이 조금 다를 수 있어, 논문마다 어느 추정치를 썼는지 확인해야 합니다.</li>
+            </ul>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-brand-navy border border-brand-blue/30 my-6">
+            <h4 class="text-sm font-bold text-cyan-300 mb-2">🧭 이 코너의 다른 뇌파 글과 층위 구분</h4>
+            <ul class="text-xs text-slate-300 leading-relaxed space-y-2 list-disc pl-5">
+              <li><strong class="text-white">11월 21일 · 알파파·SMR파·하이베타파</strong> — 각 대역이 무엇을 뜻하는지. 오늘은 그 대역 안의 <strong class="text-white">'정점 주파수'가 사람마다 왜 다른지</strong>입니다.</li>
+              <li><strong class="text-white">11월 25일 · 뇌파측정 안내</strong> — 결과지의 간편 8항목·종합 10항목과 측정 절차. 오늘은 결과지의 '알파 대역 상대 세기'와 <strong class="text-white">연구용 iAPF를 구분</strong>하는 법입니다.</li>
+              <li><strong class="text-white">11월 26일 · 뉴로피드백 완벽 가이드</strong> — 훈련의 원리와 진행 방식. 오늘은 그 훈련에서 <strong class="text-white">목표 대역을 8~12Hz로 고정할지, 개인 알파(IAF)에 맞출지</strong>의 문제를 다룹니다.</li>
+              <li><strong class="text-white">12월 12일 · 전두엽 알파 비대칭(FAA)</strong> — 좌우 <strong class="text-white">차이</strong> 지표. 오늘은 좌우 차이가 아니라 <strong class="text-white">주파수(박자)의 개인차</strong>입니다.</li>
+              <li><strong class="text-white">12월 19일 · 뇌파 기준선·잡음·재현성</strong> — 같은 사람의 숫자가 어제와 오늘 달라지는 이유. 오늘은 그 안정성과 변동성을 <strong class="text-white">iAPF라는 구체적인 값</strong>으로 봅니다.</li>
+            </ul>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+            <div class="p-5 rounded-2xl bg-white/5 border border-emerald-400/30">
+              <h4 class="text-sm font-bold text-emerald-300 mb-2">✅ 이 글에서 다루는 것</h4>
+              <ul class="text-xs text-slate-300 leading-relaxed space-y-1.5 list-disc pl-5">
+                <li>개인 알파 정점 주파수(iAPF)의 정의와 측정 — 피크(PAF)·무게중심(CoG), Savitzky-Golay 평활(코코란 등 2018)</li>
+                <li>사람마다 얼마나 다른가 — MEG 51명(헤이건스 등 2014), 688명(포스트후마 등 2001), 289명(터너 등 2023)</li>
+                <li>안정성과 유전성 — 6.6개월 검사-재검사 r=.89·.82(그랜디 등 2013), 쌍둥이 h² .81(스미트 등 2006)</li>
+                <li>무엇과 연결되나 — 두 섬광 구별·소리-불빛 환상의 시간 해상도(사마하·포슬 2015; 체체레 등 2015; 메타분석 2024), 일반 지능(g) r=.40(그랜디 등 2013)</li>
+                <li>나이에 따른 변화 — 20대 후반 정점(터너 등 2023), 고정 대역의 함정(스캘리 등 2018)</li>
+                <li>IAF 기준 개인화 뉴로피드백 — 조에펠 등 2011, 리 등 2023, 왕 등 2026</li>
+                <li>이마 좌우(FP1·FP2) 뇌파로 볼 수 있는 것과 없는 것</li>
+                <li>4주 <strong class="text-white">'기준·박자·개인화·확인' 4단계</strong></li>
+              </ul>
+            </div>
+            <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
+              <h4 class="text-sm font-bold text-slate-300 mb-2">🚫 이 글에서 하지 않는 것</h4>
+              <ul class="text-xs text-slate-300 leading-relaxed space-y-1.5 list-disc pl-5">
+                <li>'알파 주파수가 높으면 머리가 좋다'거나 '느리면 치매'라는 <strong class="text-white">단정·공포를 전하지 않습니다</strong></li>
+                <li>이마 좌우(FP1·FP2) 뇌파로 <strong class="text-white">iAPF를 측정한다고 말하지 않습니다</strong></li>
+                <li>뇌파 숫자로 <strong class="text-white">'뇌 나이'·지능·질환을 판정하지 않습니다</strong></li>
+                <li>뉴로피드백으로 <strong class="text-white">알파 박자를 바꿀 수 있다고 약속하지 않습니다</strong></li>
+                <li>약물 복용의 대체나 조절을 <strong class="text-white">권하지 않습니다</strong></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <section class="space-y-4">
+          <h2 class="text-2xl font-bold text-white flex items-start gap-3 border-b border-white/10 pb-3">
+            <span class="text-brand-gold shrink-0">02.</span> <span>연구가 확인한 iAPF — 얼마나 다른가, 얼마나 안정적인가, 무엇과 연결되나</span>
+          </h2>
+          <p>
+            이 섹션은 <strong class="text-white">정의와 측정 → 사람마다 얼마나 다른가(표 1) → 안정성과 유전성(표 2) → 지각의 시간 해상도·인지와의 연결(표 3) → 나이에 따른 변화(표 4) → 개인 알파 기준 뉴로피드백(표 5)</strong> 순서로 갑니다. 숫자는 각 논문의 초록·본문·PMC 원문에서 확인한 값만 씁니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">① iAPF는 어떻게 정의하고 재나 — '피크(PAF)'와 '무게중심(CoG)'</h3>
+          <p>
+            <strong class="text-white">iAPF(개인 알파 정점 주파수)</strong>는 보통 <strong class="text-white">눈을 감고 쉬는 상태의 뇌파를 주파수별 파워로 나눈 스펙트럼에서, 알파 대역 안에 파워가 가장 높은 봉우리가 선 주파수</strong>로 정의합니다. 측정법은 연구마다 조금씩 다릅니다. 탐색하는 알파 구간도 7~13Hz(사마하·포슬 2015), 7.5~12.5Hz(그랜디 등 2013), 7~14Hz(헤이건스 등 2014; 포스트후마 등 2001), 6~15Hz(터너 등 2023)로 제각각입니다. 그래서 다른 논문의 Hz 값을 그대로 나란히 놓고 비교하면 안 됩니다.
+          </p>
+          <p>
+            같은 스펙트럼에서도 값은 두 가지로 구할 수 있습니다(코코란 등 2018, <em>Psychophysiology</em>). 하나는 <strong class="text-white">PAF(peak alpha frequency)</strong> — 알파 구간에서 가장 높은 봉우리의 위치입니다. 다른 하나는 <strong class="text-white">CoG(center of gravity)</strong> — 개인 알파 대역의 경계 안에서 파워의 무게중심을 구한 값입니다. 코코란 등은 스펙트럼을 매끄럽게 다듬는 <strong class="text-white">사비츠키-골레이 필터(Savitzky-Golay filter, SGF)</strong>를 써서 이 두 추정치를 자동으로 계산하는 방법을 제안했습니다. 건강한 성인 <strong class="text-white">63명</strong>의 휴식 뇌파에 적용해 <strong class="text-white">61명에서 PAF, 62명에서 CoG</strong>를 뽑았고, 시뮬레이션에서는 잡음이 많은 스펙트럼에서도 알파 성분을 안정적으로 찾아냈으며, 평활 없이 봉우리만 찾는 단순 자동 검출보다 일관되게 나았습니다. 이 방법은 MATLAB과 Python(오픈소스 패키지)으로 공개돼 있어, IAF 연구의 재현성을 높이는 도구로 쓰입니다.
+          </p>
+          <p>
+            바자노바·버넌(2014, <em>Neuroscience &amp; Biobehavioral Reviews</em> 44:94-110)의 리뷰도 알파 활동을 <strong class="text-white">정점 주파수, 개안 시 진폭 억제(개인 알파 대역폭 기준), 방추형 진동 구조</strong> 세 가지 지표로 나눠 해석해야 한다고 정리하며, 개인 알파 정점 주파수가 '내재 표현형(endophenotype) 표지'가 될 수 있다고 봤습니다. 같은 리뷰가 소개한 바자노바(2011)의 재검사 연구(남성 96명, 26~40세, 14~15일 간격)에서는 <strong class="text-white">후두부·폐안 조건에서 개인 알파 대역으로 잰 값의 검사-재검사 일치도(ICC)가 가장 높았고, 전두부·개안·고정 8~12Hz 조건에서 가장 낮았습니다</strong>. 오늘 03에서 이마 좌우 뇌파를 iAPF와 구분하는 이유가 바로 여기 있습니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">② 사람마다 얼마나 다른가 — 표 1</h3>
+          <p>
+            "알파는 8~12Hz"라는 말은 지도 위의 큰 동네 이름에 가깝습니다. 실제 iAPF는 그 동네 안에서 사람마다 자리를 달리하고, 어떤 사람은 경계 밖에 섭니다.
+          </p>
+          <div class="overflow-x-auto my-6">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="bg-white/5 text-slate-200">
+                  <th class="px-3 py-2.5 border border-white/10 font-bold whitespace-nowrap">연구</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">대상 · 방법</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">확인한 수치</th>
+                </tr>
+              </thead>
+              <tbody class="text-slate-300">
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">포스트후마 등 2001<br><span class="text-[11px] font-normal text-slate-400">Behav Genet 31(6):567-579</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">네덜란드 성인 쌍둥이·형제 271가구 <strong class="text-white">688명</strong>, 폐안 3분 EEG, 7~14Hz 최고 봉우리</td>
+                  <td class="px-3 py-2.5 border border-white/10">알파 정점 평균 <strong class="text-white">9.9Hz (SD 1.01)</strong></td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">헤이건스 등 2014<br><span class="text-[11px] font-normal text-slate-400">NeuroImage 92:46-55</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">건강한 성인 <strong class="text-white">51명</strong>(여 27, 평균 24.2세, 19~34세), MEG, 휴식·수동 시각 자극·N-back 과제, 두정·후두 소스 분리</td>
+                  <td class="px-3 py-2.5 border border-white/10">전체 평균 <strong class="text-white">10.3Hz</strong>; <strong class="text-white">개인 간 SD 2.8Hz</strong>, 개인 내 SD 0.9Hz, 중앙값 10.4Hz; 7~14Hz 탐색 범위 전체에 분포(가장 많은 구간 10.8Hz); 2-back이 0-back보다 유의하게 높음</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">그랜디 등 2013<br><span class="text-[11px] font-normal text-slate-400">NeuroImage 79:10-18</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">EEG 하위표본 청년 <strong class="text-white">45명</strong>(평균 25.1세)·노인 <strong class="text-white">40명</strong>(평균 70.3세), 후두·두정 17전극 평균, 7.5~12.5Hz 봉우리</td>
+                  <td class="px-3 py-2.5 border border-white/10">폐안 IAF 청년 <strong class="text-white">9.8Hz (SD 0.8)</strong> vs 노인 <strong class="text-white">9.3Hz (SD 0.8)</strong>; 개안 10.0Hz (SD 0.9) vs 9.4Hz (SD 1.2)</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">코코란 등 2018<br><span class="text-[11px] font-normal text-slate-400">Psychophysiology 55(7):e13064</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">건강한 성인 <strong class="text-white">63명</strong> 휴식 EEG + Savitzky-Golay 필터</td>
+                  <td class="px-3 py-2.5 border border-white/10">61명에서 PAF, 62명에서 CoG 추출; 잡음이 많은 스펙트럼에서도 안정적으로 추출; 평활 없는 단순 자동 봉우리 검출보다 우수; MATLAB·Python 공개</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">터너 등 2023<br><span class="text-[11px] font-normal text-slate-400">Imaging Neuroscience 1:imag-1-00001</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">지역 과학축제 참가자 <strong class="text-white">346명</strong>(여 189, 6~76세), 후두정 Oz–Iz 단일 전극, 폐안 30초</td>
+                  <td class="px-3 py-2.5 border border-white/10">양호 기록 289명; 평균 <strong class="text-white">9.88Hz (SD 1.39)</strong>, 범위 6.08~14.97Hz; 28.1세에서 10.28Hz로 정점</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">페레스-엘비라 등 2026<br><span class="text-[11px] font-normal text-slate-400">Eur J Investig Health Psychol Educ 16(8):110</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">건강한 노인 <strong class="text-white">81명</strong>(52~87세), 후두·두정 9전극, FOOOF 스펙트럼 분해</td>
+                  <td class="px-3 py-2.5 border border-white/10">평균 <strong class="text-white">9.527Hz (SD 1.064)</strong>, 범위 7.188~13.957Hz, 사분위 8.815~10.185Hz</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            헤이건스 등의 2014년 연구가 이 주제의 기준점입니다. 51명의 MEG를 <strong class="text-white">휴식 → 수동 시각 자극 → N-back 작업기억 과제</strong> 세 조건에서 재고, 두정·후두 소스를 분리해 알파 정점을 쟀습니다. 조건·영역을 모두 합친 평균은 <strong class="text-white">10.3Hz</strong>였지만, <strong class="text-white">개인 간 SD는 2.8Hz, 같은 사람 안에서 조건에 따른 SD는 0.9Hz</strong>였습니다. "사람 사이의 차이가 사람 안의 변동보다 훨씬 크다"는 뜻입니다. 또 알파 정점은 <strong class="text-white">휴식과 수동 자극보다 N-back에서 올라갔고, 2-back이 0-back보다 유의하게 높았습니다</strong>. 연구진은 "알파 리듬은 많은 연구가 분석에 넣는 8~12Hz 대역보다 넓은 범위에서 작동한다. 고정되고 제한된 알파 대역을 쓰면 특정 참가자와 조건에 불리한 편향이 생긴다"고 결론지었습니다.
+          </p>
+          <p>
+            나이에 따른 평균 차이도 표 1에 보입니다. 그랜디 등의 EEG 하위표본에서 폐안 IAF 평균은 청년 9.8Hz, 노인 9.3Hz로 <strong class="text-white">0.5Hz 차이</strong>였습니다. 같은 시기 다른 연구(스캘리 등 2018)에서는 청년과 노인의 차이가 1.26Hz로 더 컸는데, 표본(37명 vs 32명)과 기록 조건이 달라 수치가 조금씩 다릅니다. 어느 쪽이든 핵심은 같습니다 — <strong class="text-white">집단 평균은 10Hz 안팎이지만, 개인 값은 그 주위에 넓게 퍼져 있다</strong>는 것입니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">③ 얼마나 안정적이고, 무엇이 유전되나 — 표 2</h3>
+          <p>
+            iAPF가 '성격'처럼 고정된 것은 아니지만, '그날의 기분'처럼 매일 바뀌는 값도 아닙니다. 여러 달에 걸친 검사-재검사 연구와 쌍둥이 연구가 이 중간 성질을 잘 보여 줍니다.
+          </p>
+          <div class="overflow-x-auto my-6">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="bg-white/5 text-slate-200">
+                  <th class="px-3 py-2.5 border border-white/10 font-bold whitespace-nowrap">연구</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">대상 · 기간</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">확인한 수치</th>
+                </tr>
+              </thead>
+              <tbody class="text-slate-300">
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">그랜디 등 2013<br><span class="text-[11px] font-normal text-slate-400">Psychophysiology 50(6):570-582</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">청년 <strong class="text-white">30명</strong>(20~31세, 여 17)·노인 <strong class="text-white">28명</strong>(65~80세, 여 10), 인지과제 12개를 약 100회기(1시간) 훈련 전후, 평균 <strong class="text-white">6.6개월</strong>(SD 0.9) 뒤 재측정, 후두·두정 17전극·7.5~12.5Hz</td>
+                  <td class="px-3 py-2.5 border border-white/10">폐안 IAF 검사-재검사 <strong class="text-white">r=.89</strong>(청년)·<strong class="text-white">.82</strong>(노인); 반분 신뢰도 r&gt;.94(청년)·r&gt;.83(노인); 개안 IAF 안정성 r=.88(청년)·.61(노인); 훈련으로 IAF·알파 진폭은 변하지 않음(인지 수행은 크게 향상)</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">스미트 등 2006<br><span class="text-[11px] font-normal text-slate-400">Int J Psychophysiol 61(2):235-243</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">호주 청소년 쌍둥이 <strong class="text-white">237 MZ·282 DZ 쌍</strong>(16세), 오른쪽 후두 폐안; 50쌍은 약 3개월 뒤 재기록</td>
+                  <td class="px-3 py-2.5 border border-white/10">IAF 유전성 <strong class="text-white">h²=.81</strong>, 알파 파워 h²=.82; IAF와 알파 파워 상관 −.18; 비유전적 분산은 대부분 측정 오차(고유 환경 요인은 유의하지 않음); 알파와 IQ 지표 연관은 대체로 비유의하거나 매우 낮음</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">포스트후마 등 2001<br><span class="text-[11px] font-normal text-slate-400">Behav Genet 31(6):567-579</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">271가구 <strong class="text-white">688명</strong>, 폐안 3분, WAIS-IIIR 4개 차원과 비교</td>
+                  <td class="px-3 py-2.5 border border-white/10">IAF 유전성 청년 <strong class="text-white">71%</strong>·노인 <strong class="text-white">83%</strong>; IAF와 IQ 사이 <strong class="text-white">유전적 상관 없음</strong>("더 똑똑한 뇌가 더 빨리 도는 것은 아닌 듯")</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">판 베이스터벨트·판 바알 2002<br><span class="text-[11px] font-normal text-slate-400">Biol Psychol 61(1-2):111-138</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">쌍둥이 연구 5개 묶음 메타분석</td>
+                  <td class="px-3 py-2.5 border border-white/10">알파 정점 주파수 <strong class="text-white">메타 유전성 81%</strong>(95% CI 76~84)</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">미라우 등 2017<br><span class="text-[11px] font-normal text-slate-400">Neuroscience 360:146-154 (리뷰)</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">알파 정점의 상태 의존 변화를 정리한 리뷰</td>
+                  <td class="px-3 py-2.5 border border-white/10">작업 부하(N-back) 중 상승(헤이건스 등 2014; 마우러 등 2015), 힘든 사이클링 뒤 상승(구트만 등 2015), 명상 중 감속(사가르 등 2012); 숫자 폭 과제 뒤 상승은 기저 알파가 중앙값보다 낮았던 사람에서만(앙겔라키스 등 2004); 연령을 맞춘 건강한 사람 사이 평균 SD 약 1Hz</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">클리메시 1997<br><span class="text-[11px] font-normal text-slate-400">Int J Psychophysiol 26(1-3):319-340</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">알파 리듬과 기억 수행을 정리한 리뷰</td>
+                  <td class="px-3 py-2.5 border border-white/10">연령을 맞춘 집단에서 기억 수행이 좋은 사람의 알파 주파수가 나쁜 사람보다 <strong class="text-white">약 1Hz 높음</strong>; 차이는 인출 시 최대, 부호화 시 훨씬 작고, 휴식 중에도 최소이지만 유의</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            그랜디 등의 2013년 <em>Psychophysiology</em> 연구는 두 가지를 동시에 보여 줍니다. 하나는 <strong class="text-white">매우 안정적</strong>이라는 것 — 평균 6.6개월 뒤 검사-재검사 상관이 폐안 기준 청년 r=.89, 노인 r=.82였고, 같은 날 반으로 나눠 본 반분 신뢰도는 청년 r&gt;.94, 노인 r&gt;.83이었습니다. 다른 하나는 <strong class="text-white">쉽게 바꾸기 어렵다</strong>는 것 — 참가자들이 12개 인지 과제를 약 100회기(1시간씩) 반복해 인지 수행이 크게 향상됐는데도 IAF와 알파 진폭은 훈련 전후 변하지 않았습니다. 반면 개안 상태의 IAF 안정성은 노인에서 r=.61로 낮아졌습니다. <strong class="text-white">눈을 뜬 상태에서는 알파 정점이 덜 뚜렷해지기 때문</strong>으로, iAPF는 폐안 조건에서 읽는 것이 표준입니다.
+          </p>
+          <p>
+            유전성은 여러 연구에서 비슷하게 높습니다. 스미트 등의 청소년 쌍둥이 연구는 IAF h²=.81, 알파 파워 h²=.82였고, 비유전적 분산은 대부분 측정 오차로 설명돼 고유 환경 요인의 몫이 유의하지 않았습니다. 판 베이스터벨트·판 바알(2002)의 메타분석은 쌍둥이 연구 다섯 묶음을 합쳐 <strong class="text-white">알파 정점 주파수의 메타 유전성 81%(95% CI 76~84)</strong>를 보고했습니다. 즉 "박자는 대체로 타고나는 얼개"이고, 그 위에 <strong class="text-white">상태(부하·운동·나이·수면·카페인)</strong>가 얹히는 구조로 이해할 수 있습니다(미라우 등 2017).
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">④ iAPF는 무엇과 연결되나 — 지각의 '시간 해상도'와 인지(표 3)</h3>
+          <p>
+            iAPF가 주목받기 시작한 이유는 <strong class="text-white">사람마다 지각의 '시간 해상도'가 다르고, 그 차이가 알파 한 주기의 길이와 맞물린다</strong>는 연구들 때문입니다. 알파 한 주기가 대략 100ms(10Hz)이므로, 두 자극이 같은 주기 안에 들어오면 하나로 뭉쳐 보일 수 있다는 가설입니다.
+          </p>
+          <div class="overflow-x-auto my-6">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="bg-white/5 text-slate-200">
+                  <th class="px-3 py-2.5 border border-white/10 font-bold whitespace-nowrap">연구</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">무엇을 쟀나</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">핵심 수치</th>
+                </tr>
+              </thead>
+              <tbody class="text-slate-300">
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">사마하·포슬 2015<br><span class="text-[11px] font-normal text-slate-400">Curr Biol 25(22):2985-2990</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">23명(여 11, 19~33세) 모집·3명 제외 → <strong class="text-white">20명</strong> 분석; 60전극 EEG; 두 섬광 융합 문턱(두 빛을 하나로 볼지 둘로 볼지의 경계 간격) vs 후두(O2) 폐안 IAF</td>
+                  <td class="px-3 py-2.5 border border-white/10">폐안 IAF vs 문턱 스피어만 <strong class="text-white">ρ=−0.503</strong>(p=0.023) — 정점이 높을수록 더 짧은 간격까지 구별; 30ms 간격 정답률 ρ=0.53(p=0.015); 과제 직전 IAF ρ=−0.605(p=0.004); 세타·베타 정점은 비유의(p=0.21·0.71); 알파 <em>파워</em>는 설명 못 함(모두 p&gt;0.19); 폐안 IAF 사전·사후 r=0.83; 시행 간 순간 주파수 SD 1.09Hz, 정답 시행 직전 주파수가 더 높음</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">체체레 등 2015<br><span class="text-[11px] font-normal text-slate-400">Curr Biol 25(2):231-235</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">22명(EEG), 소리 두 번+빛 한 번 → 빛 두 번으로 착각하는 '소리 유발 이중 섬광 환상'의 시간 창 vs 후두 IAF; 이어서 12명에게 후두 tACS(IAF, IAF±2Hz)</td>
+                  <td class="px-3 py-2.5 border border-white/10">시간 창 vs IAF <strong class="text-white">r=0.697</strong>(p&lt;0.001, O1·O2·Oz); 알파 파워 r=0.17(p=0.45); 델타·세타·베타 비유의; tACS: IAF+2Hz에서 창 <strong class="text-white">92.7±7.9ms</strong>로 축소, IAF−2Hz <strong class="text-white">106.4±8.7ms</strong>로 확대, IAF 97.9±7.6ms, F(2,22)=10.11, p&lt;0.001</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">사마하·로메이 2024<br><span class="text-[11px] font-normal text-slate-400">J Cogn Neurosci 36(4):640-654</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">IAF와 시각·시청각 시간 처리의 상관을 모은 <strong class="text-white">27개 실험·75개 상관</strong> 메타분석</td>
+                  <td class="px-3 py-2.5 border border-white/10">전체 <strong class="text-white">r=.460</strong>(SE .0359), 부트스트랩 95% CI <strong class="text-white">0.393~0.533</strong>; 모든 실험이 가설 방향(최소 .09~최대 .85); 시각 r=.473, 시청각 r=.431; 개안 IAF r=.428, 폐안 IAF r=.474</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">그랜디 등 2013<br><span class="text-[11px] font-normal text-slate-400">NeuroImage 79:10-18</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">EEG 하위표본 85명(청년 45·노인 40); 잠재변수 모형으로 IAF와 일반 지능(g)</td>
+                  <td class="px-3 py-2.5 border border-white/10">IAF와 g <strong class="text-white">r=.40</strong>(CI .14~.62); 연령 보정 편상관 r=.29; 청년 .47(CI .14~.72), 노인 .29(CI −.12~.64); 같은 저자의 <em>Psychophysiology</em> 논문에서 개별 과제 상관 평균은 청년 <strong class="text-white">r=.16</strong>(20개 중 10개 유의)·노인 .14(5개 유의) — "약하지만 체계적"</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">셰스나이테 등 2023<br><span class="text-[11px] font-normal text-slate-400">NeuroImage 268:119810</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">LIFE-Adult <strong class="text-white">1,703명</strong>(평균 70세, SD 4.7, 여 880), 31전극, 5분 휴식 EEG; 작업기억·처리속도·간섭 해소</td>
+                  <td class="px-3 py-2.5 border border-white/10">IAF가 나이와 함께 전 피질에 걸쳐 감소; IAF가 높을수록 작업기억 <strong class="text-white">간섭 해소</strong>가 좋음(6개 영역 β 0.07~0.09; 우측 측두 β=0.09, p&lt;0.001); IAF를 통제하면 세타 파워-나이 관계 비유의; 1/f 기울기를 통제하면 알파 파워-나이 관계 비유의</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            사마하·포슬(2015)의 결과를 숫자로 읽어 보면 이렇습니다 — 폐안 IAF가 높은 사람일수록 두 섬광을 하나로 보게 되는 간격(융합 문턱)이 짧았습니다(ρ=−0.503). 같은 과제를 하는 동안 시행마다 알파의 순간 주파수가 미세하게 흔들렸는데(시행 간 SD 1.09Hz), 정답을 맞힌 시행 직전의 알파 주파수가 오답 시행보다 더 높았습니다. 눈여겨볼 것은 <strong class="text-white">문턱을 설명한 것이 알파 '파워'가 아니라 '주파수'</strong>였다는 점입니다. 알파 파워는 어느 전극에서도 문턱을 설명하지 못했습니다(p&gt;0.19). 체체레 등의 연구도 같은 방향이었습니다 — 소리 두 번에 빛 한 번을 보여 줄 때 빛이 두 번 보이는 환상의 시간 창은 IAF와 r=0.697로 붙어 있었고, 알파 파워와는 무관했습니다(r=0.17, p=0.45).
+          </p>
+          <p>
+            더 나아가 체체레 등은 후두부에 약한 교류 전류 자극(tACS)을 <strong class="text-white">그 사람의 IAF, IAF−2Hz, IAF+2Hz</strong>로 넣어 보았습니다. 12명의 실험에서 알파를 개인 정점보다 2Hz 빠르게 밀면 환상의 시간 창이 92.7ms로 줄고, 2Hz 느리게 밀면 106.4ms로 늘었습니다(IAF 그대로는 97.9ms). 알파 주파수가 <strong class="text-white">시간 지각의 창을 인과적으로 조절한다</strong>는 실험적 근거로 인용되는 연구입니다. 다만 12명 규모의 실험실 연구이고, 자극 자체가 알파를 밀어낸 결과이므로 "훈련으로 알파 박자를 바꾸면 지각이 좋아진다"는 주장과는 거리가 있습니다.
+          </p>
+          <p>
+            이 상관이 우연이 아닌지도 계속 검증됐습니다. 사마하·로메이(2024)의 메타분석은 27개 실험·75개 상관을 모아 <strong class="text-white">전체 상관 r=.460(95% CI 0.393~0.533)</strong>을 얻었고, 실험 하나하나가 모두 가설 방향(최소 .09~최대 .85)이었습니다. 시각 연구(r=.473)와 시청각 연구(r=.431), 개안 IAF(r=.428)와 폐안 IAF(r=.474)로 나눠도 결과는 비슷했습니다. "중간에서 큰 정도의 효과"로 평가되지만, 측정한 것은 어디까지나 <strong class="text-white">실험실의 두 섬광 구별·시간 창 과제</strong>이지 일상의 '머리 회전 속도'가 아닙니다.
+          </p>
+          <p>
+            인지와의 관계는 더 약하고 더 복잡합니다. 그랜디 등(2013, <em>NeuroImage</em>)은 85명의 EEG 하위표본에서 잠재변수 모형으로 IAF와 일반 지능(g)의 상관 <strong class="text-white">r=.40</strong>을 보고했습니다. 다만 같은 저자들의 <em>Psychophysiology</em> 논문에서 개별 인지 과제 20개와의 상관은 평균 <strong class="text-white">r=.16</strong>(청년)·<strong class="text-white">.14</strong>(노인)로 약했고, 노인 집단의 IAF–g 상관은 .29로 신뢰구간이 0을 포함했습니다(−.12~.64). 1,703명의 대규모 연구(셰스나이테 등 2023)에서는 IAF가 높을수록 작업기억의 간섭 해소가 좋았지만 효과 크기(β 0.07~0.09)는 작았습니다. 정리하면 — <strong class="text-white">iAPF는 인지·지각과 '약하지만 체계적인' 연관이 있는 생리 지표</strong>이지, 지능의 측정값이 아닙니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">⑤ 나이에 따른 변화 — 표 4</h3>
+          <p>
+            iAPF는 평생에 걸쳐 곡선을 그립니다. 어린 시절에 오르고, 청년기 후반에 정점을 찍으며, 이후 완만하게 내려갑니다. 이 곡선이 어디까지 개인을 설명하는지가 정직성의 핵심입니다.
+          </p>
+          <div class="overflow-x-auto my-6">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="bg-white/5 text-slate-200">
+                  <th class="px-3 py-2.5 border border-white/10 font-bold whitespace-nowrap">연구</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">대상</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">확인한 수치</th>
+                </tr>
+              </thead>
+              <tbody class="text-slate-300">
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">터너 등 2023<br><span class="text-[11px] font-normal text-slate-400">Imaging Neuroscience 1</span></td>
+                  <td class="px-3 py-2.5 border border-white/10"><strong class="text-white">346명</strong>(6~76세), 양호 289명, Oz–Iz 단일 전극, 폐안 30초</td>
+                  <td class="px-3 py-2.5 border border-white/10">평균 9.88Hz(SD 1.39, 6.08~14.97); loess 곡선 정점 <strong class="text-white">28.1세·10.28Hz</strong>; 선형 상관 r=−.018(p=.77); 22~36세가 6~21세(t(190)=3.27, p=.0013, d=.47)와 37~76세(t(189)=2.54, p=.012, d=.37)보다 높음</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">스캘리 등 2018<br><span class="text-[11px] font-normal text-slate-400">Neurobiol Aging 71:149-155</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">청년 37명(평균 20.3세)·노인 32명(평균 69.75세), 폐안 휴식 EEG</td>
+                  <td class="px-3 py-2.5 border border-white/10">청년 <strong class="text-white">10.04Hz(SD 0.83)</strong> vs 노인 <strong class="text-white">8.78Hz(SD 1.19)</strong>, t(53.92)=4.96, p&lt;.001, d=1.23(평균 1.26Hz 느려짐); 고정 상위 알파(10~12Hz) 파워는 노인이 낮지만(d=0.93) IAPF에서의 파워 차이는 비유의(p=.141, d=0.36); 연결성(PLI·WPLI)도 10~12Hz에서만 노인이 낮고(d=0.93·1.12) IAPF에서는 차이 없음(p=.75·.374); 최대 연결성 주파수와 IAPF 상관 r=.82·.85</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">페레스-엘비라 등 2026<br><span class="text-[11px] font-normal text-slate-400">Eur J Investig Health Psychol Educ 16(8):110</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">81명(52~87세), 후두·두정 9전극, FOOOF</td>
+                  <td class="px-3 py-2.5 border border-white/10">iAPF=13.22−0.054×나이(F(1,79)=19.56, p&lt;0.001) → <strong class="text-white">10년당 0.54Hz</strong>; R²=.198, r=−.445; 10겹 교차검증 평균 R²=.019, LOOCV R²=.155 → 집단 수준 경향은 있으나 개인 예측력은 제한적</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">셰스나이테 등 2023<br><span class="text-[11px] font-normal text-slate-400">NeuroImage 268:119810</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">1,703명(평균 70세), 31전극</td>
+                  <td class="px-3 py-2.5 border border-white/10">나이와 IAF의 음의 관계가 모든 전극·10개 영역에서 유의(좌측 측두 가장 강함, p&lt;.001, r=−.22)</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">클리메시 1999<br><span class="text-[11px] font-normal text-slate-400">Brain Res Rev 29(2-3):169-195 (리뷰)</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">알파·세타 진동과 인지·기억을 정리한 리뷰</td>
+                  <td class="px-3 py-2.5 border border-white/10">상위 알파 파워는 뇌 부피처럼 유년기→성인기까지 증가하고 노년기 후반에는 반대; 알파 주파수는 개인차가 크고 나이·기억 수행과 연관</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            스캘리 등(2018)의 발견이 특히 실용적입니다. 이들은 청년 37명과 노인 32명의 폐안 뇌파를 비교해 노인의 IAPF가 평균 1.26Hz 느리다는 것을 먼저 확인했습니다(10.04Hz → 8.78Hz). 그다음 <strong class="text-white">고정된 상위 알파 대역(10~12Hz)</strong>으로 두 집단을 비교하니 노인의 파워와 연결성이 낮게 나왔습니다. 그런데 각자의 <strong class="text-white">IAPF 주파수에서</strong> 비교하면 파워 차이도(p=.141, d=0.36), 연결성 차이도(p=.75·.374) 사라졌습니다. 연구진은 "관례적 대역 경계가 노인처럼 알파가 느린 집단에 불리한 편향을 만든다"고 썼습니다. 즉 "노인은 알파가 약하다"는 발견 중 일부는 <strong class="text-white">느려진 알파를 고정 대역이 놓친 결과</strong>일 수 있습니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">⑥ 고정 대역 대신 '개인 알파 기준' — 뉴로피드백 설계 (표 5)</h3>
+          <p>
+            이런 연구들이 뉴로피드백 설계에 준 변화는 분명합니다. "모두에게 8~12Hz"가 아니라 <strong class="text-white">그 사람의 알파 정점(IAF)을 기준으로 상위 알파 대역을 잡자</strong>는 것입니다. 클리메시(1999)는 "알파 주파수는 개인차가 크고 나이·기억 수행과 연관되므로, 고정 대역을 버리고 IAF를 기준점으로 삼아 개인별 알파·세타 창을 조정해야 알파-세타 이중 해리를 일관되게 볼 수 있다"고 제안했습니다. 이후 뉴로피드백 연구들은 IAF~IAF+2Hz를 '상위 알파'로 정의해 훈련해 왔습니다.
+          </p>
+          <div class="overflow-x-auto my-6">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="bg-white/5 text-slate-200">
+                  <th class="px-3 py-2.5 border border-white/10 font-bold whitespace-nowrap">연구</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">설계</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">결과</th>
+                </tr>
+              </thead>
+              <tbody class="text-slate-300">
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">클리메시 1999<br><span class="text-[11px] font-normal text-slate-400">Brain Res Rev 29(2-3):169-195</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">리뷰 — 알파·세타와 인지·기억 수행</td>
+                  <td class="px-3 py-2.5 border border-white/10">알파·세타 주파수 창을 <strong class="text-white">IAF 기준점(anchor)</strong>으로 개인별 조정할 것을 제안; 고정 대역을 버려야 알파-세타 이중 해리가 보임</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">조에펠 등 2011<br><span class="text-[11px] font-normal text-slate-400">NeuroImage 54(2):1427-1431</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">학생 24명(훈련 14·대조 10), 부적합 2명 제외 → 훈련 <strong class="text-white">12명</strong>·대조 10명; 1주일(월~금) 5회기; 첫 기저 기록의 IAF 봉우리로 <strong class="text-white">UA=IAF~IAF+2Hz</strong>, 5개 전극 평균; 1회 기저 5분 + 훈련 5블록(각 5분)</td>
+                  <td class="px-3 py-2.5 border border-white/10">14명 중 11명 훈련 성공; UA 진폭 상승(t(10)=2.39, p=.019)은 다른 대역과 독립; <strong class="text-white">IAF 자체는 불변</strong>(9.2±0.91 → 9.16±0.76, 유의 변화 없음); 심적 회전 점수 증가 훈련 12.8±7.98 vs 대조 5.9±11.48, t(16)=2.21, p=.029</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">리 등 2023<br><span class="text-[11px] font-normal text-slate-400">Brain Sci 13(6):926</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">33명 모집 → <strong class="text-white">32명</strong>(훈련 16·가짜 16); 이틀 동안 하루 5회 짧은 훈련; 후두·두정(P3·Pz·P4·O1·Oz·O2) 실시간 IAF(7~13Hz, Savitzky-Golay 평활) 촉각 피드백; 문턱은 기저 IAF보다 0.1Hz 낮게 시작해 조정</td>
+                  <td class="px-3 py-2.5 border border-white/10">훈련군 IAF 상승(훈련 전·후 기저 비교 T(15)=−4.303, p=.047), 가짜군 변화 없음(시간×집단 F(13,390)=1.9515, p=.0236); 심적 회전 정확도는 훈련군만 상승(p=.0324), 가짜군 p=.796; 3-back 정확도는 두 군 모두 상승; 저자 한계: 기간·횟수 짧음, 가짜군 학습 효과</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">왕 등 2026<br><span class="text-[11px] font-normal text-slate-400">J Child Psychol Psychiatry 67(12):1953-1964</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">ADHD 아동 <strong class="text-white">48명</strong>(6~12세; 훈련 26·가짜 22), 4주 8회(1회 약 1시간); FOOOF로 매 회기 전 IAF를 다시 재고 개인화 상위 알파=IAF~IAF+2Hz를 올리고 IAF−6~IAF−1Hz를 내리는 이중 훈련</td>
+                  <td class="px-3 py-2.5 border border-white/10">EEG 학습률 80.7% vs 36.4%; 부모 평가 ADHD 증상(SWAN)은 두 군 모두 감소(훈련 d=−0.879, 가짜 d=−1.261)했으나 <strong class="text-white">군 간 차이 없음</strong>(d=−0.062, p=.881); 6개월 추적에서 훈련군 유지(d=−0.713, p=.006)했지만 가짜보다 우월하지 않음(d=0.221, p=.633); 훈련 특이적 향상은 Purdue Pegboard d=1.093(q=.042), CPT-3 반응시간 d=−1.210(q=.025); 결론: EEG 학습은 잘 되지만 증상에서 가짜 대조를 넘지 못했고, 뉴로피드백 단독으로 ADHD를 다루기엔 부족할 수 있음</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="text-lg font-bold text-white pt-2">⑦ 왜 '8~12Hz'가 아니라 '개인 알파'인가 — 고정 대역의 함정</h3>
+          <p>
+            헤이건스 등(2014)의 분포를 다시 보면 알파 정점은 <strong class="text-white">7~14Hz 탐색 범위 전체에 퍼져</strong> 있었습니다. 8~12Hz 창만 쓰면 8Hz 아래나 12Hz 위에 정점이 있는 사람은 알파를 과소평가하거나 아예 '알파가 없다'고 읽힐 수 있습니다. 스캘리 등(2018)은 이것이 실제로 나이 집단 비교를 왜곡한다는 것을 보여 줬고, 클리메시(1999)는 알파·세타의 이중 해리를 관찰하려면 아예 고정 대역을 포기해야 한다고 썼습니다. 바자노바·버넌(2014)의 리뷰도 "고정 주파수 대역을 쓰면 실제 알파 봉우리가 흐려지고 나이·기능에 따른 수정이 가려질 수 있다"고 말합니다.
+          </p>
+          <p>
+            그래서 iAPF를 다루는 문장에서는 <strong class="text-white">어느 조건에서, 어떤 구간 안의 봉우리로 쟀는지</strong>가 반드시 붙어야 합니다. "알파가 9.8Hz"라는 숫자만으로는 비교가 되지 않고, "폐안·후두·7.5~12.5Hz 구간·17전극 평균"처럼 조건을 함께 적어야 합니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">⑧ iAPF는 '특성'이면서 '상태'다</h3>
+          <p>
+            그랜디 등의 두 연구는 iAPF가 6개월 뒤에도 r=.82~.89로 유지되고 100시간의 인지 훈련으로도 변하지 않는다는 점을 보여 주었습니다. 반면 미라우 등(2017)의 리뷰가 정리한 연구들은 같은 사람 안에서도 알파 정점이 <strong class="text-white">작업 부하(N-back)에서 올라가고, 힘든 사이클링 뒤 올라가고, 명상 중 내려가며, 숫자 폭 과제 뒤에는 기저 알파가 낮았던 사람에서만 올라간다</strong>는 것을 보여 줍니다. 헤이건스 등의 개인 내 SD 0.9Hz도 조건에 따른 변동의 크기입니다.
+          </p>
+          <p>
+            그러므로 한 번의 iAPF는 <strong class="text-white">'그날 그 조건의 박자'</strong>로 읽어야 합니다. 같은 사람에게 같은 조건(시각·카페인·수면·폐안)에서 다시 재는 것이 중요하고, 개안 상태의 값은 노인에서 특히 불안정했습니다(r=.61). 미라우 등은 알파 정점의 변동을 "심박수처럼, 활성 수준에 맞춰 조절되는 적응 기제"로 해석할 것을 제안했지만, 이는 아직 가설 수준의 통합적 해석입니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">⑨ '높으면 머리가 좋다'가 아닌 이유</h3>
+          <p>
+            알파 주파수와 지능의 관계는 1930년대 EEG 발견 이래 오래된 질문입니다. 그러나 최근 대규모 연구는 단순한 이야기를 지지하지 않습니다. 271가구 688명의 쌍둥이 연구(포스트후마 등 2001)는 IAF와 IQ(WAIS-IIIR 4개 차원)가 각각 높은 유전성을 보이지만 <strong class="text-white">둘 사이의 유전적 상관은 없다</strong>고 결론지었습니다("더 똑똑한 뇌가 더 빨리 도는 것은 아닌 듯"). 스미트 등의 청소년 쌍둥이 연구에서도 알파와 IQ의 연관은 대체로 유의하지 않거나 매우 낮았습니다. 그랜디 등의 잠재변수 상관 r=.40은 "IAF가 일반 지능과 무관하지는 않다"는 흥미로운 결과이지만, 같은 데이터의 개별 과제 상관 평균은 r=.16·.14로 약했고 노인에서는 신뢰구간이 0을 포함했습니다. 1,703명 연구의 β 0.07~0.09(셰스나이테 등 2023)도 같은 그림입니다.
+          </p>
+          <p>
+            그랜디 등은 IAF를 "인간 뇌의 전반적 구조·기능 특성의 표지"로 부르자고 제안했습니다. <strong class="text-white">'점수'가 아니라 '체질에 가까운 생리 지표'</strong>라는 뜻입니다. 알파 정점이 높은 사람이 두 섬광을 잘 구별하는 경향이 있다는 것과, 그 사람이 더 똑똑하거나 성과가 좋다는 것은 다른 이야기입니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">⑩ 왜 사람마다 다른가 — 시상-피질 리듬과 연결성</h3>
+          <p>
+            알파 리듬은 주로 <strong class="text-white">시상(thalamus)과 피질 사이의 되먹임 회로</strong>에서 만들어진다고 설명됩니다. 스캘리 등(2018)은 IAPF가 <strong class="text-white">전역 연결성(PLI·WPLI)이 가장 높은 주파수</strong>와 강하게 붙어 있다는 것(r=.82·.85)을 보였고, "지배적 알파 대역의 EEG는 피질-피질 연결보다 피질하 기원이어서 피질 간 연결 연구에 부적합할 수 있다"고 덧붙였습니다. 미라우 등(2017)은 비선형 신경망 모형을 들어 "알파 정점은 신경 집단의 활성 수준(발화율)을 비추는 주파수"라는 관점을 제시했습니다. 유전성 81%는 이런 <strong class="text-white">시상-피질 회로의 구조적 특성</strong>이 대체로 유전된다는 뜻으로 해석됩니다. 어느 쪽이든 기전 연구는 아직 가설을 검증하는 단계이며, 개인의 알파 정점을 보고 뇌 구조를 추정하는 것은 아닙니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">⑪ 뉴로피드백 — '진폭'을 올리는 것과 '박자'를 바꾸는 것은 다릅니다</h3>
+          <p>
+            표 5의 연구들을 한 줄로 묶으면 안 됩니다. <strong class="text-white">조에펠 등(2011)과 왕 등(2026)</strong>은 개인의 알파 정점(IAF)을 기준으로 잡은 <strong class="text-white">상위 알파 대역(IAF~IAF+2Hz)의 진폭</strong>을 올리는 훈련이었고, IAF 자체는 바뀌지 않았습니다(조에펠). 반대로 <strong class="text-white">리 등(2023)</strong>은 실시간으로 알파 <strong class="text-white">정점 주파수(IAF)</strong>가 문턱을 넘으면 보상하는 방식으로, 훈련 직후 IAF 자체가 올랐다고 보고했습니다(32명, 이틀 10회의 짧은 훈련). 왕 등(2026)의 이중맹검 무작위 대조시험에서는 개인화 상위 알파 훈련으로 <strong class="text-white">EEG 학습은 잘 됐지만(80.7% vs 36.4%) 부모 평가 ADHD 증상에서는 가짜 피드백과 차이가 없었습니다</strong>(d=−0.062, p=.881).
+          </p>
+          <p>
+            정리하면 — 알파 정점을 '개인의 기준'으로 활용하는 것은 설계 원칙으로 정착해 가고 있지만, <strong class="text-white">훈련으로 알파 박자 자체를 바꿀 수 있는지, 바꾸면 인지·증상이 좋아지는지는 아직 초기 근거 단계</strong>입니다. "알파 주파수를 올려 주는 훈련"이라고 약속해서는 안 됩니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">⑫ 그래서 미나월드에서는 — 이마 좌우 뇌파로 iAPF를 말하지 않습니다</h3>
+          <p>
+            지금까지 본 iAPF 숫자는 대부분 <strong class="text-white">후두·두정의 여러 전극(그랜디 17전극, 페레스-엘비라 9전극, 터너는 Oz–Iz 단일 전극)에서, 눈을 감은 상태로 2~5분을 기록해</strong> 구한 값입니다. 미나월드의 뇌파측정은 이마 극 좌우 두 지점(FP1·FP2)에서 읽는 무선 EEG입니다. 그래서 미나월드 결과지의 '우세 주파수'는 이마 좌우에서 그 순간 뇌가 주력으로 쓰는 리듬이 어느 대역인지 보는 값이지, 후두 다전극으로 구한 연구용 iAPF(예: 9.8Hz)와 같은 값이 아니며 그렇게 안내하지 않습니다. 03에서 이 구분을 표로 정리합니다.
+          </p>
+
+          <div class="p-5 rounded-2xl bg-brand-navy border border-brand-gold/30 my-6">
+            <h4 class="text-sm font-bold text-brand-gold mb-2">📐 증거를 읽을 때 붙잡아야 할 네 가지</h4>
+            <ul class="text-xs text-slate-300 leading-relaxed space-y-2 list-disc pl-5">
+              <li><strong class="text-white">① 표본을 먼저 봅니다.</strong> 시간 해상도·뉴로피드백 실험은 20~51명 규모가 많고, 대규모(1,703명·688명·346명)는 주로 유전·나이·상관 연구입니다. 소규모 실험 결과를 개인에게 그대로 옮기지 않습니다.</li>
+              <li><strong class="text-white">② 상관과 인과를 나눕니다.</strong> 시간 해상도 r≈.46은 연관이고, 인과에 가까운 근거는 12명 tACS 실험 한 건뿐입니다.</li>
+              <li><strong class="text-white">③ '주파수'와 '세기(파워)'를 나눕니다.</strong> 사마하·포슬(2015)과 체체레 등(2015)에서 문턱을 설명한 것은 알파 파워가 아니라 <strong class="text-white">주파수</strong>였습니다.</li>
+              <li><strong class="text-white">④ 측정 조건을 봅니다.</strong> 개안·폐안, 시간대, 카페인, 과제 부하에 따라 같은 사람의 알파 정점도 조건에 따라 움직이며(개인 내 SD 0.9Hz, 헤이건스 등 2014), 개안 상태는 노인에서 불안정했습니다(r=.61).</li>
+            </ul>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-brand-navy border border-white/10 my-6">
+            <h4 class="text-sm font-bold text-slate-200 mb-2">🗣 반대편의 목소리 — "알파가 빠르면 뇌가 빠르다", "알파가 느리면 치매다"는 반만 맞습니다</h4>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              맞는 부분은 있습니다. 집단 수준에서 IAF는 나이와 함께 느려지고(스캘리 등 2018; 셰스나이테 등 2023; 터너 등 2023), 지각의 시간 해상도와는 중간~큰 상관(r≈.46, 사마하·로메이 2024), 일반 지능(g)과는 약~중간 상관(r=.40, 그랜디 등 2013)이 보고됩니다. 그러나 <strong class="text-white">개인의 지능·치매를 알파 정점 숫자로 판정할 수는 없습니다</strong>. 포스트후마 등(2001)은 IAF와 IQ의 유전적 상관을 찾지 못했고, 그랜디 등은 "절대적인 알파 주파수 값 자체는 임상 표지로서 민감도와 특이도가 낮을 수 있다"고 썼습니다. 페레스-엘비라 등(2026)의 나이 모형도 R²=.198, 10겹 교차검증 평균 R²=.019로 <strong class="text-white">개인 예측력은 제한적</strong>이었습니다. 알츠하이머병 등 신경계 질환에서 알파 정점이 느려진다는 보고는 집단 수준의 관찰이며(미라우 등 2017 리뷰), 진단은 의료기관의 뇌파 검사·인지 평가·영상 검사로 합니다. 한 번의 느린 알파 정점은 수면 부족·카페인·과제 부하 같은 그날 상태일 수도 있습니다(12월 19일 글).
+            </p>
+          </div>
+        </section>
+        <section class="space-y-4">
+          <h2 class="text-2xl font-bold text-white flex items-start gap-3 border-b border-white/10 pb-3">
+            <span class="text-brand-gold shrink-0">03.</span> <span>이마 좌우(FP1·FP2) 뇌파로 '내 알파 박자'를 볼 수 있을까 — 보여주는 것과 보여주지 않는 것</span>
+          </h2>
+          <p>
+            상담에서 이런 질문을 받습니다. <strong class="text-white">"제 알파 정점은 몇 Hz인가요?"</strong> <strong class="text-white">"알파 주파수가 느리면 치매인가요?"</strong> <strong class="text-white">"결과지에 우세 주파수라고 적혀 있는데 이게 iAPF인가요?"</strong> 답은 이렇습니다. iAPF는 후두·두정의 여러 전극에서 <strong class="text-white">눈을 감은 상태로 2~5분을 기록</strong>해 파워 스펙트럼의 봉우리를 구하는 값입니다. 미나월드의 이마 좌우(<strong class="text-white">FP1·FP2</strong>) 무선 EEG는 이마 극 두 지점만 읽으므로, 연구용 다전극 후두엽 정점 지도를 대체하지 않습니다. 이마 좌우 뇌파는 <strong class="text-white">각성·이완의 방향과 개인 기준선의 변화</strong>를 보는 용도입니다.
+          </p>
+
+          <div class="overflow-x-auto my-6">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="bg-white/5 text-slate-200">
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">알고 싶은 것</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">이마 좌우 뇌파측정이 주는 답</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">주지 못하는 답</th>
+                </tr>
+              </thead>
+              <tbody class="text-slate-300">
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">내 알파의 '박자'</td>
+                  <td class="px-3 py-2.5 border border-white/10">알파 대역(8~12Hz) 상대 세기, 개안→폐안 알파 변화, 좌우 진폭·동조, 이마 우세 주파수(대역)</td>
+                  <td class="px-3 py-2.5 border border-white/10">후두·두정 다전극 폐안 기록으로 구한 0.1Hz 단위 iAPF(예: 9.8Hz), 후두엽 알파 정점 지형</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">알파 '박자'와 지각 속도</td>
+                  <td class="px-3 py-2.5 border border-white/10">같은 조건에서 4주 사이 알파 대역의 상대 변화</td>
+                  <td class="px-3 py-2.5 border border-white/10">두 섬광 구별 문턱, 소리-불빛 환상 시간 창 같은 시간 해상도</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">나이에 따른 알파 느려짐</td>
+                  <td class="px-3 py-2.5 border border-white/10">같은 조건 반복 측정의 추세(알파 상대 세기·개안→폐안 변화)</td>
+                  <td class="px-3 py-2.5 border border-white/10">'뇌 나이', 경도인지장애·치매 등 질환 판정</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">일반 지능(g)·인지</td>
+                  <td class="px-3 py-2.5 border border-white/10">각성·긴장도의 컨디션 방향(과각성인지 저각성인지)</td>
+                  <td class="px-3 py-2.5 border border-white/10">IQ·지능 점수, 학업 성취 예측</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">뉴로피드백 목표</td>
+                  <td class="px-3 py-2.5 border border-white/10">알파(8~12Hz) 강화·이완 방향의 개인 훈련 설계</td>
+                  <td class="px-3 py-2.5 border border-white/10">후두 IAF 기준 IAF~IAF+2Hz 개인화 상위 알파 훈련(미나월드는 이마 좌우 기반)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="overflow-x-auto my-6">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="bg-white/5 text-slate-200">
+                  <th class="px-3 py-2.5 border border-white/10 font-bold whitespace-nowrap">항목</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">연구용 iAPF 측정(후두·두정)</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">미나월드 뇌파측정(이마 좌우 FP1·FP2)</th>
+                </tr>
+              </thead>
+              <tbody class="text-slate-300">
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">전극</td>
+                  <td class="px-3 py-2.5 border border-white/10">후두·두정의 여러 개 — 그랜디 17개(Pz~O1/2), 페레스-엘비라 9개, 터너는 Oz–Iz 단일 전극</td>
+                  <td class="px-3 py-2.5 border border-white/10">이마 극 좌우 두 지점(FP1·FP2)</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">조건</td>
+                  <td class="px-3 py-2.5 border border-white/10">앉아서 눈 감고 2~5분 기록, 눈·근육 잡음 구간 제거</td>
+                  <td class="px-3 py-2.5 border border-white/10">앉아서 개안·폐안 기록, 1회 약 40분 회차</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">분석</td>
+                  <td class="px-3 py-2.5 border border-white/10">파워 스펙트럼 → Savitzky-Golay 평활 → 알파 대역 최고점(PAF)과 무게중심(CoG)</td>
+                  <td class="px-3 py-2.5 border border-white/10">알파·세타·SMR·저베타·고베타 상대 세기, 개안→폐안 알파, 좌우 진폭·동조, 이마 우세 주파수(대역)</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">얻는 것</td>
+                  <td class="px-3 py-2.5 border border-white/10">그 사람의 알파 '박자' 수치(0.1Hz 단위)</td>
+                  <td class="px-3 py-2.5 border border-white/10">그 순간의 <strong class="text-white">각성·이완 방향</strong>과 개인 기준선</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">한계</td>
+                  <td class="px-3 py-2.5 border border-white/10">다전극·긴 기록이 필요하고, 연구실·임상 검사실의 장비</td>
+                  <td class="px-3 py-2.5 border border-white/10">눈·이마 근긴장 잡음에 가장 가까움, <strong class="text-white">iAPF 0.1Hz 단정 안 함</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="text-lg font-bold text-white pt-2">① 왜 이마로는 iAPF를 '그 숫자'로 말하지 않는가</h3>
+          <p>
+            이유는 세 가지입니다. 첫째, <strong class="text-white">알파 파워는 후두엽에서 가장 큽니다</strong>. 사마하·포슬(2015)은 참가자 모두에서 폐안 알파 파워의 후두 분포가 뚜렷했고, 개안 과제 중에는 8~13Hz 봉우리가 모든 전극에서 나오지 않았으며, <strong class="text-white">모든 참가자에게서 봉우리가 나온 전극은 하나도 없었다</strong>고 적었습니다. 그래서 참가자마다 알파 파워가 가장 큰 전극을 따로 골라 IAF를 구했습니다. 그랜디 등(2013)도 Pz, P1/2, P3/4, P5/6, P7/8, POz, PO3/4, PO7/8, Oz, O1/2의 <strong class="text-white">후두·두정 17전극 평균</strong>에서 7.5~12.5Hz 봉우리를 찾았고, 헤이건스 등(2014)은 MEG 소스 분리로 두정·후두 알파를 따로 떼어냈습니다.
+          </p>
+          <p>
+            둘째, <strong class="text-white">FP1·FP2는 이마 극(frontopolar)</strong>으로 눈썹 위에 붙어 눈과 이마 근육에 가장 가깝습니다. 눈 깜박임(EOG)은 델타·세타에, 이마근 긴장(EMG)은 20~30Hz 고베타에 섞입니다(12월 19일 글). 이마에서 구한 스펙트럼의 봉우리는 후두 알파 발전기의 정점이 아니라 눈·근육 잡음과 전두 리듬이 섞인 결과일 수 있습니다. 셋째, <strong class="text-white">0.1Hz 단위의 정점</strong>을 말하려면 안정된 폐안 구간과 잡음 제거, 스펙트럼 평활(Savitzky-Golay) 같은 절차가 필요합니다. 그래서 미나월드 결과지의 '우세 주파수' 항목은 이마 좌우에서 그날 뇌가 주력으로 쓰는 리듬이 <strong class="text-white">어느 대역인지</strong> 보는 값이지, 연구용 iAPF(예: 9.8Hz)와 같은 값이 아니며 그렇게 안내하지 않습니다.
+          </p>
+          <p>
+            만약 연구 수준의 iAPF가 궁금하다면, <strong class="text-white">후두·두정 다전극 EEG를 폐안 상태로 2~5분 기록하는 검사</strong>가 필요합니다. 미나월드의 1회 약 40분 뇌파측정은 그 검사를 흉내 내지 않습니다. 목적이 다르기 때문입니다 — 연구용 iAPF는 '그 사람의 알파 박자가 몇 Hz인가'를 정밀하게 재는 것이고, 미나월드 측정은 '오늘 각성·이완이 어느 방향인지, 같은 조건에서 4주 뒤 어떻게 달라졌는지'를 보는 비의료 웰니스 기준선입니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">② 그래서 이마 좌우 뇌파로 보는 것은 '각성의 방향'입니다</h3>
+          <p>
+            이마 좌우(FP1·FP2)에서 읽는 것은 알파·세타·SMR·저베타·고베타의 상대 세기, 개안에서 폐안으로 갈 때 알파가 얼마나 올라가는지(베르거 효과), 좌우 진폭과 동조, 이마 근긴장, 우세 주파수(대역)입니다. 이 조합으로 <strong class="text-white">"지금 과각성 쪽인지, 저각성 쪽인지, 이완으로 잘 넘어가는지, 턱·이마 힘이 섞였는지"</strong>를 읽습니다. 예를 들어 알파 대역 상대 세기가 낮고 고베타가 높으면 과각성·긴장 방향, 세타가 우세하고 알파 전환이 느리면 저각성·몽롱 방향으로 해석합니다. 이는 연구용 iAPF 숫자가 아니라 <strong class="text-white">그 순간의 상태</strong>를 보여 주는 비의료 기준선입니다. 뇌파 대역의 뜻은 <a href="article-2026-11-21-alpha-smr-beta-brainwaves.html" class="text-brand-blue hover:underline">알파파·SMR파·하이베타파 편</a>에, 결과지 항목의 의미는 <a href="article-2026-11-25-eeg-measurement-guide.html" class="text-brand-blue hover:underline">뇌파측정 안내 편</a>에 더 자세히 정리해 두었습니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">③ 8~12Hz 창 밖에 알파가 있는 사람은 어떡하나</h3>
+          <p>
+            헤이건스 등(2014)의 알파 정점은 7~14Hz 전체에 퍼져 있었고, 터너 등(2023)의 289명 범위는 6.08~14.97Hz였습니다. 즉 8~12Hz 창 밖(예: 7.6Hz, 12.4Hz)에 알파 정점이 있는 사람이 있습니다. 이마 좌우 측정은 대역을 8~12Hz로 잡으므로, 그런 사람의 알파 대역 상대 세기는 실제 알파를 조금 과소평가할 수 있습니다. 그래서 미나월드에서는 알파 대역 값을 <strong class="text-white">집단 평균과 비교해 '높다·낮다'로 판정하지 않고, 같은 사람이 같은 조건에서 4주 뒤 어떻게 달라졌는지</strong>로 읽습니다. 절대값보다 개인 변화가 우선이라는 뜻입니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">④ 측정 중 잡음 — 눈 깜박임·이마 근긴장·하품</h3>
+          <p>
+            이마 좌우 측정에서 가장 흔한 잡음은 눈 깜박임과 이마근 긴장입니다. 눈을 자주 깜박이면 델타·세타가 올라가고, 턱·이마·어깨에 힘이 들어가면 20~30Hz 고베타가 찐 것처럼 보입니다. 측정 중 하품·삼킴·큰 숨도 순간적으로 느린 파·빠른 파를 섞습니다. 그래서 측정 전 턱·이마·어깨 힘을 빼는 시간을 두고, 흔들린 구간을 표시해 다시 보며, 한 번의 기록이 아니라 같은 조건의 여러 회차로 기준선을 쌓습니다(자세한 방법은 <a href="article-2026-12-19-eeg-baseline-artifacts-reproducibility.html" class="text-brand-blue hover:underline">12월 19일 뇌파 기준선·잡음 편</a>).
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">⑤ 오늘만의 설계 — 측정 전 3일과 측정 당일을 나란히 적기</h3>
+          <p>
+            iAPF가 상태에 따라 움직인다는 것을 알았으니(02의 ⑧), 측정 전에는 <strong class="text-white">측정 시각·카페인 마지막 섭취 시각·잠든 시각·긴장/졸림 0~10·최근 운동</strong>을 적습니다. 02의 연구들처럼 <strong class="text-white">작업 부하(N-back)에서 알파 정점이 올라가고, 힘든 운동 뒤에도 올라가며, 카페인은 알파 파워를 낮추고 알파 주파수를 올립니다</strong>(헤이건스 등 2014; 미라우 등 2017; 12월 19일 글의 배리 등 2005). 측정은 같은 시간대·측정 3시간 전 카페인 금지·같은 순서(개안 → 폐안)를 기본으로 합니다.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-amber-300 mb-2">A · 눈을 감아도 알파 전환이 느린 형</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                눈을 감고 1분이 지나도 세타·저베타가 섞이고 알파가 늦게 올라오며, 잠들기 전 생각이 많습니다. 폐안 알파 상대 세기·개안→폐안 변화를 기준선으로 남기고, 측정 전 10분 앉아 호흡을 고르는 시간을 둡니다. 4주 뒤 같은 조건에서 전환 속도를 비교합니다.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-emerald-300 mb-2">B · 알파는 잘 오르는데 금방 무너지는 형</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                폐안 초반에는 알파가 잘 올라오는데, 후반으로 갈수록 흔들리거나 좌우 차이가 커집니다. 카페인·수면 부족·측정 중 졸림이 섞였는지 함께 봅니다. 측정 전날 수면을 적고, 같은 시간대에 다시 재서 '오르는가'보다 '얼마나 오래 유지되는가'를 봅니다.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-blue-300 mb-2">C · 알파 전환은 괜찮은데 이마 근긴장이 섞이는 형</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                알파 대역은 보이는데 고베타(20~30Hz)가 함께 높고 턱·이마·어깨에 힘이 들어가 있습니다. 이때 알파 정점을 읽으면 근긴장 잡음과 섞입니다. 먼저 턱·이마 힘을 빼는 절차를 익히고, 근긴장이 낮아진 회차의 알파를 기준선으로 삼습니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-brand-navy border border-cyan-400/30 my-6">
+            <h4 class="text-sm font-bold text-cyan-300 mb-2">🔍 30초 셀프 체크 — 오늘의 '알파 전환' 점검</h4>
+            <ul class="text-xs text-slate-300 leading-relaxed space-y-2 list-disc pl-5">
+              <li><strong class="text-white">①</strong> 눈을 감고 30초 안에 숨이 조금 느려지고 어깨가 내려가는 느낌이 드나요?</li>
+              <li><strong class="text-white">②</strong> 눈을 감았을 때 생각이 꼬리를 물어 '이완'보다 '생각'이 더 크게 느껴지나요?</li>
+              <li><strong class="text-white">③</strong> 앉아 있을 때 턱·이마·어깨에 힘이 들어가 있다고 자주 느끼나요?</li>
+            </ul>
+            <p class="text-xs text-slate-400 leading-relaxed mt-2">
+              셋 중 둘 이상이 '그렇다'면 측정 전 조건(카페인·수면·휴식 10분)을 먼저 점검해 보세요. 이 체크는 진단이 아니라 측정 조건을 살피는 메모입니다.
+            </p>
+          </div>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-2xl font-bold text-white flex items-start gap-3 border-b border-white/10 pb-3">
+            <span class="text-brand-gold shrink-0">정리</span> <span>· 오늘 기억할 세 문장</span>
+          </h2>
+          <div class="grid grid-cols-1 gap-4 my-2">
+            <div class="p-5 rounded-2xl bg-brand-navy border border-brand-gold/30">
+              <p class="text-sm text-slate-200 leading-relaxed">
+                <strong class="text-white">① iAPF는 후두·두정에서, 눈을 감고 쉬는 동안 가장 잘 보이는 '알파 박자'이고 사람마다 다릅니다.</strong> MEG 51명 평균 10.3Hz·개인 간 SD 2.8Hz·개인 내 SD 0.9Hz(헤이건스 등 2014), 6.6개월 검사-재검사 r=.89(청년)·.82(노인)(그랜디 등 2013), 쌍둥이 유전성 h² .81(스미트 등 2006). 그러나 고정값은 아닙니다 — N-back에서는 올라가고, 나이가 들면 느려집니다(청년 10.04Hz → 노인 8.78Hz, 스캘리 등 2018; 20대 후반 정점 뒤 10년당 약 0.54Hz, 페레스-엘비라 등 2026).
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brand-navy border border-white/10">
+              <p class="text-sm text-slate-200 leading-relaxed">
+                <strong class="text-white">② 높은 iAPF는 지각의 시간 해상도와 중간~큰 상관(r≈.46)을 보이지만, '머리가 좋다'는 뜻은 아닙니다.</strong> 두 섬광 구별·소리-불빛 환상의 시간 창과 후두 IAF는 ρ=−0.503, r=0.697로 붙어 있고 27개 실험 메타분석은 r=.460이었습니다(사마하·포슬 2015; 체체레 등 2015; 사마하·로메이 2024). 그러나 IQ와의 유전적 상관은 없고(포스트후마 등 2001) 개별 인지 과제 상관은 평균 r=.16로 약하며, 알파 정점을 훈련으로 바꾸는 연구는 아직 초기입니다(리 등 2023, 32명; 왕 등 2026에서는 ADHD 증상이 가짜 대조와 차이 없음).
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brand-navy border border-white/10">
+              <p class="text-sm text-slate-200 leading-relaxed">
+                <strong class="text-white">③ 고정 8~12Hz 대역은 느린 알파를 놓칠 수 있어 IAF 기준 개인화 대역이 제안됐지만(클리메시 1999), 미나월드의 이마 좌우(FP1·FP2) 뇌파는 iAPF를 측정하지 않습니다.</strong> 이마 좌우 뇌파로 보는 것은 알파 대역 상대 세기·개안→폐안 알파 변화·좌우 진폭·동조·이마 긴장 — 즉 각성·이완의 방향과 개인 기준선의 변화입니다. 연구용 후두 다전극 iAPF를 대신하지 않습니다.
+              </p>
+            </div>
+          </div>
+        </section>
+        <section class="space-y-4">
+          <h2 class="text-2xl font-bold text-white flex items-start gap-3 border-b border-white/10 pb-3">
+            <span class="text-brand-gold shrink-0">04.</span> <span>오늘부터 4주 — '기준·박자·개인화·확인' 4단계</span>
+          </h2>
+          <p>
+            iAPF 연구를 일상으로 옮기면 <strong class="text-white">기준 잡기 → 내 박자 알기 → 개인 기준으로 보기 → 같은 조건에서 확인</strong>의 네 단계가 됩니다. 핵심은 <strong class="text-white">"남의 알파와 비교하지 않기, 이마 좌우 뇌파를 iAPF라고 부르지 않기, 같은 조건에서 4주 변화를 보기"</strong>입니다. 연구가 보여 준 것은 "주파수가 높은 사람이 더 낫다"가 아니라 "<strong class="text-white">사람마다 박자가 다르고, 그 박자는 상태와 나이에 따라 움직인다</strong>"는 것입니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">① 기준 — 내 알파의 '박자'를 먼저 적어 둡니다</h3>
+          <p>
+            연구 수준의 iAPF가 궁금하면 후두·두정 다전극 EEG를 폐안으로 2~5분 기록하는 검사가 필요합니다. 이마 좌우 두 지점으로는 그 값을 구하지 않습니다. 일상에서는 그 숫자를 좇기보다 <strong class="text-white">내 기준선</strong>을 먼저 적습니다 — 같은 시간대, 측정 3시간 전 카페인 금지, 앉아서 10분 힘을 뺀 뒤 개안에서 폐안으로 바꾸며 알파가 얼마나 올라오는지 봅니다. 그날의 <strong class="text-white">잠든 시각·기상 시각, 카페인 마지막 섭취 시각, 긴장·졸림 0~10</strong>을 세 줄로 함께 적습니다.
+          </p>
+          <p>
+            02에서 본 것처럼 알파 정점은 <strong class="text-white">작업 부하(N-back)에서 올라가고, 힘든 운동 뒤에도 올라가며, 명상 중에는 내려갑니다</strong>(미라우 등 2017 리뷰; 헤이건스 등 2014). 카페인은 알파 파워를 낮추고 알파 주파수를 올립니다(12월 19일 글의 배리 등 2005). 측정 전 조건을 기록해 두면, "오늘 알파가 낮다"가 뇌가 나빠진 것인지 어제 잠을 못 잔 것인지 구분할 수 있습니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">② 박자 — 8~12Hz는 '이름'이고, 내 알파는 그 안 어딘가에 있습니다</h3>
+          <p>
+            8~12Hz는 오래된 관례적 구간입니다. 헤이건스 등(2014)의 알파 정점은 7~14Hz 전체에 퍼져 있었고, 터너 등(2023)의 289명 범위는 6.08~14.97Hz였습니다. 10Hz 알파 한 주기는 100ms — 두 자극을 하나로 볼지 둘로 볼지의 경계와 비슷한 시간입니다(사마하·포슬 2015). 그렇다고 "내 알파 박자를 내가 조절할 수 있다"는 뜻은 아닙니다. <strong class="text-white">박자는 타고나는 얼개가 크고(유전성 h² .81), 상태에 따라 조금씩 움직이는 값</strong>이므로, 남과의 비교가 아니라 <strong class="text-white">같은 사람의 4주 전 기준선</strong>과 비교합니다. 이마 좌우 측정의 알파 대역(8~12Hz) 상대 세기 역시 절대값보다 개인 변화로 읽습니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">③ 개인화 — 훈련 목표를 '고정 8~12Hz'가 아니라 '내 알파 기준'으로</h3>
+          <p>
+            뉴로피드백 연구들은 개인의 IAF를 기준으로 <strong class="text-white">상위 알파 대역(IAF~IAF+2Hz)</strong>을 잡아 훈련해 왔습니다(조에펠 등 2011). 왕 등(2026)은 매 회기 전에 FOOOF로 IAF를 다시 재어 훈련 대역을 조정했고, 리 등(2023)은 알파 정점 주파수 자체가 문턱을 넘으면 보상하는 실시간 훈련을 시도했습니다. 다만 조에펠 등에서 IAF 자체는 변하지 않았고, 왕 등(2026)의 무작위 대조시험에서는 EEG 학습이 잘 돼도 ADHD 증상은 가짜 피드백과 차이가 없었습니다. <strong class="text-white">개인 기준으로 대역을 잡는 것은 설계 원칙으로 자리 잡았지만, 그것이 증상·인지 향상으로 이어진다는 근거는 아직 제한적</strong>입니다.
+          </p>
+          <p>
+            미나월드의 1:1 뉴로피드백은 이마 좌우(FP1·FP2)에서 알파(8~12Hz)·SMR·저베타의 균형을 보며 각성 방향에 맞춘 훈련을 설계합니다. 후두 IAF를 기준점으로 상위 알파 대역을 다시 잡는 연구 프로토콜과는 다릅니다 — 그 차이를 결과지와 상담에서 분명히 말씀드립니다. 일상에서의 '개인화'는 이렇게 합니다: <strong class="text-white">내가 알파 전환이 잘 되는 시간대와 조건(수면·카페인·휴식)을 찾아 그 조건을 반복</strong>하는 것입니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">④ 확인 — 4주 같은 조건 재측정</h3>
+          <p>
+            감각은 금방 적응해서 "좋아진 것 같다"로 남습니다. 그래서 <strong class="text-white">기록</strong>을 씁니다. 매일 잠들기 전 1분, ① 잠든 시각·기상 시각 ② 카페인 횟수와 마지막 시각 ③ 긴장·졸림 0~10 ④ 최근 운동 여부를 적습니다. 뇌파측정 회차가 있는 주에는 측정 전 3일 기록을 함께 가져오고, 4주 뒤 <strong class="text-white">같은 시간대·같은 카페인 조건·같은 순서(개안→폐안)</strong>로 다시 잽니다. 비교는 평균이 아니라 <strong class="text-white">같은 조건의 짝</strong>으로 합니다.
+          </p>
+
+          <div class="p-5 rounded-2xl bg-brand-navy border border-brand-gold/30 my-6">
+            <h4 class="text-sm font-bold text-brand-gold mb-2">⏱ 왜 '후두 17전극·폐안 5분·0.1Hz'가 아니라 '이마 좌우 40분 회차·4주 재측정'인가 — 목적이 다릅니다</h4>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              연구용 iAPF는 후두·두정의 여러 전극에서 폐안 2~5분을 기록하고 스펙트럼을 평활해 <strong class="text-white">"이 사람의 알파 박자는 몇 Hz인가"</strong>에 답하는 값입니다. 미나월드의 뇌파측정은 이마 좌우(FP1·FP2)에서 개안·폐안 기록으로 <strong class="text-white">"오늘 각성·이완이 어느 방향이고, 4주 뒤 같은 조건에서 어떻게 달라졌는가"</strong>를 보는 비의료 웰니스 기준선입니다. 연구 프로토콜을 흉내 내지 않고, 같은 조건에서 같은 사람의 변화를 보는 운영 기준을 씁니다. 그래서 결과지에 iAPF 0.1Hz 값을 적지 않습니다.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+            <div class="p-5 rounded-2xl bg-white/5 border border-emerald-400/30">
+              <h4 class="text-sm font-bold text-emerald-300 mb-2">⏱ 바쁜 날 — 최소 버전</h4>
+              <ul class="text-xs text-slate-300 leading-relaxed space-y-1.5 list-disc pl-5">
+                <li>잠든 시각·카페인 마지막 시각 <strong class="text-white">두 줄만 기록</strong></li>
+                <li>기상 후 앉아서 <strong class="text-white">눈 감고 1분</strong> 호흡 관찰</li>
+                <li>긴장·졸림 <strong class="text-white">0~10 하나</strong></li>
+              </ul>
+            </div>
+            <div class="p-5 rounded-2xl bg-white/5 border border-blue-400/30">
+              <h4 class="text-sm font-bold text-blue-300 mb-2">🧠 뇌파측정 회차가 있는 주</h4>
+              <ul class="text-xs text-slate-300 leading-relaxed space-y-1.5 list-disc pl-5">
+                <li>측정 <strong class="text-white">3시간 전 카페인 금지</strong>, 같은 시간대</li>
+                <li>개안 → 폐안 <strong class="text-white">같은 순서</strong>, 턱·이마 힘 빼기 10분</li>
+                <li>측정 전 <strong class="text-white">3일 기록</strong>(수면·카페인·컨디션) 준비</li>
+                <li>결과지는 <strong class="text-white">각성 방향</strong>으로만 읽고 iAPF로 읽지 않기</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-2">직장인</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                측정일은 오전 같은 시간대로 잡고 3시간 전 커피를 끊습니다. 회의 전 1분 눈 감고 긴 호흡으로 개안→폐안 전환을 연습합니다. 잠든 시각을 주말에도 1시간 안으로 맞추고, 야근 다음 날은 알파 값이 낮다고 뇌가 나빠졌다고 읽지 않습니다.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-2">학생·수험생</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                시험 전날 새로운 카페인 양을 늘리지 않습니다(알파 파워↓·주파수↑). 기상 후 30분 안 햇빛, 시험 전 2분 눈 감고 천천히 숨 내쉬기. "알파 정점이 낮으면 집중이 안 된다"는 말로 불안해하지 말고, 같은 조건의 4주 기록으로 봅니다.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-2">부모·시니어</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                나이가 들며 알파가 느려지는 것은 집단 수준의 정상 변화이고(스캘리 등 2018), 고정 10~12Hz 대역만 보면 느린 알파를 놓칩니다. 같은 조건에서 4주 추세로 봅니다. 갑작스러운 기억 저하·언어·계산 문제·혼동·길 찾기 어려움이 있으면 뇌파측정보다 <strong class="text-white">의료기관 진료</strong>가 먼저입니다.
+              </p>
+            </div>
+          </div>
+        </section>
+        <section class="space-y-4">
+          <h3 class="text-lg font-bold text-white pt-2">4주 확인 설계 — 약속하는 대신, 데이터를 만드는 방법</h3>
+          <div class="overflow-x-auto my-6">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="bg-white/5 text-slate-200">
+                  <th class="px-3 py-2.5 border border-white/10 font-bold whitespace-nowrap">지표</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">어떻게 적나</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">무엇을 보나</th>
+                </tr>
+              </thead>
+              <tbody class="text-slate-300">
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">잠든 시각·기상 시각</td>
+                  <td class="px-3 py-2.5 border border-white/10">분 단위로 대략</td>
+                  <td class="px-3 py-2.5 border border-white/10">수면 부족이 알파 대역 상대 세기와 개안→폐안 전환을 흔드는지</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">카페인</td>
+                  <td class="px-3 py-2.5 border border-white/10">횟수·마지막 섭취 시각</td>
+                  <td class="px-3 py-2.5 border border-white/10">측정 3시간 전 금지가 지켜졌는지, 카페인이 알파 파워↓·주파수↑와 겹치는지</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">긴장·졸림</td>
+                  <td class="px-3 py-2.5 border border-white/10">0~10 두 줄 (긴장, 졸림)</td>
+                  <td class="px-3 py-2.5 border border-white/10">과각성(긴장·고베타) 쪽인지 저각성(세타·졸림) 쪽인지</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">개안→폐안 알파 변화</td>
+                  <td class="px-3 py-2.5 border border-white/10">측정 회차에서 알파 대역 상대 세기 변화</td>
+                  <td class="px-3 py-2.5 border border-white/10">이완으로 넘어가는 힘의 추세</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">알파·세타·SMR·저베타·고베타</td>
+                  <td class="px-3 py-2.5 border border-white/10">측정 회차 결과지의 상대 세기</td>
+                  <td class="px-3 py-2.5 border border-white/10">각성 방향의 변화 — 절대값 비교가 아니라 같은 사람의 추세</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200">좌우 진폭·동조·이마 긴장<br><span class="text-[11px] font-normal text-slate-400">측정 회차가 있을 때</span></td>
+                  <td class="px-3 py-2.5 border border-white/10">측정 회차 결과지</td>
+                  <td class="px-3 py-2.5 border border-white/10">좌우 차이와 이마 근긴장 잡음의 변화</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="text-lg font-bold text-white pt-2">📋 비교할 때 지킬 네 가지</h3>
+          <ul class="text-xs text-slate-300 leading-relaxed space-y-2 list-disc pl-5">
+            <li><strong class="text-white">① 같은 조건에서 봅니다.</strong> 같은 시간대, 같은 카페인·수면 조건, 같은 개안→폐안 순서인 날끼리 비교합니다.</li>
+            <li><strong class="text-white">② 한 번에 한 가지씩 바꿉니다.</strong> 수면과 카페인을 동시에 바꾸면 무엇 때문인지 알 수 없습니다.</li>
+            <li><strong class="text-white">③ 4주 단위로 봅니다.</strong> 하루 이틀의 컨디션과 과제 부하로 알파 정점은 충분히 흔들립니다(개인 내 SD 0.9Hz, 헤이건스 등 2014).</li>
+            <li><strong class="text-white">④ 기록이 없으면 기억에 의존하지 않습니다.</strong> "좋아진 것 같다"와 표에 적힌 숫자는 다릅니다.</li>
+          </ul>
+
+          <h3 class="text-lg font-bold text-white pt-2">미나월드의 진행 순서</h3>
+          <div class="overflow-x-auto my-6">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="bg-white/5 text-slate-200">
+                  <th class="px-3 py-2.5 border border-white/10 font-bold whitespace-nowrap">단계</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">무엇을 하나</th>
+                  <th class="px-3 py-2.5 border border-white/10 font-bold">남기는 것</th>
+                </tr>
+              </thead>
+              <tbody class="text-slate-300">
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">1. 기준선 측정</td>
+                  <td class="px-3 py-2.5 border border-white/10">이마 좌우(FP1·FP2) 뇌파측정 — 개안·폐안, 약 40분</td>
+                  <td class="px-3 py-2.5 border border-white/10">측정 시점의 대역·좌우·긴장도 기준선</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">2. 기준선 읽기</td>
+                  <td class="px-3 py-2.5 border border-white/10">알파(8~12Hz) 상대 세기·개안→폐안 알파 변화·우세 주파수(대역)·좌우 진폭·동조를 읽되 <strong class="text-white">iAPF는 단정하지 않음</strong></td>
+                  <td class="px-3 py-2.5 border border-white/10">각성 방향과 측정 조건을 나란히 적은 메모</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">3. 훈련·루틴 설계</td>
+                  <td class="px-3 py-2.5 border border-white/10">각성 방향에 맞춘 뉴로피드백(알파 8~12Hz 강화·이완, SMR·저베타 균형 등)과 수면·카페인·호흡 루틴을 함께 설계</td>
+                  <td class="px-3 py-2.5 border border-white/10">주 1~2회 연습, 매일 1분 기록</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="px-3 py-2.5 border border-white/10 font-semibold text-slate-200 whitespace-nowrap">4. 4주 재측정</td>
+                  <td class="px-3 py-2.5 border border-white/10">같은 시간대·같은 조건에서 다시 측정하고 기록을 비교</td>
+                  <td class="px-3 py-2.5 border border-white/10">4주 변화의 방향과 다음 4주 계획</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="text-xs text-slate-400 leading-relaxed bg-white/5 border border-white/10 rounded-xl p-4">
+            ※ 여기서 분명히 해 두겠습니다. <strong class="text-slate-300">뇌파로 'iAPF(0.1Hz 단위 알파 정점 주파수)', '후두엽 알파 정점 지형', '지각의 시간 해상도(두 섬광 구별 문턱)', '일반 지능(g)·IQ', '뇌 나이', '경도인지장애·치매·ADHD'를 측정하거나 판정한다고 약속하지 않습니다.</strong> 02에서 본 iAPF 숫자는 후두·두정의 여러 전극으로 폐안 2~5분을 기록해 구한 연구 값이고, 표본은 실험실 연구 20~85명부터 1,703명까지이며, 개인 예측력은 제한적이었습니다(페레스-엘비라 등 2026, 10겹 교차검증 평균 R²=.019). 뇌전증 의심 발작·의식 소실, 갑작스러운 기억 저하·언어·계산 문제·혼동이 있으면 의료기관의 평가가 먼저입니다. 미나월드가 약속하는 것은 ① 측정 시점의 대역·좌우 상태 확인 ② 각성 방향에 맞춘 훈련 설계 ③ 회차 기록 ④ 4주 단위 재측정까지입니다.
+          </p>
+
+          <h3 class="text-lg font-bold text-white pt-2">자주 묻는 질문</h3>
+          <div class="space-y-3 my-6">
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-1.5">Q1. 제 알파 정점이 몇 Hz인지 알 수 있나요?</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                미나월드의 이마 좌우(FP1·FP2) 뇌파측정으로는 알려 드리지 않습니다. iAPF는 후두·두정의 여러 전극에서 눈을 감고 2~5분을 기록해 파워 스펙트럼의 봉우리로 구합니다(그랜디 등 2013은 후두·두정 17전극 평균·7.5~12.5Hz, 페레스-엘비라 등 2026은 9전극·FOOOF). 결과지의 '우세 주파수' 항목은 이마 좌우에서 그날 주력 리듬이 어느 대역인지 보는 값으로, 연구용 iAPF와 같지 않습니다. 정밀한 iAPF가 필요하면 후두·두정 다전극 EEG 검사를 별도로 알아보세요.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-1.5">Q2. 알파 주파수가 높으면 머리가 좋은 건가요?</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                아닙니다. 알파 정점이 높은 사람이 두 섬광을 더 잘 구별하는 경향(사마하·포슬 2015, ρ=−0.503)과 메타분석 상관 r=.460(사마하·로메이 2024)은 반복 확인됐지만, 측정된 것은 실험실의 시간 지각 과제입니다. IQ와의 유전적 상관은 발견되지 않았고(포스트후마 등 2001, 688명), 개별 인지 과제 상관 평균은 r=.16로 약했습니다(그랜디 등 2013). iAPF는 점수가 아니라 <strong class="text-white">생리 지표</strong>로 읽어야 합니다.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-1.5">Q3. 나이가 들수록 알파가 느려지면 치매인가요?</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                아닙니다. 집단 수준에서 IAF는 나이와 함께 느려지지만(청년 10.04Hz vs 노인 8.78Hz, 스캘리 등 2018), 나이 모형의 개인 예측력은 제한적이었습니다(R²=.198, 10겹 교차검증 평균 R²=.019, 페레스-엘비라 등 2026). 경도인지장애·치매의 판정은 의료기관의 뇌파 검사·인지 평가·영상 검사로 합니다. 갑작스러운 기억 저하·언어·계산 문제·혼동이 있으면 뇌파측정보다 <strong class="text-white">의료기관 진료</strong>가 먼저입니다.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-1.5">Q4. 뉴로피드백으로 알파 주파수(박자)를 바꿀 수 있나요?</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                아직 초기 근거 단계입니다. 조에펠 등(2011)은 IAF~IAF+2Hz 상위 알파의 <strong class="text-white">진폭</strong>을 훈련했고 IAF 자체는 변하지 않았습니다(9.2 → 9.16Hz). 리 등(2023)은 32명에게 이틀간 실시간 IAF 훈련으로 IAF가 올랐다고 보고했지만 기간이 짧았고, 왕 등(2026)의 무작위 대조시험에서는 EEG 학습이 잘 돼도 ADHD 증상은 가짜 피드백과 차이가 없었습니다(d=−0.062, p=.881). 미나월드의 뉴로피드백은 이마 좌우에서 알파(8~12Hz)·SMR·저베타 균형을 보며 각성 방향에 맞춘 훈련을 설계합니다.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-1.5">Q5. 뇌파측정은 8~12Hz 고정 대역인데, 7.5Hz나 12.5Hz인 사람은 어떡하나요?</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                좋은 지적입니다. 알파 정점은 7~14Hz 전체에 퍼져 있고(헤이건스 등 2014), 고정 10~12Hz 대역은 느린 알파를 놓칠 수 있습니다(스캘리 등 2018). 그래서 미나월드에서는 알파 대역 상대 세기를 집단 평균과 비교해 높다·낮다로 판정하지 않고, <strong class="text-white">같은 사람이 같은 조건에서 4주 뒤 어떻게 달라졌는지</strong>로 읽습니다. 8~12Hz 창 밖에 정점이 있는 사람은 알파 상대 세기가 실제보다 낮게 보일 수 있다는 점도 상담에서 함께 안내합니다.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-brand-card/70 border border-white/10">
+              <h4 class="text-sm font-bold text-white mb-1.5">Q6. 어떤 경우 진료가 먼저인가요?</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                뇌전증 의심 발작·의식 소실, 두부 외상 뒤의 변화, 갑작스러운 기억 저하·언어·계산 문제·혼동, 지속되는 두통·어지럼, 2주 이상 이어지는 우울감·수면 변화가 있으면 뇌파측정보다 <strong class="text-white">의료기관 진료</strong>가 먼저입니다. 치매·경도인지장애·ADHD의 진단과 치료는 의료기관의 영역이며, 미나월드의 뇌파측정과 뉴로피드백은 그 진단과 치료를 대신하지 않습니다.
+              </p>
+            </div>
+          </div>
+
+          <h3 class="text-lg font-bold text-white pt-2">이용 안내</h3>
+          <p>
+            뇌파측정과 뉴로피드백은 <strong class="text-white">1회 단회</strong>부터 <strong class="text-white">10·20·30회</strong> 단위로 진행합니다. 1회는 약 40분, 권장 리듬은 주 1~2회이고, 10회가 기본 단위, 20회는 2~3개월 지속 관리, 30회는 장기 과정이며, 변화 확인은 4주 단위 재측정으로 합니다. 처음 오시는 날에는 <strong class="text-white">최근 3일의 잠든 시각·카페인·컨디션 기록</strong>, <strong class="text-white">복용 중인 약</strong>, <strong class="text-white">측정을 받게 된 이유</strong>를 메모해 오시면 해석이 훨씬 구체해집니다. 기업·기관의 웰니스 워크숍은 인원과 장소에 따라 별도로 안내드립니다.
+          </p>
+
+          <div class="p-5 rounded-2xl bg-brand-navy border border-brand-gold/30 my-6">
+            <h4 class="text-sm font-bold text-brand-gold mb-2">💬 예약·비용 안내</h4>
+            <p class="text-xs text-slate-300 leading-relaxed mb-3">
+              <strong class="text-white">금액과 구성은 1:1 상담 및 예약 시 안내해 드립니다.</strong> 상담에서는 요즘의 수면과 카페인 습관, 집중·긴장 패턴, 복용 중인 약, 최근 받은 결과지의 대역 항목을 먼저 듣고 그에 맞춰 회차 구성을 함께 정합니다.
+            </p>
+            <a href="contact.html" class="inline-block px-5 py-2 rounded-full bg-brand-accent hover:bg-brand-accentHover text-white text-xs font-bold transition">1:1 상담·예약 문의하기</a>
+          </div>
+
+          <!-- 하단 비의료 고지 (필수) -->
+          <div class="p-5 rounded-2xl bg-brand-accent/10 border border-brand-accent/40 my-6">
+            <p class="text-xs text-slate-200 leading-relaxed">
+              ⚠️ <strong class="text-white">본 글은 뇌과학 연구 동향과 비의료 웰니스 훈련 정보를 안내하는 글입니다.</strong>
+            </p>
+            <p class="text-xs text-slate-300 leading-relaxed mt-2">
+              미나월드의 뇌파측정과 뉴로피드백은 의료기관의 진단·치료를 대체하지 않는 <strong class="text-white">비의료 두뇌 훈련·뇌 컨디션 관리 서비스</strong>입니다. 뇌파의 변화에는 수면 부족·카페인·복용 중인 약·스트레스·질환 등 여러 원인이 있을 수 있고, 뇌전증·뇌졸중·수면장애·치매 등 뇌파 검사나 진료가 필요한 질환의 판정과 치료는 의료기관의 영역입니다. 갑작스러운 기억 저하·언어·계산 문제·혼동이 있으면 의료기관에서 진료를 받으시길 권합니다. 본 프로그램은 약물 복용의 대체나 조절을 목적으로 하지 않으며, 뇌파로 iAPF(0.1Hz 단위 알파 정점 주파수)·지각의 시간 해상도·일반 지능·'뇌 나이'·질환을 판정한다고 약속하지 않습니다. 이 글의 연구 수치는 교육·정보 목적이며, 개인의 진단이나 치료 근거가 아닙니다.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 my-6">
+            <a href="diagnostic.html" class="p-4 rounded-2xl bg-brand-card/70 border border-white/10 hover:border-brand-accent/50 transition block">
+              <span class="text-[11px] font-bold text-brand-accent block mb-1">1분 자가진단</span>
+              <span class="text-sm font-bold text-white block mb-1">내 뇌 컨디션 먼저 확인</span>
+              <span class="text-[11px] text-slate-400">수면·스트레스·집중·번아웃 유형</span>
+            </a>
+            <a href="programs.html" class="p-4 rounded-2xl bg-brand-card/70 border border-white/10 hover:border-brand-blue/50 transition block">
+              <span class="text-[11px] font-bold text-brand-blue block mb-1">PROGRAM</span>
+              <span class="text-sm font-bold text-white block mb-1">프로그램 전체 보기</span>
+              <span class="text-[11px] text-slate-400">1:1 코칭 · 기업 워크숍 · 시니어 케어</span>
+            </a>
+            <a href="contact.html" class="p-4 rounded-2xl bg-brand-card/70 border border-white/10 hover:border-brand-accent/50 transition block">
+              <span class="text-[11px] font-bold text-brand-accent block mb-1">CONTACT</span>
+              <span class="text-sm font-bold text-white block mb-1">상담·방문 문의</span>
+              <span class="text-[11px] text-slate-400">카카오톡 · 전화 010-5424-0807</span>
+            </a>
+          </div>
+
+          <div class="mt-4 p-5 rounded-2xl bg-brand-card border border-brand-blue/40 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <h4 class="text-base font-bold text-white mb-1">🧠 1:1 뇌파측정 &amp; 뉴로피드백 체험</h4>
+              <p class="text-xs text-slate-400">기준선 측정 + 맞춤 프로토콜 훈련 + 4주 단위 변화 추적</p>
+            </div>
+            <a href="contact.html" class="px-6 py-2.5 rounded-full bg-brand-accent hover:bg-brand-accentHover text-white text-xs font-bold shrink-0 transition">
+              상담 신청하기
+            </a>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- 공유 및 하단 내비게이션 -->
+    <div class="py-8 border-t border-b border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-semibold">
+      <div class="flex items-center gap-3">
+        <span class="text-slate-400">아티클 공유하기:</span>
+        <button onclick="copyCurrentUrl()" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-white border border-white/10 transition flex items-center gap-1.5">
+          <span>🔗 링크 복사</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="community.html" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition">
+          목록으로 돌아가기
+        </a>
+        <a href="contact.html" class="px-5 py-2 rounded-xl bg-brand-accent hover:bg-brand-accentHover text-white shadow-md transition">
+          1:1 프로그램 상담 신청
+        </a>
+      </div>
+    </div>
+
+            <!-- 다른 요일의 '하루 한 스푼, 뇌과학' 추천 링크 -->
+    <section class="mt-16">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-xl font-bold text-white flex items-center gap-2">
+          <span>✨</span> 함께 읽으면 좋은 뇌과학 인사이트
+        </h3>
+        <a href="community.html" class="text-xs text-brand-accent hover:underline">전체보기 →</a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <a href="article-2026-12-19-eeg-baseline-artifacts-reproducibility.html" class="p-5 rounded-2xl bg-brand-card/60 hover:bg-brand-card border border-white/10 hover:border-emerald-400/40 transition block group">
+          <div class="text-[11px] text-emerald-300 font-bold mb-1">토요일 · 뇌파 기준선·잡음과 재현성</div>
+          <h4 class="text-sm font-bold text-white group-hover:text-emerald-300 transition mb-1">
+            어제와 오늘의 뇌파 숫자가 다른 이유 — 뇌파 측정의 기준선·잡음(아티팩트)과 재현성의 과학
+          </h4>
+          <p class="text-xs text-slate-400 line-clamp-2">같은 사람의 뇌파 숫자가 달라지는 이유를 먼저 볼 때</p>
+        </a>
+
+        <a href="article-2026-12-12-frontal-alpha-asymmetry-balance.html" class="p-5 rounded-2xl bg-brand-card/60 hover:bg-brand-card border border-white/10 hover:border-emerald-400/40 transition block group">
+          <div class="text-[11px] text-emerald-300 font-bold mb-1">토요일 · 전두엽 알파 비대칭(FAA)</div>
+          <h4 class="text-sm font-bold text-white group-hover:text-emerald-300 transition mb-1">
+            좌뇌형·우뇌형은 없다는데 왜 좌우 뇌파를 잴까 — 전두엽 알파 비대칭(FAA)과 뇌파 균형의 과학
+          </h4>
+          <p class="text-xs text-slate-400 line-clamp-2">좌우 차이 지표와 비교해 볼 때</p>
+        </a>
+
+        <a href="article-2026-11-21-alpha-smr-beta-brainwaves.html" class="p-5 rounded-2xl bg-brand-card/60 hover:bg-brand-card border border-white/10 hover:border-emerald-400/40 transition block group">
+          <div class="text-[11px] text-emerald-300 font-bold mb-1">토요일 · 알파파·SMR파·하이베타파</div>
+          <h4 class="text-sm font-bold text-white group-hover:text-emerald-300 transition mb-1">
+            눈만 감았는데 뇌파가 바뀐다 — 알파파·SMR파·하이베타파로 읽는 내 뇌의 컨디션 스위치
+          </h4>
+          <p class="text-xs text-slate-400 line-clamp-2">알파·SMR·베타 대역의 뜻을 먼저 볼 때</p>
+        </a>
+
+        <a href="article-2026-11-26-neurofeedback-complete-guide.html" class="p-5 rounded-2xl bg-brand-card/60 hover:bg-brand-card border border-white/10 hover:border-blue-400/40 transition block group">
+          <div class="text-[11px] text-blue-300 font-bold mb-1">뉴로피드백 완벽 가이드</div>
+          <h4 class="text-sm font-bold text-white group-hover:text-blue-300 transition mb-1">
+            뉴로피드백 완벽 가이드 — 원리부터 진행 과정&#8288;·&#8288;대상별 활용까지
+          </h4>
+          <p class="text-xs text-slate-400 line-clamp-2">훈련의 원리와 진행 방식을 함께 볼 때</p>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 푸터 (아임웹 정보 100% 반영) -->
+  <footer class="py-14 border-t border-white/10 text-xs text-slate-400 bg-brand-dark/95">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+        <!-- 1열: 브랜드 로고 및 저작권 -->
+        <div>
+          <h4 class="text-base font-bold text-white tracking-wider mb-2 font-serif">MINA WORLD</h4>
+          <p class="text-slate-500 text-xs">© 2026 Make.</p>
+        </div>
+
+        <!-- 2열: SITEMAP -->
+        <div>
+          <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-3">SITEMAP</h4>
+          <ul class="space-y-2 text-slate-400">
+            <li><a href="about.html" class="hover:text-white transition">ABOUT US</a></li>
+            <li><a href="programs.html" class="hover:text-white transition">PROGRAM</a></li>
+            <li><a href="community.html" class="hover:text-white transition">COMMUNITY</a></li>
+            <li><a href="contact.html" class="hover:text-white transition">CONTACT</a></li>
+          </ul>
+        </div>
+
+        <!-- 3열: SERVICE & BANK -->
+        <div>
+          <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">SERVICE</h4>
+          <p class="text-slate-300 font-medium mb-1">010-5424-0807</p>
+          <p class="text-slate-500 mb-0.5">Mon - Fri AM 09:00 - 18:00</p>
+          <p class="text-slate-500 mb-4">Sat.Sun.Red-Day Off</p>
+
+          <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">BANK</h4>
+          <p class="text-slate-400">KAKAO BANK 3333-37-1190044</p>
+        </div>
+
+        <!-- 4열: INSTAGRAM, NAVER, KAKAO TALK -->
+        <div>
+          <div class="mb-3">
+            <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">INSTAGRAM</h4>
+            <a href="https://www.instagram.com/wellnessworld.zip" target="_blank" class="text-slate-400 hover:text-brand-accent transition break-all">https://www.instagram.com/wellnessworld.zip</a>
+          </div>
+          <div class="mb-3">
+            <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">NAVER</h4>
+            <a href="https://naver.me/xhPGBxC0" target="_blank" class="text-slate-400 hover:text-brand-accent transition break-all">https://naver.me/xhPGBxC0</a>
+          </div>
+          <div>
+            <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">KAKAO TALK</h4>
+            <a href="http://pf.kakao.com/_WxmhEX" target="_blank" class="text-slate-400 hover:text-brand-accent transition break-all">http://pf.kakao.com/_WxmhEX</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 구분선 -->
+      <div class="border-t border-white/10 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-slate-500 mb-6">
+        <div>
+          <span>Seoul, Korea</span>
+          <span class="mx-2">|</span>
+          <span>Biz License 893-53-00975</span>
+          <span class="mx-2">|</span>
+          <span>© 2026 MINA WORLD. All rights reserved</span>
+        </div>
+        <div class="flex gap-4">
+          <a href="#" class="hover:text-slate-300 transition">Terms of Use</a>
+          <span class="text-slate-600">|</span>
+          <a href="#" class="hover:text-slate-300 transition">Privacy</a>
+        </div>
+      </div>
+
+      <!-- 맨 하단 한 줄 사업자 상세 정보 -->
+      <div class="text-[11px] text-slate-600 leading-relaxed">
+        상호명: 미나월드 대표자: 이미나 사업장주소: 서울 송파구 오금로46길 41 (가락동) 2층 2567호 연락처: 01054240807 사업자등록번호: 893-53-00975 대표자 이메일: minawellnesslab@gmail.com
+      </div>
+    </div>
+  </footer>
+
+
+  <script>
+    // 읽기 진행률 표시
+    window.addEventListener('scroll', function() {
+      var winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+      var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      var scrolled = (winScroll / height) * 100;
+      var bar = document.getElementById('reading-bar');
+      if (bar) {
+        bar.style.width = scrolled + '%';
+      }
+    });
+
+    // 현재 URL 클립보드 복사
+    function copyCurrentUrl() {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(window.location.href).then(function() {
+          alert('아티클 링크가 복사되었습니다! 원하는 곳에 공유해보세요.');
+        });
+      } else {
+        alert('주소창의 링크를 복사해주세요: ' + window.location.href);
+      }
+    }
+  </script>
+</body>
+</html>
