@@ -1,4 +1,4 @@
-/* S11. BRAIN GAME — 두뇌게임 10종 + 최고기록·연속 출석(스트릭)
+/* S11. BRAIN GAME — 두뇌게임 11종 + 최고기록·연속 출석(스트릭)
    ---------------------------------------------------------------------
    · 저장·표시하는 값은 본인이 실제로 플레이한 기록뿐입니다.
      (최고기록 · 최근기록 · 오늘 완료 · 연속 플레이 일수 / 타인 비교·뇌나이 없음)
@@ -9,12 +9,12 @@
    · 게임 개수는 config.js 의 BRAIN_GAMES 길이를 그대로 따릅니다.
    · '오늘 챌린지' 완주 목표는 Math.min(4, 게임 수) — 게임이 늘어도 하루 부담은 4종.
    ===================================================================== */
-import { BRAIN_GAMES, brainGameMeta, brainGameScoreText } from '../config.js?v=2.0.56';
+import { BRAIN_GAMES, brainGameMeta, brainGameScoreText } from '../config.js?v=2.0.57';
 import {
   state, listBrainGameLogs, saveBrainGameLog, computeBrainGameStats, friendlyError, getBrainGameAttendanceToday
-} from '../store.js?v=2.0.56';
-import { icon, esc, toast, go, noticeBox } from '../ui.js?v=2.0.56';
-import { sfx, unlockSfx, sfxToggleHtml, bindSfxToggles } from '../game-sfx.js?v=2.0.56';
+} from '../store.js?v=2.0.57';
+import { icon, esc, toast, go, noticeBox } from '../ui.js?v=2.0.57';
+import { sfx, unlockSfx, sfxToggleHtml, bindSfxToggles } from '../game-sfx.js?v=2.0.57';
 
 var WEEK_SHORT = ['일', '월', '화', '수', '목', '금', '토'];
 
@@ -363,6 +363,38 @@ var GAME_PREVIEWS = {
     }
     out += '<circle cx="15.8" cy="25.2" r="10.2" fill="none" stroke="#C9A96E" stroke-width="1.8"/>' +
       '<path d="M23.4 32.8 29 38.6" stroke="#C9A96E" stroke-width="2.6" stroke-linecap="round"/>';
+    return out;
+  },
+  /* 11) 노노그램 네모로직 — 숫자 힌트 + 5×5 하트 픽셀 그림 + 골드 힌트 칸 */
+  nonogram: function () {
+    var art = ['.X.X.', 'XXXXX', 'XXXXX', '.XXX.', '..X..'];
+    var rclue = [[1, 1], [5], [5], [3], [1]];
+    var cclue = [[2], [4], [4], [4], [2]];
+    var x0 = 27, y0 = 20, pitch = 8.2, cs = 7;
+    var out = '<rect x="11" y="6" width="62" height="56" rx="9" fill="#FFFFFF" opacity=".97"/>';
+    var c, r, k;
+    for (c = 0; c < 5; c++) {
+      out += '<text x="' + (x0 + c * pitch + cs / 2) + '" y="16.4" text-anchor="middle" font-size="5.6" ' +
+        'font-weight="800" fill="#7A5B12">' + cclue[c][0] + '</text>';
+    }
+    for (r = 0; r < 5; r++) {
+      var cy = y0 + r * pitch + cs / 2 + 2;
+      for (k = 0; k < rclue[r].length; k++) {
+        out += '<text x="' + (23.4 - (rclue[r].length - 1 - k) * 4.2) + '" y="' + cy + '" text-anchor="end" ' +
+          'font-size="5.6" font-weight="800" fill="#7A5B12">' + rclue[r][k] + '</text>';
+      }
+    }
+    for (r = 0; r < 5; r++) {
+      for (c = 0; c < 5; c++) {
+        var x = x0 + c * pitch;
+        var y = y0 + r * pitch;
+        var on = art[r].charAt(c) === 'X';
+        var hot = (r === 3 && c === 2);
+        out += '<rect x="' + x + '" y="' + y + '" width="' + cs + '" height="' + cs + '" rx="1.8" fill="' +
+          (hot ? '#F5B82E' : (on ? '#E4694F' : '#E8ECF4')) + '"' +
+          (hot ? ' stroke="#C98A0B" stroke-width=".8"' : '') + '/>';
+      }
+    }
     return out;
   }
 };
@@ -4273,6 +4305,438 @@ function runHiddenFind(playEl, done) {
   }, 350);
 }
 
+/* ------------------------------------------ 11) 노노그램 네모로직 (nonogram)
+   · 가로·세로 숫자 힌트(연속으로 칠해진 칸의 개수)를 보고 5×5 ~ 6×6 격자를
+     채워 픽셀 그림을 완성하는 논리 퍼즐입니다.
+   · 스테이지 6종 순환 — 모든 퍼즐은 행·열 힌트만으로 유일해가 검증된 그림
+     (scratch/app/gen_nonogram_stages.py 로 해 개수 1 확인).
+     localStorage 'mina_nono_stage_v1' 에 마지막 판 번호를 저장해 연달아 중복 방지.
+   · 조작: [■ 채우기] / [× 제외] 모드 토글 · 탭 · 드래그(지나가는 칸 연속 입력).
+   · 오답: 채우기 모드에서 정답이 아닌 빈칸을 채우면 shake + 실수 +1 + sfx.wrong()
+     → × 로 바뀝니다.
+   · 점수 = 채운 정답 칸 × 10 + 완성 보너스 +50 + 남은 힌트 × 15 − 실수 × 10 (최소 0).
+   · 힌트 3회: 아직 안 채운 정답 칸 하나를 정확히 채우고 강조.
+   · 기록: score(점) · metric_ms(플레이 ms) · accuracy = 맞힘 ÷ (맞힘 + 실수) */
+var NN_HINTS = 3;
+var NN_POINT = 10;
+var NN_CLEAR_BONUS = 50;
+var NN_HINT_BONUS = 15;
+var NN_MISS_PENALTY = 10;
+var NN_STAGE_KEY = 'mina_nono_stage_v1';
+
+/* 6개 스테이지 — 5×5 → 6×6. 모두 행·열 힌트만으로 유일해 검증 완료. */
+var NN_STAGES = [
+  {
+    name: '사랑의 하트', theme: '사랑 · 마음', art: [
+      '.X.X.',
+      'XXXXX',
+      'XXXXX',
+      '.XXX.',
+      '..X..'
+    ]
+  },
+  {
+    name: '반짝이는 별', theme: '밤하늘 · 별', art: [
+      '..X..',
+      '.XXX.',
+      'XXXXX',
+      '.XXX.',
+      '.X.X.'
+    ]
+  },
+  {
+    name: '아늑한 집', theme: '집 · 쉼', art: [
+      '..X..',
+      '.XXX.',
+      'XXXXX',
+      '.XX..',
+      '.XX..'
+    ]
+  },
+  {
+    name: '고양이 얼굴', theme: '동물 · 고양이', art: [
+      'X....X',
+      'XX..XX',
+      'XXXXXX',
+      'X.XX.X',
+      'XXXXXX',
+      '.X..X.'
+    ]
+  },
+  {
+    name: '한 송이 꽃', theme: '꽃 · 정원', art: [
+      '..XX..',
+      '.XXXX.',
+      'XX..XX',
+      '.XXXX.',
+      '..XX..',
+      '..XX..'
+    ]
+  },
+  {
+    name: '소나무', theme: '나무 · 숲', art: [
+      '..XX..',
+      '.XXXX.',
+      'XXXXXX',
+      '..XX..',
+      '..XX..',
+      '..XX..'
+    ]
+  }
+];
+
+function nnNextStage() {
+  var last = -1;
+  try {
+    var raw = localStorage.getItem(NN_STAGE_KEY);
+    if (raw !== null && raw !== '') {
+      var n = parseInt(raw, 10);
+      if (isFinite(n) && n >= 0) last = n;
+    }
+  } catch (err) { /* 저장소를 못 읽어도 기본 순서로 진행 */ }
+  var idx = (last + 1) % NN_STAGES.length;
+  try { localStorage.setItem(NN_STAGE_KEY, String(idx)); } catch (err) { /* 무시 */ }
+  return idx;
+}
+
+function nnClue(line) {
+  var out = [];
+  var run = 0;
+  for (var i = 0; i < line.length; i++) {
+    if (line.charAt(i) === 'X') run += 1;
+    else if (run) { out.push(run); run = 0; }
+  }
+  if (run) out.push(run);
+  if (!out.length) out.push(0);
+  return out;
+}
+
+function runNonogram(playEl, done) {
+  var stageIdx = nnNextStage();
+  var st = NN_STAGES[stageIdx];
+  var rows = st.art.length;
+  var cols = st.art[0].length;
+  /* sol[r][c] === 'X' 이면 정답 칸 */
+  var sol = [];
+  var rowClues = [];
+  var colClues = [];
+  var r, c;
+  for (r = 0; r < rows; r++) {
+    sol.push(st.art[r].split(''));
+    rowClues.push(nnClue(st.art[r]));
+  }
+  for (c = 0; c < cols; c++) {
+    var colStr = '';
+    for (r = 0; r < rows; r++) colStr += st.art[r].charAt(c);
+    colClues.push(nnClue(colStr));
+  }
+  var totalCells = 0;
+  for (r = 0; r < rows; r++) {
+    for (c = 0; c < cols; c++) if (sol[r][c] === 'X') totalCells += 1;
+  }
+
+  /* 0 = 빈칸 · 1 = 채움 · 2 = × 제외 */
+  var cells = [];
+  for (r = 0; r < rows; r++) {
+    cells.push([]);
+    for (c = 0; c < cols; c++) cells[r].push(0);
+  }
+  var mode = 'fill';
+  var filled = 0;        /* 채운 정답 칸 */
+  var hits = 0;          /* 맞힌 채우기 (탭·드래그·힌트) */
+  var mistakes = 0;
+  var hintsLeft = NN_HINTS;
+  var finished = false;
+  var startedAt = Date.now();
+  var drag = null;
+
+  var gridHtml = '<span class="bg-nn-corner" aria-hidden="true"></span>';
+  for (c = 0; c < cols; c++) {
+    gridHtml += '<span class="bg-nn-clue bg-nn-clue-col" aria-hidden="true">';
+    for (var k = 0; k < colClues[c].length; k++) gridHtml += '<i>' + colClues[c][k] + '</i>';
+    gridHtml += '</span>';
+  }
+  for (r = 0; r < rows; r++) {
+    gridHtml += '<span class="bg-nn-clue bg-nn-clue-row" aria-hidden="true">';
+    for (var k2 = 0; k2 < rowClues[r].length; k2++) gridHtml += '<i>' + rowClues[r][k2] + '</i>';
+    gridHtml += '</span>';
+    for (c = 0; c < cols; c++) {
+      gridHtml += '<button type="button" class="bg-nn-cell" data-r="' + r + '" data-c="' + c + '" ' +
+        'aria-label="' + (r + 1) + '행 ' + (c + 1) + '열"></button>';
+    }
+  }
+
+  playEl.innerHTML =
+    '<div class="bg-hud">' +
+      '<span class="bg-hud-item">점수<strong id="bg-nn-score">0</strong>점</span>' +
+      '<span class="bg-hud-item">실수<strong id="bg-nn-miss">0</strong></span>' +
+      '<span class="bg-hud-item">남은 칸<strong id="bg-nn-left">' + totalCells + '</strong></span>' +
+      '<span class="bg-hud-item">힌트<strong id="bg-nn-hints">' + NN_HINTS + '</strong></span>' +
+    '</div>' +
+    '<div class="bg-nn-stage">' +
+      '<b id="bg-nn-stageno">' + (stageIdx + 1) + '/' + NN_STAGES.length + '</b>' +
+      '<span class="bg-nn-stage-name" id="bg-nn-stagename"></span>' +
+      '<span class="bg-nn-stage-theme" id="bg-nn-stagetheme"></span>' +
+    '</div>' +
+    '<div class="bg-nn-modes" role="group" aria-label="입력 모드">' +
+      '<button type="button" class="bg-nn-mode is-on" id="bg-nn-mode-fill" data-mode="fill" aria-pressed="true"><i>■</i>채우기</button>' +
+      '<button type="button" class="bg-nn-mode" id="bg-nn-mode-x" data-mode="x" aria-pressed="false"><i>×</i>제외</button>' +
+    '</div>' +
+    '<div class="bg-nn-board" id="bg-nn-board" role="group" aria-label="노노그램 격자"></div>' +
+    '<div class="bg-nn-tools">' +
+      '<button type="button" class="bg-nn-tool" id="bg-nn-hintbtn">힌트 (' + NN_HINTS + ')</button>' +
+      '<button type="button" class="bg-nn-tool" id="bg-nn-quitbtn">여기서 마치기</button>' +
+    '</div>' +
+    '<p class="bg-status" id="bg-status">숫자 힌트를 보고 정답인 칸을 모두 채워 그림을 완성하세요.</p>';
+
+  var boardEl = playEl.querySelector('#bg-nn-board');
+  var scoreEl = playEl.querySelector('#bg-nn-score');
+  var missEl = playEl.querySelector('#bg-nn-miss');
+  var leftEl = playEl.querySelector('#bg-nn-left');
+  var hintCountEl = playEl.querySelector('#bg-nn-hints');
+  var stageNameEl = playEl.querySelector('#bg-nn-stagename');
+  var stageThemeEl = playEl.querySelector('#bg-nn-stagetheme');
+  var statusEl = playEl.querySelector('#bg-status');
+  var hintBtn = playEl.querySelector('#bg-nn-hintbtn');
+  var quitBtn = playEl.querySelector('#bg-nn-quitbtn');
+  var fillBtn = playEl.querySelector('#bg-nn-mode-fill');
+  var xBtn = playEl.querySelector('#bg-nn-mode-x');
+
+  boardEl.style.gridTemplateColumns = 'auto repeat(' + cols + ', minmax(0, 1fr))';
+  boardEl.innerHTML = gridHtml;
+  stageNameEl.textContent = st.name;
+  stageThemeEl.textContent = st.theme;
+
+  function liveScore(complete) {
+    var s = filled * NN_POINT + (complete ? NN_CLEAR_BONUS : 0) + hintsLeft * NN_HINT_BONUS - mistakes * NN_MISS_PENALTY;
+    return Math.max(0, s);
+  }
+
+  function paintHud() {
+    scoreEl.textContent = String(liveScore(false));
+    missEl.textContent = String(mistakes);
+    leftEl.textContent = String(totalCells - filled);
+    hintCountEl.textContent = String(hintsLeft);
+    hintBtn.disabled = finished || hintsLeft <= 0;
+    hintBtn.textContent = '힌트 (' + hintsLeft + ')';
+    fillBtn.classList.toggle('is-on', mode === 'fill');
+    xBtn.classList.toggle('is-on', mode === 'x');
+    fillBtn.setAttribute('aria-pressed', mode === 'fill' ? 'true' : 'false');
+    xBtn.setAttribute('aria-pressed', mode === 'x' ? 'true' : 'false');
+  }
+
+  function cellEl(r0, c0) {
+    return boardEl.querySelector('.bg-nn-cell[data-r="' + r0 + '"][data-c="' + c0 + '"]');
+  }
+
+  function paintCell(r0, c0) {
+    var el = cellEl(r0, c0);
+    if (!el) return;
+    el.classList.toggle('is-fill', cells[r0][c0] === 1);
+    el.classList.toggle('is-x', cells[r0][c0] === 2);
+  }
+
+  function setMode(m) {
+    if (finished) return;
+    mode = m;
+    paintHud();
+    statusEl.textContent = m === 'fill'
+      ? '[채우기] 모드 — 칠할 칸을 탭하거나 끌어서 채우세요.'
+      : '[제외] 모드 — 칠하지 않을 칸에 × 표시를 하세요.';
+  }
+
+  function finish(reason) {
+    if (finished) return;
+    finished = true;
+    drag = null;
+    clearAllTimers();
+    var complete = reason === 'clear';
+    if (complete) boardEl.classList.add('is-complete');
+    var elapsed = Math.max(0, Date.now() - startedAt);
+    var trials = hits + mistakes;
+    var accuracy = trials > 0 ? Math.round((hits / trials) * 100) : 0;
+    var finalScore = liveScore(complete);
+    paintHud();
+    hintBtn.disabled = true;
+    quitBtn.disabled = true;
+    scoreEl.textContent = String(finalScore);
+    if (complete) {
+      statusEl.textContent = '그림 완성! 「' + st.name + '」 완성 보너스 +' + NN_CLEAR_BONUS + '점 · 총 ' + finalScore + '점';
+      sfx.correct();
+      later(function () { sfx.chime(); }, 220);
+    } else {
+      statusEl.textContent = '여기서 마쳤어요 — ' + filled + '/' + totalCells + '칸 완성 · ' + finalScore + '점';
+      sfx.chime();
+    }
+    later(function () {
+      done({ game_key: 'nonogram', score: finalScore, metric_ms: elapsed, accuracy: accuracy });
+    }, 680);
+  }
+
+  function checkComplete() {
+    if (filled >= totalCells) finish('clear');
+  }
+
+  /* 한 칸에 동작 적용 — action: 'fill' | 'x' | 'clear'
+     돌려주는 값: 'wrong' 이면 드래그 스트로크를 멈출 신호 */
+  function applyTo(r0, c0, action) {
+    if (finished) return 'stop';
+    var cur = cells[r0][c0];
+    var el = cellEl(r0, c0);
+    if (action === 'fill') {
+      if (cur === 1) return 'noop';
+      if (sol[r0][c0] === 'X') {
+        cells[r0][c0] = 1;
+        filled += 1;
+        hits += 1;
+        paintCell(r0, c0);
+        sfx.pop(hits);
+        paintHud();
+        checkComplete();
+        return 'ok';
+      }
+      /* 오답 — 빨간 표시 후 × 로 */
+      mistakes += 1;
+      cells[r0][c0] = 2;
+      if (el) {
+        el.classList.remove('is-wrong');
+        void el.offsetWidth;
+        el.classList.add('is-wrong');
+        var mark = el;
+        later(function () { mark.classList.remove('is-wrong'); }, 480);
+      }
+      paintCell(r0, c0);
+      sfx.wrong();
+      paintHud();
+      statusEl.textContent = '앗, 정답이 아닌 칸이에요 — 실수 +1 (' + mistakes + ') · ×로 바꿨어요.';
+      return 'wrong';
+    }
+    if (action === 'x') {
+      if (cur !== 0) return 'noop';
+      cells[r0][c0] = 2;
+      paintCell(r0, c0);
+      sfx.tap();
+      paintHud();
+      return 'ok';
+    }
+    if (action === 'clear') {
+      if (cur === 0) return 'noop';
+      cells[r0][c0] = 0;
+      if (cur === 1) filled -= 1;
+      paintCell(r0, c0);
+      sfx.tap();
+      paintHud();
+      return 'ok';
+    }
+    return 'noop';
+  }
+
+  /* 빈칸 탭: 현재 모드에 따라 채우기/× · 채운 칸은 지우기 · × 칸은 채우기 모드면 채우기, 제외 모드면 지우기 */
+  function tapAction(cur) {
+    if (cur === 0) return mode === 'fill' ? 'fill' : 'x';
+    if (cur === 1) return 'clear';
+    return mode === 'fill' ? 'fill' : 'clear';
+  }
+
+  function cellFromEvent(ev) {
+    var t = ev.target;
+    var el = t && t.closest ? t.closest('.bg-nn-cell') : null;
+    if (!el && document.elementFromPoint) {
+      var p = document.elementFromPoint(ev.clientX, ev.clientY);
+      el = p && p.closest ? p.closest('.bg-nn-cell') : null;
+    }
+    return el && boardEl.contains(el) ? el : null;
+  }
+
+  function onDown(ev) {
+    if (finished) return;
+    if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+    var el = cellFromEvent(ev);
+    if (!el) return;
+    ev.preventDefault();
+    var r0 = Number(el.getAttribute('data-r'));
+    var c0 = Number(el.getAttribute('data-c'));
+    var action = tapAction(cells[r0][c0]);
+    drag = { action: action, seen: {}, pointerId: ev.pointerId };
+    drag.seen[r0 + ':' + c0] = true;
+    var res = applyTo(r0, c0, action);
+    if (res === 'wrong') { drag = null; return; }
+    try { boardEl.setPointerCapture(ev.pointerId); } catch (err) { /* 무시 */ }
+  }
+
+  function onMove(ev) {
+    if (!drag || finished) return;
+    var el = cellFromEvent(ev);
+    if (!el) return;
+    var r0 = Number(el.getAttribute('data-r'));
+    var c0 = Number(el.getAttribute('data-c'));
+    var key = r0 + ':' + c0;
+    if (drag.seen[key]) return;
+    drag.seen[key] = true;
+    var res = applyTo(r0, c0, drag.action);
+    if (res === 'wrong') {
+      drag = null;
+      try { boardEl.releasePointerCapture(ev.pointerId); } catch (err) { /* 무시 */ }
+    }
+  }
+
+  function onUp() { drag = null; }
+
+  function onKeyClick(ev) {
+    /* 키보드(Enter/Space)로 누른 click 은 detail === 0 — 포인터 입력은 pointerdown 에서 처리 */
+    if (finished || ev.detail !== 0) return;
+    var el = ev.target && ev.target.closest ? ev.target.closest('.bg-nn-cell') : null;
+    if (!el) return;
+    var r0 = Number(el.getAttribute('data-r'));
+    var c0 = Number(el.getAttribute('data-c'));
+    applyTo(r0, c0, tapAction(cells[r0][c0]));
+  }
+
+  function useHint() {
+    if (finished) return;
+    if (hintsLeft <= 0) { sfx.nope(); return; }
+    var pick = null;
+    for (var rr = 0; rr < rows && !pick; rr++) {
+      for (var cc = 0; cc < cols; cc++) {
+        if (sol[rr][cc] === 'X' && cells[rr][cc] !== 1) { pick = { r: rr, c: cc }; break; }
+      }
+    }
+    if (!pick) { sfx.nope(); return; }
+    hintsLeft -= 1;
+    cells[pick.r][pick.c] = 1;
+    filled += 1;
+    hits += 1;
+    var el = cellEl(pick.r, pick.c);
+    paintCell(pick.r, pick.c);
+    if (el) {
+      el.classList.remove('is-hint');
+      void el.offsetWidth;
+      el.classList.add('is-hint');
+      var mark = el;
+      later(function () { mark.classList.remove('is-hint'); }, 1700);
+    }
+    sfx.hint();
+    paintHud();
+    statusEl.textContent = '힌트! 반짝이는 칸을 채웠어요 · 남은 힌트 ' + hintsLeft + '회';
+    checkComplete();
+  }
+
+  fillBtn.addEventListener('click', function () { setMode('fill'); });
+  xBtn.addEventListener('click', function () { setMode('x'); });
+  hintBtn.addEventListener('click', useHint);
+  quitBtn.addEventListener('click', function () { if (!finished) finish('quit'); });
+  boardEl.addEventListener('pointerdown', onDown);
+  boardEl.addEventListener('pointermove', onMove);
+  boardEl.addEventListener('pointerup', onUp);
+  boardEl.addEventListener('pointercancel', onUp);
+  boardEl.addEventListener('click', onKeyClick);
+
+  paintHud();
+  later(function () {
+    if (!finished) sfx.start();
+  }, 350);
+}
+
 /* ------------------------------------------------------------- 결과 저장 */
 function finishGame(playEl, key, meta, result, logs, refreshBoard, showHub, restart, attendanceState) {
   cancelActiveDrag();
@@ -4350,7 +4814,7 @@ export async function render(ctx) {
     '<header class="page-head">' +
       '<span class="page-eyebrow">' + icon('gamepad', 16) + ' BRAIN GAME</span>' +
       '<h1 class="page-title">오늘의 두뇌 워밍업</h1>' +
-      '<p class="page-desc">기억 · 집중 · 주의전환 · 조준 · 멀티태스킹 · 공간지각 · 논리 · 수리 · 어휘 · 시각 탐색 ' + BRAIN_GAMES.length + '종을 1~2분씩 가볍게. 매일 한 판이면 기록이 이어집니다.</p>' +
+      '<p class="page-desc">기억 · 집중 · 주의전환 · 조준 · 멀티태스킹 · 공간지각 · 논리 · 수리 · 어휘 · 시각 탐색 · 시공간 추론 ' + BRAIN_GAMES.length + '종을 1~2분씩 가볍게. 매일 한 판이면 기록이 이어집니다.</p>' +
     '</header>' +
 
     '<div id="bg-board" class="bg-board"></div>' +
@@ -4448,6 +4912,7 @@ function mountGames(el, logs, attendance) {
     else if (key === 'num_match') runNumMatch(playEl, done);
     else if (key === 'word_puzzle') runWordPuzzle(playEl, done);
     else if (key === 'hidden_find') runHiddenFind(playEl, done);
+    else if (key === 'nonogram') runNonogram(playEl, done);
   }
 
   el.addEventListener('pointerdown', function () { unlockSfx(); }, { once: true });

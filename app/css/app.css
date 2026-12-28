@@ -1038,7 +1038,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 .detail-cell span { display: block; font-size: 10px; color: var(--muted-2); }
 .detail-cell strong { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 700; line-height: 1.45; word-break: keep-all; }
 .detail-cell.is-wide { grid-column: 1 / -1; }
-/* 통합 보기 질병·복용약 수정 탭 (v2.0.56) */
+/* 통합 보기 질병·복용약 수정 탭 (v2.0.57) */
 .md-pane { margin-top: 0; }
 .md-tabs { display: flex; gap: 4px; margin: 6px 0 0; padding: 4px; border-radius: 12px; background: var(--box); }
 .md-tab { flex: 1 1 0; min-height: 34px; padding: 0 10px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
@@ -1424,7 +1424,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   box-shadow: 0 0 0 3px rgba(245, 184, 46, 0.18);
 }
 .field-hint { margin-top: 6px; font-size: 10.5px; color: var(--muted-2); line-height: 1.5; }
-/* 상담용 건강정보(질병·복용약) — '있음'일 때 나타나는 내용 입력칸 (v2.0.56) */
+/* 상담용 건강정보(질병·복용약) — '있음'일 때 나타나는 내용 입력칸 (v2.0.57) */
 .field .health-detail { margin-top: 8px; }
 /* 그리드 자식의 min-width:auto 때문에 iOS 에서 날짜 입력칸이 카드 밖으로 삐져나오던 문제 */
 .form-grid > * { min-width: 0; }
@@ -1902,7 +1902,7 @@ body.admin-mode #app-header { display: none; }
   color: var(--muted);
 }
 .data-table td strong { color: var(--navy); }
-/* 회원 목록 '상담 정보' 칸 — 질병·복용약 배지 + 요약 (v2.0.56) */
+/* 회원 목록 '상담 정보' 칸 — 질병·복용약 배지 + 요약 (v2.0.57) */
 .data-table td.health-cell { min-width: 128px; line-height: 1.75; }
 
 @media (max-width: 560px) {
@@ -3693,6 +3693,120 @@ body.portal-mode .mode-banner { display: none; }
   .bg-hf-target-name { font-size: 9.5px; }
   .bg-hf-target-count { min-width: 18px; height: 18px; font-size: 10px; }
   .bg-hf-tool { font-size: 11px; }
+}
+
+/* 노노그램 네모로직 (nonogram) */
+.bg-nn-stage {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 5px;
+  width: 100%; max-width: 340px; margin: 10px auto 0;
+  font-size: 11px; font-weight: 800; letter-spacing: 0.01em; color: var(--gold-dark);
+}
+.bg-nn-stage b {
+  display: inline-block; padding: 2px 6px; border-radius: 6px;
+  background: #F0E1BE; color: #7A5B12; font-size: 9.5px; font-variant-numeric: tabular-nums;
+}
+.bg-nn-stage-name { font-size: 11.5px; font-weight: 800; color: var(--navy); }
+.bg-nn-stage-theme { font-size: 10px; font-weight: 600; color: var(--muted-2); }
+.bg-nn-modes {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px;
+  width: 100%; max-width: 340px; margin: 10px auto 0;
+}
+.bg-nn-mode {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  height: 38px; border-radius: 11px; border: 1px solid var(--line);
+  background: var(--white); color: var(--navy);
+  font-family: inherit; font-size: 12px; font-weight: 800;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
+}
+.bg-nn-mode i { font-style: normal; font-size: 12px; line-height: 1; }
+.bg-nn-mode:active { transform: scale(0.97); }
+.bg-nn-mode.is-on {
+  background: linear-gradient(150deg, #2B3E6B 0%, #14203E 100%);
+  border-color: #14203E; color: #FFFFFF; box-shadow: var(--shadow-sm);
+}
+.bg-nn-mode#bg-nn-mode-x.is-on {
+  background: #F0E1BE; border-color: #DFC587; color: #7A5B12; box-shadow: none;
+}
+.bg-nn-board {
+  display: grid; gap: 3px; width: 100%; max-width: 340px; margin: 10px auto 0; padding: 7px;
+  border-radius: 16px; background: var(--box);
+  box-shadow: inset 0 0 0 1px rgba(7, 13, 30, 0.06), var(--shadow-sm);
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.bg-nn-corner { display: block; }
+.bg-nn-clue { display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.bg-nn-clue i { font-style: normal; font-variant-numeric: tabular-nums; }
+.bg-nn-clue-col {
+  flex-direction: column; gap: 0; padding-bottom: 3px;
+  font-size: 11px; font-weight: 800; line-height: 1.15; color: #7A5B12;
+}
+.bg-nn-clue-row {
+  flex-direction: row; gap: 3px; justify-content: flex-end; padding-right: 3px;
+  font-size: 11.5px; font-weight: 800; line-height: 1; color: #7A5B12; white-space: nowrap;
+}
+.bg-nn-cell {
+  position: relative; aspect-ratio: 1 / 1; width: 100%; min-width: 0; padding: 0;
+  border: 0; border-radius: 9px; background: var(--white);
+  box-shadow: inset 0 0 0 1.2px #DCE2EE;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background 0.12s ease, box-shadow 0.12s ease, transform 0.1s ease;
+}
+.bg-nn-cell:active { transform: scale(0.95); }
+.bg-nn-cell.is-fill {
+  background: linear-gradient(150deg, #33477A 0%, #16223F 100%);
+  box-shadow: inset 0 0 0 1.2px #0B1530;
+  animation: bgPopIn 0.18s var(--ease);
+}
+.bg-nn-cell.is-x { background: #EDF0F6; }
+.bg-nn-cell.is-x::after {
+  content: '×'; position: absolute; inset: 0; display: grid; place-items: center;
+  font-size: 16px; font-weight: 800; line-height: 1; color: #A4AEC4;
+}
+.bg-nn-cell.is-wrong {
+  background: var(--red-soft); box-shadow: inset 0 0 0 2px #E4B4AF;
+  animation: bgShake 0.34s var(--ease);
+}
+.bg-nn-cell.is-wrong::after { content: ''; }
+.bg-nn-cell.is-hint { animation: bgNnHint 0.55s ease-in-out 3; }
+@keyframes bgNnHint {
+  0%, 100% { box-shadow: inset 0 0 0 2px #F5B82E; }
+  50% { box-shadow: inset 0 0 0 3px #F5B82E, 0 0 0 3px rgba(245, 184, 46, 0.38); }
+}
+.bg-nn-board.is-complete .bg-nn-cell.is-fill {
+  background: linear-gradient(150deg, #F7C24E 0%, #E0A020 100%);
+  box-shadow: inset 0 0 0 1.2px #C98A0B;
+  animation: bgPopIn 0.3s var(--ease);
+}
+.bg-nn-tools {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px;
+  width: 100%; max-width: 340px; margin: 10px auto 0;
+}
+.bg-nn-tool {
+  display: inline-flex; align-items: center; justify-content: center; height: 38px;
+  border-radius: 11px; border: 1px solid var(--line); background: var(--box);
+  color: var(--navy); font-family: inherit; font-size: 12px; font-weight: 700;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background 0.14s ease, transform 0.12s ease;
+}
+.bg-nn-tool:active { background: var(--yellow-soft); transform: scale(0.97); }
+.bg-nn-tool:disabled { opacity: 0.45; cursor: default; }
+
+@media (max-width: 380px) {
+  .bg-nn-mode { height: 36px; font-size: 11.5px; border-radius: 10px; }
+  .bg-nn-tool { height: 36px; font-size: 11.5px; }
+  .bg-nn-clue-row { font-size: 10.5px; gap: 2px; padding-right: 2px; }
+  .bg-nn-clue-col { font-size: 10px; }
+  .bg-nn-cell { border-radius: 8px; }
+}
+
+@media (max-width: 340px) {
+  .bg-nn-board { gap: 2px; padding: 5px; border-radius: 14px; }
+  .bg-nn-cell { border-radius: 7px; }
+  .bg-nn-clue-row { font-size: 10px; }
+  .bg-nn-clue-col { font-size: 9.5px; }
+  .bg-nn-mode { font-size: 11px; }
+  .bg-nn-tool { font-size: 11px; }
 }
 
 /* 결과 */

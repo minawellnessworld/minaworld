@@ -43,7 +43,7 @@ export var CONFIG = {
   SUPABASE_SCHEMA: 'public',
   STORAGE_BUCKET: 'brain-results',
   GA_MEASUREMENT_ID: 'G-TTMVKBHNZM',
-  APP_VERSION: '2.0.56',
+  APP_VERSION: '2.0.57',
   SCHEMA_VERSION: 'v2',
   SITE_URL: 'https://www.minaworld.co.kr',
   CONTACT_EMAIL: 'minawellnessworld@gmail.com',
@@ -153,7 +153,7 @@ export var POINT_REASONS = {
 export var POINT_USE_CATEGORIES = ['brain_check', 'neuro_training'];
 
 /* =====================================================================
-   두뇌게임 10종 (BRAIN GAME)
+   두뇌게임 11종 (BRAIN GAME)
    - 매일 한 판씩 즐기는 웰니스 두뇌게임입니다.
    - 로그인 회원이 KST 하루에 게임을 1판 이상 완료하면 그날 최초 1회만
      두뇌게임 출석 포인트(+5P, point_settings.brain_game_reward_points)를 적립합니다.
@@ -282,6 +282,18 @@ export var BRAIN_GAMES = [
     unit: '점',
     ico: 'target',
     tone: 'gold'
+  },
+  {
+    key: 'nonogram',
+    title: '노노그램 네모로직',
+    en: 'NONOGRAM',
+    area: '논리 · 시공간 추론',
+    desc: '가로·세로 숫자 힌트를 보고 칸을 채워 픽셀 그림 완성하기',
+    howto: '가로·세로 숫자 힌트(연속으로 칠해진 칸의 개수)를 보고 격자 칸을 채워 숨은 그림을 완성하세요. [■ 채우기] 모드에서 칸을 누르면 칠해지고, [× 제외] 모드에서는 칠하지 않을 칸에 × 표시를 합니다. 칠한 칸을 다시 누르면 지워져요. 빈칸을 잘못 채우면 실수로 기록되고 ×로 바뀝니다. 막히면 힌트(3회)를 쓰세요. 5×5~6×6 그림이 차례로 나옵니다.',
+    direction: 'higher',
+    unit: '점',
+    ico: 'grid',
+    tone: 'navy'
   }
 ];
 
