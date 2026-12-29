@@ -4,7 +4,7 @@
 import {
   CHECK_TYPES, BOOKING_STATUS, BOOKING_PAYMENT_STATUS, PAYMENT_STATUS, ROLES, GRADES,
   COMMUNITY_CATEGORIES, ENROLLMENT_STATUS, categoryLabel, POINT_REASONS
-} from '../config.js?v=2.0.57';
+} from '../config.js?v=2.0.58';
 import {
   state, isAdmin, isStaff, listProfiles, listPackages, adminSavePackage, adminUpdatePackage, adminDeletePackage,
   listSessions, adminSaveSession, listAllPrograms, adminUpdateProgram,
@@ -13,22 +13,22 @@ import {
   listNotes, adminCreateNote, listPayments, adminSetPaymentStatus, friendlyError, todayStr,
   getPointSettings, adminUpdatePointSettings, adminAdjustPoints, listAllPointTransactions,
   formatBirthDate
-} from '../store.js?v=2.0.57';
+} from '../store.js?v=2.0.58';
 import {
   icon, esc, fmtKRW, fmtDate, fmtDateTime, toast, emptyState, noticeBox, badge,
   openSheet, closeSheet, confirmDialog, setBusy, go
-} from '../ui.js?v=2.0.57';
-import { logAudit } from '../store-security.js?v=2.0.57';
-import * as OverviewTab from './admin/overview.js?v=2.0.57';
-import * as BookingsTab from './admin/bookings.js?v=2.0.57';
-import * as MembersTab from './admin/members.js?v=2.0.57';
-import * as ResultsTab from './admin/results.js?v=2.0.57';
-import * as ContentTab from './admin/content.js?v=2.0.57';
-import * as OrgsTab from './admin/orgs.js?v=2.0.57';
-import * as SettlementsTab from './admin/settlements.js?v=2.0.57';
-import * as AuditTab from './admin/audit.js?v=2.0.57';
-import * as SecurityTab from './admin/security.js?v=2.0.57';
-import { captureSectionHtml, bindNeuroCapture } from './admin/neuro-capture.js?v=2.0.57';
+} from '../ui.js?v=2.0.58';
+import { logAudit } from '../store-security.js?v=2.0.58';
+import * as OverviewTab from './admin/overview.js?v=2.0.58';
+import * as BookingsTab from './admin/bookings.js?v=2.0.58';
+import * as MembersTab from './admin/members.js?v=2.0.58';
+import * as ResultsTab from './admin/results.js?v=2.0.58';
+import * as ContentTab from './admin/content.js?v=2.0.58';
+import * as OrgsTab from './admin/orgs.js?v=2.0.58';
+import * as SettlementsTab from './admin/settlements.js?v=2.0.58';
+import * as AuditTab from './admin/audit.js?v=2.0.58';
+import * as SecurityTab from './admin/security.js?v=2.0.58';
+import { captureSectionHtml, bindNeuroCapture } from './admin/neuro-capture.js?v=2.0.58';
 
 var TABS = [
   { id: 'overview', label: '운영 요약', ico: 'chart' },
@@ -52,7 +52,7 @@ function opt(value, label, selected) {
   return '<option value="' + esc(value) + '"' + (selected === value ? ' selected' : '') + '>' + esc(label) + '</option>';
 }
 
-/* 관리자 화면 회원 인적사항 표시는 이름 · 생년월일 · 휴대폰 번호 3가지만 사용합니다 (v2.0.57). */
+/* 관리자 화면 회원 인적사항 표시는 이름 · 생년월일 · 휴대폰 번호 3가지만 사용합니다 (v2.0.58). */
 function memberInfoLabel(p) {
   if (!p) return '';
   var birth = formatBirthDate(p.birth_date) || '-';
@@ -67,9 +67,26 @@ function memberShortName(profiles, userId) {
   return '알 수 없음';
 }
 
+/* 탈퇴 회원(profiles.status = 'withdrawn')은 신규 입력용 회원 선택·목록에서 제외합니다 (v2.0.58).
+   회차·검사 기록의 이름 표시(memberName)에는 원본 profiles 배열을 그대로 씁니다. */
+function isWithdrawnProfile(p) {
+  return !!p && p.status === 'withdrawn';
+}
+
+function selectableProfiles(profiles) {
+  return (profiles || []).filter(function (p) { return !isWithdrawnProfile(p); });
+}
+
+function isWithdrawnUser(profiles, userId) {
+  for (var i = 0; i < (profiles || []).length; i++) {
+    if (String(profiles[i].id) === String(userId)) return isWithdrawnProfile(profiles[i]);
+  }
+  return false;
+}
+
 function memberSelect(profiles, id, placeholder) {
   var rows = '<option value="">' + esc(placeholder || '회원 선택') + '</option>';
-  rows += profiles.map(function (p) {
+  rows += selectableProfiles(profiles).map(function (p) {
     return opt(p.id, memberInfoLabel(p));
   }).join('');
   return '<select id="' + id + '">' + rows + '</select>';
@@ -242,7 +259,7 @@ async function buildNeuro(ctx) {
         '<div class="form-grid">' +
           '<label class="field"><span class="field-label">회원</span>' + memberSelect(profiles, 'ses-user', '회원 선택') + '</label>' +
           '<label class="field"><span class="field-label">연결 패키지 (선택)</span><select id="ses-package"><option value="">없음</option>' +
-            packages.map(function (p) {
+            packages.filter(function (p) { return !isWithdrawnUser(profiles, p.user_id); }).map(function (p) {
               return opt(p.id, p.package_name + ' · ' + memberName(profiles, p.user_id));
             }).join('') + '</select></label>' +
         '</div>' +
@@ -396,7 +413,7 @@ async function buildNeuro(ctx) {
       });
 
       captureApi = bindNeuroCapture(el, {
-        profiles: profiles,
+        profiles: selectableProfiles(profiles),
         packages: packages,
         sessions: sessions,
         getSelectedUser: function () { return el.querySelector('#ses-user').value; },

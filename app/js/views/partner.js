@@ -6,14 +6,14 @@ import {
   ORG_TYPES, BOOKING_STATUS, SETTLEMENT_STATUS, MEMBERSHIP_STATUS,
   STAFF_PERMISSIONS, STAFF_ROLE_OPTIONS, CHECK_TYPES, ROLES, WEEKDAYS,
   hasPermission, staffPermissionLabels
-} from '../config.js?v=2.0.57';
-import { editorHtml, bindEditor, fillItemsDetailed } from '../check-items.js?v=2.0.57';
-import { bindPdfAutofill } from '../pdf-parser.js?v=2.0.57';
+} from '../config.js?v=2.0.58';
+import { editorHtml, bindEditor, fillItemsDetailed } from '../check-items.js?v=2.0.58';
+import { bindPdfAutofill } from '../pdf-parser.js?v=2.0.58';
 import {
   state, isAdmin, isOrgAdmin, myOrgId, friendlyError, todayStr,
   listProfiles, listBookings, adminSetBookingStatus, listResults, adminSaveResult, uploadResultFile,
   adminUpdateProfile
-} from '../store.js?v=2.0.57';
+} from '../store.js?v=2.0.58';
 import {
   getPartnerMetrics, listOrgMemberships, updateMembership, requestResultAccess,
   issueStaffAccount, issueOrgMemberAccount, listPreAssignments, deletePreAssignment,
@@ -22,13 +22,13 @@ import {
   listOrgPayments, settlementTotals, listSettlements, createSettlement, markSettlementPaid,
   listOrgResults, listOrgBookings,
   getOrganization
-} from '../store-org.js?v=2.0.57';
-import { logAudit } from '../store-security.js?v=2.0.57';
-import { openAdminBookingModal } from '../booking.js?v=2.0.57';
+} from '../store-org.js?v=2.0.58';
+import { logAudit } from '../store-security.js?v=2.0.58';
+import { openAdminBookingModal } from '../booking.js?v=2.0.58';
 import {
   icon, esc, fmtKRW, fmtDate, fmtDateTime, toast, emptyState, noticeBox, badge,
   openSheet, closeSheet, confirmDialog, setBusy, downloadCsv, loadingBlock
-} from '../ui.js?v=2.0.57';
+} from '../ui.js?v=2.0.58';
 
 function opt(value, label, selected) {
   return '<option value="' + esc(value) + '"' + (selected === value ? ' selected' : '') + '>' + esc(label) + '</option>';
@@ -116,6 +116,9 @@ async function buildMembers(org) {
   var preAssignments = [];
   try { preAssignments = await listPreAssignments(org.id); } catch (err) { preAssignments = []; }
   var canWrite = hasPermission(state.profile, 'members') && (isOrgAdmin() || isAdmin());
+
+  /* 탈퇴 회원은 기관 소속 회원 목록에서 숨깁니다 (v2.0.58). */
+  memberships = memberships.filter(function (m) { return !(m.profiles && m.profiles.status === 'withdrawn'); });
 
   var pending = memberships.filter(function (m) { return m.status === 'pending'; });
 
@@ -378,7 +381,10 @@ async function buildResults(org) {
   var memberships = await listOrgMemberships(org.id);
   var profiles = [];
   try { profiles = await listProfiles(); } catch (err) { profiles = []; }
-  var shared = memberships.filter(function (m) { return m.status === 'approved' && m.share_brain_results; });
+  /* 탈퇴 회원은 결과 공유 동의 회원 목록에서 제외합니다 (v2.0.58). */
+  var shared = memberships.filter(function (m) {
+    return m.status === 'approved' && m.share_brain_results && !(m.profiles && m.profiles.status === 'withdrawn');
+  });
   var results = [];
   try { results = await listOrgResults(org.id); } catch (err) { results = []; }
   var orgResults = results.filter(function (r) { return String(r.org_id || '') === String(org.id); });
@@ -534,7 +540,7 @@ async function buildStaff(org) {
   var profiles = [];
   try { profiles = await listProfiles(); } catch (err) { profiles = []; }
   var staff = profiles.filter(function (p) {
-    return String(p.org_id || '') === String(org.id) && (p.role === 'staff' || p.role === 'partner_admin');
+    return String(p.org_id || '') === String(org.id) && (p.role === 'staff' || p.role === 'partner_admin') && p.status !== 'withdrawn';
   });
 
   var rows = staff.map(function (p) {

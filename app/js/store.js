@@ -6,9 +6,9 @@
      · 프로그램·기수·쿠폰·기본 게시글만 시드로 보관
      · 개인 측정 데이터는 절대 임의 생성하지 않음 (빈 상태 표시)
    ===================================================================== */
-import { CONFIG, POINT_DEFAULTS, BRAIN_GAMES, brainGameMeta } from './config.js?v=2.0.57';
-import { ensureClient, clientSync, signedResultUrl } from './supabase.js?v=2.0.57';
-import { FALLBACK_PROGRAMS, FALLBACK_COHORTS, FALLBACK_COUPONS, FALLBACK_POSTS } from './catalog.js?v=2.0.57';
+import { CONFIG, POINT_DEFAULTS, BRAIN_GAMES, brainGameMeta } from './config.js?v=2.0.58';
+import { ensureClient, clientSync, signedResultUrl } from './supabase.js?v=2.0.58';
+import { FALLBACK_PROGRAMS, FALLBACK_COHORTS, FALLBACK_COUPONS, FALLBACK_POSTS } from './catalog.js?v=2.0.58';
 
 export var state = {
   mode: 'local',
@@ -115,7 +115,7 @@ export function isSyntheticPhoneEmail(email) {
   return /@phone\.minaworld\.co\.kr$/i.test(String(email || '').trim());
 }
 
-/* ------------------------------------------------- 생년월일 (v2.0.57)
+/* ------------------------------------------------- 생년월일 (v2.0.58)
    입력: 8자리 숫자(19910807) 또는 YYYY-MM-DD / YYYY.MM.DD
    저장: profiles.birth_date (date) → 'YYYY-MM-DD' */
 export function normalizeBirthDate(raw) {
@@ -155,7 +155,7 @@ export function formatBirthDate(raw) {
   return iso ? iso.replace(/-/g, '.') : '';
 }
 
-/* ------------------------------------ 상담용 건강정보 (v2.0.57)
+/* ------------------------------------ 상담용 건강정보 (v2.0.58)
    질병 유무·내용 / 복용 중인 약 유무·내용
    저장: profiles.has_disease (boolean, null = 미입력) · disease_detail (text)
          profiles.has_medication (boolean, null = 미입력) · medication_detail (text) */
@@ -1994,6 +1994,8 @@ export async function adminCreateBranch(payload) {
 export async function getDashboard() {
   var results = await Promise.all([listProfiles(), listBookings(), listPayments(), listResults()]);
   var profiles = results[0];
+  /* 탈퇴 회원은 인원 집계와 최근 가입 목록에서 제외합니다 (v2.0.58). */
+  var memberProfiles = profiles.filter(function (p) { return p.status !== 'withdrawn'; });
   var bookings = results[1];
   var payments = results[2];
   var brainResults = results[3];
@@ -2017,7 +2019,7 @@ export async function getDashboard() {
   }, 0);
 
   return {
-    members: profiles.length,
+    members: memberProfiles.length,
     bookings: bookings,
     payments: payments,
     results: brainResults,
@@ -2027,6 +2029,6 @@ export async function getDashboard() {
     monthRevenue: monthRevenue,
     bookedAmount: bookedAmount,
     recentBookings: bookings.slice(0, 6),
-    recentMembers: profiles.slice(0, 6)
+    recentMembers: memberProfiles.slice(0, 6)
   };
 }

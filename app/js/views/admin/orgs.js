@@ -1,14 +1,14 @@
 /* 관리자 → 제휴 기관 통합 관리: 8종 유형 · 계약 · 수수료 · 정산계좌 · 승인 · 기관 관리자 계정 즉시 발급 */
-import { ORG_TYPES, ORG_STATUS, WEEKDAYS, ROLES } from '../../config.js?v=2.0.57';
-import { state, listProfiles, friendlyError } from '../../store.js?v=2.0.57';
+import { ORG_TYPES, ORG_STATUS, WEEKDAYS, ROLES } from '../../config.js?v=2.0.58';
+import { state, listProfiles, friendlyError } from '../../store.js?v=2.0.58';
 import {
   listOrganizationsFiltered, saveOrganization, getOrganization, listBranchesForOrg, saveBranch,
   listOrgSchedules, saveSchedule, deleteSchedule, issueAccount, listOrgMemberships
-} from '../../store-org.js?v=2.0.57';
-import { logAudit } from '../../store-security.js?v=2.0.57';
+} from '../../store-org.js?v=2.0.58';
+import { logAudit } from '../../store-security.js?v=2.0.58';
 import {
   icon, esc, fmtDate, toast, badge, openSheet, closeSheet, setBusy, noticeBox, confirmDialog
-} from '../../ui.js?v=2.0.57';
+} from '../../ui.js?v=2.0.58';
 
 function opt(value, label, selected) {
   return '<option value="' + esc(value) + '"' + (selected === value ? ' selected' : '') + '>' + esc(label) + '</option>';
@@ -103,7 +103,7 @@ export async function build(ctx) {
   }));
 
   var rows = orgs.map(function (o) {
-    var memberCount = profiles.filter(function (p) { return String(p.org_id) === String(o.id); }).length;
+    var memberCount = profiles.filter(function (p) { return String(p.org_id) === String(o.id) && p.status !== 'withdrawn'; }).length;
     var branchCount = (branchMap[o.id] || []).length;
     return '<tr data-org-row="' + esc(o.id) + '">' +
       '<td><strong>' + esc(o.name) + '</strong><br><span class="muted small">' + esc(ORG_TYPES[o.org_type] || o.org_type) + '</span></td>' +

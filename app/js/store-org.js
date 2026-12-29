@@ -11,9 +11,9 @@ import {
   state, isAdmin, isOrgWorker, myOrgId, friendlyError, nowIso, todayStr,
   localRows, localInsertRow, localUpdateRow, localDeleteRow, saveLocalNow, currentUser,
   listPublicDirectory, shapePublicDirectory, passwordIssue
-} from './store.js?v=2.0.57';
-import { clientSync, createSecondaryClient } from './supabase.js?v=2.0.57';
-import { CONFIG } from './config.js?v=2.0.57';
+} from './store.js?v=2.0.58';
+import { clientSync, createSecondaryClient } from './supabase.js?v=2.0.58';
+import { CONFIG } from './config.js?v=2.0.58';
 
 function uid() {
   if (typeof crypto !== 'undefined' && crypto.randomUUID) return crypto.randomUUID();
@@ -689,7 +689,8 @@ export async function getPartnerMetrics(orgId) {
   var approved = memberships.filter(function (m) { return m.status === 'approved'; });
   var today = todayStr();
   var monthAgo = new Date(Date.now() - 86400000 * 30).toISOString().slice(0, 10);
-  var memberProfiles = profiles.filter(function (p) { return p.role === 'member'; });
+  /* 탈퇴 회원은 기관 소속 회원 집계에서 제외합니다 (v2.0.58). */
+  var memberProfiles = profiles.filter(function (p) { return p.role === 'member' && p.status !== 'withdrawn'; });
 
   var revenue = payments.reduce(function (sum, p) { return p.status === 'paid' ? sum + Number(p.amount || 0) : sum; }, 0);
   var refund = payments.reduce(function (sum, p) { return p.status === 'refunded' ? sum + Number(p.amount || 0) : sum; }, 0);

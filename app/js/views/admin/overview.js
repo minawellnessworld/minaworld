@@ -1,8 +1,8 @@
 /* 관리자 → 운영 요약: 기간 필터 + 10대 실제 집계 + 월별 매출 차트 */
-import { BOOKING_STATUS, ROLES } from '../../config.js?v=2.0.57';
-import { state, friendlyError, todayStr, formatBirthDate } from '../../store.js?v=2.0.57';
-import { getPeriodMetrics, fetchMetricSource, monthlyRevenue, rangeFor } from '../../store-security.js?v=2.0.57';
-import { icon, esc, fmtKRW, fmtDate, badge, chartBaseOptions, noticeBox } from '../../ui.js?v=2.0.57';
+import { BOOKING_STATUS, ROLES } from '../../config.js?v=2.0.58';
+import { state, friendlyError, todayStr, formatBirthDate } from '../../store.js?v=2.0.58';
+import { getPeriodMetrics, fetchMetricSource, monthlyRevenue, rangeFor } from '../../store-security.js?v=2.0.58';
+import { icon, esc, fmtKRW, fmtDate, badge, chartBaseOptions, noticeBox } from '../../ui.js?v=2.0.58';
 
 function statCard(label, value, sub, tone) {
   return '<div class="stat-card tone-' + (tone || 'ivory') + '">' +
@@ -69,7 +69,8 @@ export async function build(ctx) {
       }).join('')
     : emptyRow(5, '아직 예약이 없습니다.');
 
-  var recentMembers = (source.profiles || []).slice(0, 6);
+  /* 탈퇴 회원은 최근 가입 회원 목록에서 제외합니다 (v2.0.58). */
+  var recentMembers = (source.profiles || []).filter(function (p) { return p.status !== 'withdrawn'; }).slice(0, 6);
   var memberRows = recentMembers.length
     ? recentMembers.map(function (p) {
         return '<tr><td>' + esc(p.full_name || '-') + '</td>' +

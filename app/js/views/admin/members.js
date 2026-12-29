@@ -1,15 +1,15 @@
 /* 관리자 → 회원 관리: 통합 상세 뷰(가입·프로그램·예약·결제·검사·훈련·상담) + 상태 관리 */
-import { ROLES, GRADES, PROFILE_STATUS, CHECK_TYPES, BOOKING_STATUS, POINT_REASONS } from '../../config.js?v=2.0.57';
+import { ROLES, GRADES, PROFILE_STATUS, CHECK_TYPES, BOOKING_STATUS, POINT_REASONS } from '../../config.js?v=2.0.58';
 import {
   state, listProfiles, adminUpdateProfile, listBookings, listResults, listSessions,
   listPayments, listNotes, listPackages, listOrganizations, friendlyError, getPointSettings, listPointTransactions,
   formatBirthDate, healthSummary, parseHealthFlag, cleanHealthDetail, HEALTH_DETAIL_MAX
-} from '../../store.js?v=2.0.57';
-import { listMembershipsForUser } from '../../store-org.js?v=2.0.57';
-import { logAudit } from '../../store-security.js?v=2.0.57';
+} from '../../store.js?v=2.0.58';
+import { listMembershipsForUser } from '../../store-org.js?v=2.0.58';
+import { logAudit } from '../../store-security.js?v=2.0.58';
 import {
   icon, esc, fmtKRW, fmtDate, fmtDateTime, toast, badge, openSheet, closeSheet, noticeBox, loadingBlock, setBusy
-} from '../../ui.js?v=2.0.57';
+} from '../../ui.js?v=2.0.58';
 
 function opt(value, label, selected) {
   return '<option value="' + esc(value) + '"' + (selected === value ? ' selected' : '') + '>' + esc(label) + '</option>';
@@ -31,7 +31,7 @@ function emptyRow(cols, text) {
   return '<tr><td colspan="' + cols + '" class="table-empty">' + esc(text) + '</td></tr>';
 }
 
-/* ------------------------------------------------- 상담용 건강정보 (v2.0.57)
+/* ------------------------------------------------- 상담용 건강정보 (v2.0.58)
    관리자 목록·상세에서 질병·복용약을 배지 + 요약으로 보여 줍니다. */
 function healthBadge(summary) {
   if (summary === '-') return '<span class="muted small">미입력</span>';
@@ -47,7 +47,7 @@ function healthLine(label, has, detail) {
     (shortText ? ' <span class="muted small" title="' + esc(text) + '">' + esc(shortText) + '</span>' : '');
 }
 
-/* ------------------------------------------- 질병·복용약 수정 탭 (v2.0.57)
+/* ------------------------------------------- 질병·복용약 수정 탭 (v2.0.58)
    통합 보기 시트에서 관리자가 질병·복용약 정보를 직접 입력·수정합니다.
    마이페이지(account.js)의 healthFieldHtml 과 같은 '없음/있음' 칩 라디오 구조를 씁니다. */
 function mdHealthFieldHtml(prefix, label, placeholder, has, detail) {
@@ -238,7 +238,9 @@ export async function build(ctx) {
     return '';
   }
 
-  var rows = profiles.map(function (p) {
+  /* 탈퇴 회원은 기본 목록에서 숨깁니다 (v2.0.58). 검색·상세의 이름 매핑용 profiles 원본은 그대로 둡니다. */
+  var visibleProfiles = profiles.filter(function (p) { return p.status !== 'withdrawn'; });
+  var rows = visibleProfiles.map(function (p) {
     var bookingCount = bookings.filter(function (b) { return String(b.user_id) === String(p.id); }).length;
     var resultCount = results.filter(function (r) { return String(r.user_id) === String(p.id); }).length;
     var sessionCount = sessions.filter(function (s) { return String(s.user_id) === String(p.id); }).length;
@@ -265,26 +267,26 @@ export async function build(ctx) {
     '</tr>';
   }).join('');
 
-  var activeCount = profiles.filter(function (p) { return (p.status || 'active') === 'active'; }).length;
-  var suspended = profiles.filter(function (p) { return p.status === 'suspended'; }).length;
+  var activeCount = visibleProfiles.filter(function (p) { return (p.status || 'active') === 'active'; }).length;
+  var suspended = visibleProfiles.filter(function (p) { return p.status === 'suspended'; }).length;
   var withdrawn = profiles.filter(function (p) { return p.status === 'withdrawn'; }).length;
 
   var html =
     (loadError ? noticeBox(esc(loadError), 'warn') : '') +
     '<div class="stat-grid">' +
-      '<div class="stat-card tone-navy"><span class="stat-label">전체 회원</span><strong class="stat-value">' + profiles.length + '명</strong><span class="stat-sub">이용 중 ' + activeCount + '명</span></div>' +
+      '<div class="stat-card tone-navy"><span class="stat-label">전체 회원</span><strong class="stat-value">' + visibleProfiles.length + '명</strong><span class="stat-sub">탈퇴 제외 · 이용 중 ' + activeCount + '명</span></div>' +
       '<div class="stat-card tone-ivory"><span class="stat-label">이용 정지</span><strong class="stat-value">' + suspended + '명</strong><span class="stat-sub">상태 관리</span></div>' +
-      '<div class="stat-card tone-ivory"><span class="stat-label">탈퇴</span><strong class="stat-value">' + withdrawn + '명</strong><span class="stat-sub">비식별 처리</span></div>' +
-      '<div class="stat-card tone-gold"><span class="stat-label">기관 소속</span><strong class="stat-value">' + profiles.filter(function (p) { return p.org_id; }).length + '명</strong><span class="stat-sub">제휴 연결</span></div>' +
+      '<div class="stat-card tone-ivory"><span class="stat-label">탈퇴</span><strong class="stat-value">' + withdrawn + '명</strong><span class="stat-sub">목록에서 숨김</span></div>' +
+      '<div class="stat-card tone-gold"><span class="stat-label">기관 소속</span><strong class="stat-value">' + visibleProfiles.filter(function (p) { return p.org_id; }).length + '명</strong><span class="stat-sub">제휴 연결</span></div>' +
     '</div>' +
     '<section class="admin-section">' +
       '<div class="admin-toolbar">' +
         '<input type="search" id="member-search" placeholder="이름 · 생년월일 · 휴대폰번호 · 질병 · 복용약 검색">' +
-        '<span class="muted small">총 ' + profiles.length + '명</span>' +
+        '<span class="muted small">총 ' + visibleProfiles.length + '명</span>' +
       '</div>' +
       table(['회원', '상담 정보', '권한', '등급', '상태', '이용 이력', '가입일', ''], rows || emptyRow(8, '회원이 없습니다.')) +
       noticeBox('회원의 <strong>질병·복용약</strong>은 가입과 마이페이지에서 본인이 입력한 상담 참고 정보입니다(미입력은 화면에 미입력). 상담 시 참고용으로만 쓰고, 의료 진단·치료에 사용하지 않습니다.', 'neutral') +
-      noticeBox('회원 상태를 <strong>이용 정지</strong>로 바꾸면 로그인 후 주요 기능 이용이 제한됩니다. <strong>탈퇴</strong>는 회원이 직접 탈퇴 RPC로 처리하며 개인정보가 비식별화됩니다.', 'neutral') +
+      noticeBox('회원 상태를 <strong>이용 정지</strong>로 바꾸면 로그인 후 주요 기능 이용이 제한됩니다. <strong>탈퇴</strong>는 회원이 직접 탈퇴 RPC로 처리하며 개인정보가 비식별화되고, 탈퇴 회원은 이 목록과 회원 선택 목록에 표시되지 않습니다.', 'neutral') +
     '</section>';
 
   return {
