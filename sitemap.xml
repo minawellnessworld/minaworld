@@ -38,9 +38,15 @@
   </url>
   <url>
     <loc>https://www.minaworld.co.kr/community.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.minaworld.co.kr/article-2026-12-30-fluency-illusion-desirable-difficulties.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.minaworld.co.kr/article-2026-12-29-cognitive-reappraisal-emotion-suppression.html</loc>
